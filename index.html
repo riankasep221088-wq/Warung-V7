@@ -8,7 +8,7 @@
 <div class="card"><h2>RIWAYAT</h2><div id="riw">Belum ada penjualan</div></div>
 <nav><span class="on" onclick="window.scrollTo({top:0,behavior:'smooth'})">Beranda</span><span onclick="document.getElementById('pesanan').scrollIntoView({behavior:'smooth'})">Kasir</span><span onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">Produk</span><span onclick="document.getElementById('riw').scrollIntoView({behavior:'smooth'})">Riwayat</span><span onclick="alert('Total Barang: '+barang.length+'\nTotal Stok: '+barang.reduce((a,b)=>a+b.stok,0))">Laporan</span></nav>
 <script>
-let barang=JSON.parse(localStorage.getItem('w7new')||'[]');if(!barang.length){barang=[{nama:'Kopi',harga:5000,stok:10},{nama:'Mie',harga:5000,stok:10},{nama:'Roti',harga:10000,stok:10},{nama:'Teh Manis',harga:3000,stok:10}];localStorage.setItem('w7new',JSON.stringify(barang));}
+let barang=JSON.parse(localStorage.getItem('w7new')||'[]');if(!barang.length||barang.length<5){barang=[{nama:'Kopi',harga:2000,stok:10},{nama:'Mie',harga:4500,stok:30},{nama:'Sarden',harga:5000,stok:30},{nama:'Kecap 250Ml',harga:4000,stok:50},{nama:'Rokok Samsu',harga:23000,stok:50}];localStorage.setItem('w7new',JSON.stringify(barang));}
 let cart=[];let riwList=JSON.parse(localStorage.getItem('w7riw')||'[]');
 function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function simpan(){let n=nama.value.trim(),h=+harga.value,s=+stok.value;if(!n||!h||!s)return alert('Isi lengkap!');let e=barang.find(b=>b.nama.toLowerCase()==n.toLowerCase());if(e){e.harga=h;e.stok+=s}else barang.push({nama:n,harga:h,stok:s});localStorage.setItem('w7new',JSON.stringify(barang));nama.value=harga.value=stok.value='';tampil();alert('Tersimpan!')}
