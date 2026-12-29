@@ -1,194 +1,38 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BOS CONTROL V2 - KUNCI TOTAL</title>
-<style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f2f2f2;padding-bottom:20px}
-.header{background:#0a8a3a;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:20}
-.header h2{margin:0;font-size:22px}
-.card{background:#fff;margin:12px;padding:14px;border-radius:14px}
-input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
-.btn-green{background:#0a8a3a;color:#fff}
-.btn-yellow{background:#ffcc00;color:#000}
-.btn-red{background:#e53935;color:#fff}
-.btn-blue{background:#1a73e8;color:#fff}
-.btn-dark{background:#222;color:#fff}
-.btn-orange{background:#ff9800;color:#fff}
-.flex{display:flex;gap:8px}
-.flex>*{flex:1}
-.toko{border:2px solid #0a8a3a;border-radius:14px;padding:14px;margin:10px 0;background:#fff}
-.toko.nonaktif{border-color:#e53935;opacity:.7}
-.toko.dikunci{border-color:#222;background:#ffe0e0}
-.badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}
-.badge-aktif{background:#0a8a3a}
-.badge-jual{background:#ff9800}
-.badge-nonaktif{background:#e53935}
-.badge-kunci{background:#222}
-</style>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V3 OTOMATIS</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;padding:14px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:14px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:14px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}.red{background:#e53935;color:#fff}.green{background:#0a8a3a;color:#fff}.blue{background:#1a73e8;color:#fff}.toko{border:2px solid #333}.toko h2{margin:0}.status{padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:8px 0}.kunci{background:#e53935}.buka{background:#0a8a3a}.loading{opacity:.5}</style></head>
 <body>
-<div class="header">
-  <h2>👑 BOS CONTROL V2</h2>
-  <p style="margin:4px 0 0;font-size:13px">Kontrol + KUNCI TOTAL Kabeh Toko!</p>
-</div>
-<div class="card" style="text-align:center">
-  <b>Total Toko: <span id="totToko">0</span> | Aktif: <span id="totAktif" style="color:#0a8a3a">0</span> | Dijual: <span id="totJual" style="color:#ff9800">0</span> | Dikunci: <span id="totKunci" style="color:#e53935">0</span></b><br>
-  <small style="color:#888">Harapan Maju + Hafidz + Toko Baru - Kabeh dikontrol + dikunci ti dieu!</small>
-</div>
-<div class="card" style="border:3px solid #222">
-  <h3 style="margin:0">🔒 CARA KUNCI TOTAL - PALING AMAN!</h3>
-  <p style="font-size:14px;line-height:1.6;margin:6px 0">
-    <b>1.</b> Pencet <b>🔒 KUNCI TOTAL</b> di toko nu rek dikunci<br>
-    <b>2.</b> Langsung kabuka GitHub Edit file toko na<br>
-    <b>3.</b> Cari <b>let KUNCI_BOS = false;</b> - Ganti jadi <b>true</b><br>
-    <b>4.</b> Commit! - 30 detik langsung muncul 🔒 di toko pembeli!<br>
-    <b>5.</b> Mun tos mayar, pencet <b>🔓 BUKA KUNCI</b>, ganti jadi <b>false</b> deui!
-  </p>
-</div>
-<div class="card" style="border:3px solid #0a8a3a">
-  <h3 style="margin:0">➕ TAMBAH TOKO BARU</h3>
-  <b>Nama Toko Baru:</b>
-  <input id="nNama" placeholder="Conto: TOKO BERKAH JAYA">
-  <b>Nama File:</b>
-  <input id="nFile" placeholder="Conto: berkah.html - Tanpa spasi!">
-  <b>Kode Data (Prefix):</b>
-  <input id="nKode" placeholder="Conto: bj_ - 2-3 hurup + _ , kudu beda tiap toko!">
-  <b>Status Awal:</b>
-  <select id="nStatus">
-    <option value="Aktif">✅ Aktif - Jalan</option>
-    <option value="Dijual">💰 Dijual - Aya nu minat</option>
-    <option value="Nonaktif">⛔ Nonaktif - Tutup samentara</option>
-    <option value="Dikunci">🔒 Dikunci Total - Pembeli teu mayar</option>
-  </select>
-  <b>Harga Jual (Mun Dijual - Opsional):</b>
-  <input id="nHarga" type="number" placeholder="Conto: 5000000">
-  <button class="btn btn-green" onclick="tambahToko()">➕ TAMBAH TOKO KE KONTROL</button>
-</div>
-<div class="card">
-  <h3 style="margin:0">🏪 DAFTAR KABEH TOKO + KUNCI NA</h3>
-  <div id="listToko"></div>
-</div>
+<h1 style="text-align:center">👑 BOS-CONTROL V3<br><small style="font-size:14px;color:#ffcc00">OTOMATIS - Tanpa Buka GitHub!</small></h1>
+<div class="card"><h3 style="margin:0">🔑 TOKEN GITHUB (1x Isi, Auto Kesimpen!)</h3>
+<p style="font-size:13px;color:#aaa">Token ti github.com/settings/tokens - Centang repo!</p>
+<input id="token" type="password" placeholder="Tempel TOKEN GitHub di dieu...">
+<button class="btn blue" onclick="simpanToken()">💾 SIMPAN TOKEN</button>
+<div id="tokenStatus" style="font-size:13px;color:#0f0"></div>
+<p style="font-size:12px;color:#aaa">Token ngan kesimpen di HP Bos hungkul, teu dikirim ka saha-saha!</p></div>
+<div class="card toko"><h2>🏪 HARAPAN MAJU</h2><div id="st-hm" class="status buka">● KABUKA - Siap Jualan</div>
+<button class="btn red" onclick="kunciBuka('harapan.html','hm','KUNCI')">🔒 KUNCI TOTAL - OTOMATIS!</button>
+<button class="btn green" onclick="kunciBuka('harapan.html','hm','BUKA')">🟢 BUKA KUNCI - OTOMATIS!</button>
+<button class="btn" style="background:#333;color:#fff" onclick="bukaToko('harapan.html')">👁️ LIHAT TOKO</button></div>
+<div class="card toko"><h2>🏪 HAFIDZ</h2><div id="st-hf" class="status buka">● KABUKA - Siap Jualan</div>
+<button class="btn red" onclick="kunciBuka('Hafidz.html','hf','KUNCI')">🔒 KUNCI TOTAL - OTOMATIS!</button>
+<button class="btn green" onclick="kunciBuka('Hafidz.html','hf','BUKA')">🟢 BUKA KUNCI - OTOMATIS!</button>
+<button class="btn" style="background:#333;color:#fff" onclick="bukaToko('Hafidz.html')">👁️ LIHAT TOKO</button></div>
+<div class="card"><h3 style="margin:0">📜 LOG</h3><div id="log" style="font-size:13px;color:#aaa">Siap...</div></div>
 <script>
-let P = 'boscontrol_';
-let tokoList = JSON.parse(localStorage.getItem(P + 'toko') || '[]');
-if (!tokoList.length) {
-  tokoList = [
-    { nama: 'WARUNG HARAPAN MAJU', file: 'harapan.html', kode: 'hm_', status: 'Aktif', harga: '' },
-    { nama: 'WARUNG HAFIDZ', file: 'Hafidz.html', kode: 'hz_', status: 'Aktif', harga: '' }
-  ];
-  localStorage.setItem(P + 'toko', JSON.stringify(tokoList));
-}
-function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
-function save() { localStorage.setItem(P + 'toko', JSON.stringify(tokoList)); render(); }
-function tambahToko() {
-  let nm = document.getElementById('nNama').value.trim();
-  let fl = document.getElementById('nFile').value.trim();
-  let kd = document.getElementById('nKode').value.trim();
-  let st = document.getElementById('nStatus').value;
-  let hg = document.getElementById('nHarga').value;
-  if (!nm || !fl || !kd) return alert('Isi Nama Toko, Nama File, jeung Kode Data!');
-  if (!fl.endsWith('.html')) fl += '.html';
-  if (!kd.endsWith('_')) kd += '_';
-  tokoList.push({ nama: nm, file: fl, kode: kd, status: st, harga: hg });
-  save();
-  document.getElementById('nNama').value = '';
-  document.getElementById('nFile').value = '';
-  document.getElementById('nKode').value = '';
-  document.getElementById('nHarga').value = '';
-  alert('Toko ' + nm + ' tos ditambah ka Kontrol Bos!');
-}
-function bukaToko(i) {
-  let t = tokoList[i];
-  if (t.status == 'Nonaktif' || t.status == 'Dikunci') return alert('Toko ' + t.nama + ' ' + t.status + '! Buka kunci heula ku Bos mun rek dibuka!');
-  window.open(t.file + '?v=' + Date.now(), '_blank');
-}
-function ubahStatus(i, st) {
-  let t = tokoList[i];
-  if (st == 'Dijual') {
-    let h = prompt('Harga Jual ' + t.nama + ' sabaraha?', t.harga || '5000000');
-    if (h === null) return;
-    t.harga = h;
-  }
-  if (st == 'Dikunci') {
-    if (!confirm('KUNCI TOTAL ' + t.nama + '?\n\nSanggeus pencet OK, bakal kabuka GitHub Edit!\nGanti let KUNCI_BOS = false; jadi true, terus Commit!')) return;
-    t.status = st;
-    save();
-    window.open('https://github.com/riankasep221088-wq/Warung-V7/edit/main/' + t.file, '_blank');
-    return;
-  }
-  if (st == 'Aktif' && t.status == 'Dikunci') {
-    if (!confirm('BUKA KUNCI ' + t.nama + '?\n\nSanggeus pencet OK, bakal kabuka GitHub Edit!\nGanti let KUNCI_BOS = true; jadi false, terus Commit!')) return;
-    t.status = st;
-    save();
-    window.open('https://github.com/riankasep221088-wq/Warung-V7/edit/main/' + t.file, '_blank');
-    return;
-  }
-  t.status = st;
-  save();
-  alert(t.nama + ' status na jadi: ' + st + (t.harga ? ' - Harga: ' + rp(t.harga) : ''));
-}
-function kunciTotal(i) {
-  let t = tokoList[i];
-  if (confirm('🔒 KUNCI TOTAL ' + t.nama + '?\n\nBakal kabuka GitHub Edit!\nCari: let KUNCI_BOS = false;\nGanti jadi: let KUNCI_BOS = true;\nTerus Commit!')) {
-    t.status = 'Dikunci';
-    save();
-    window.open('https://github.com/riankasep221088-wq/Warung-V7/edit/main/' + t.file, '_blank');
-  }
-}
-function bukaKunci(i) {
-  let t = tokoList[i];
-  if (confirm('🔓 BUKA KUNCI ' + t.nama + '?\n\nBakal kabuka GitHub Edit!\nCari: let KUNCI_BOS = true;\nGanti jadi: let KUNCI_BOS = false;\nTerus Commit!')) {
-    t.status = 'Aktif';
-    save();
-    window.open('https://github.com/riankasep221088-wq/Warung-V7/edit/main/' + t.file, '_blank');
-  }
-}
-function hapusToko(i) {
-  if (confirm('Hapus ' + tokoList[i].nama + ' ti Kontrol? (File di GitHub teu ke hapus!)')) {
-    tokoList.splice(i, 1);
-    save();
-  }
-}
-function render() {
-  document.getElementById('totToko').innerText = tokoList.length;
-  document.getElementById('totAktif').innerText = tokoList.filter(t => t.status == 'Aktif').length;
-  document.getElementById('totJual').innerText = tokoList.filter(t => t.status == 'Dijual').length;
-  document.getElementById('totKunci').innerText = tokoList.filter(t => t.status == 'Dikunci').length;
-  document.getElementById('listToko').innerHTML = tokoList.map((t, i) => {
-    let badgeClass = t.status == 'Aktif' ? 'badge-aktif' : t.status == 'Dijual' ? 'badge-jual' : t.status == 'Dikunci' ? 'badge-kunci' : 'badge-nonaktif';
-    let badgeText = t.status == 'Dikunci' ? '🔒 DIKUNCI TOTAL' : t.status;
-    let tokoClass = t.status == 'Nonaktif' ? 'nonaktif' : t.status == 'Dikunci' ? 'dikunci' : '';
-    return `
-    <div class="toko ${tokoClass}">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b style="font-size:18px">${t.status == 'Dikunci' ? '🔒 ' : ''}${t.nama}</b>
-        <span class="badge ${badgeClass}">${badgeText}</span>
-      </div>
-      <div style="color:#888;font-size:13px;margin:4px 0">File: ${t.file} | Kode Data: ${t.kode} ${t.harga ? ' | Harga Jual: <b style="color:#ff9800">' + rp(t.harga) + '</b>' : ''}</div>
-      ${t.status == 'Dikunci' ? '<div style="background:#222;color:#fff;padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:6px 0">🔒 TOKO IEU DIKUNCI TOTAL KU BOS! Pembeli teu bisa buka sanajan apal link na!</div>' : ''}
-      <div class="flex">
-        <button class="btn btn-green" onclick="bukaToko(${i})">🏪 BUKA TOKO</button>
-        <button class="btn btn-blue" onclick="window.open('https://github.com/riankasep221088-wq/Warung-V7/blob/main/${t.file}','_blank')">✏️ EDIT FILE</button>
-      </div>
-      <div class="flex" style="margin-top:8px">
-        <button class="btn btn-dark" onclick="kunciTotal(${i})">🔒 KUNCI TOTAL</button>
-        <button class="btn btn-green" onclick="bukaKunci(${i})">🔓 BUKA KUNCI</button>
-      </div>
-      <div class="flex" style="margin-top:8px">
-        <button class="btn btn-yellow" onclick="ubahStatus(${i},'Dijual')">💰 JUAL</button>
-        <button class="btn btn-green" onclick="ubahStatus(${i},'Aktif')">✅ AKTIFKEUN</button>
-        <button class="btn btn-red" onclick="ubahStatus(${i},'Nonaktif')">⛔ NONAKTIFKEUN</button>
-      </div>
-      <button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="hapusToko(${i})">🗑️ Hapus Ti Kontrol</button>
-    </div>
-    `;
-  }).join('') || 'Belum ada toko!';
-}
-render();
-</script>
-</body>
-</html>
+let OWNER='riankasep221088-wq', REPO='Warung-V7', BRANCH='main';
+let token=localStorage.getItem('bos_token')||'';
+if(token){document.getElementById('token').value=token;document.getElementById('tokenStatus').innerText='✅ Token tos kesimpen! Siap OTOMATIS!';}
+function log(t){document.getElementById('log').innerHTML=new Date().toLocaleTimeString('id-ID')+' - '+t+'<br>'+document.getElementById('log').innerHTML;}
+function simpanToken(){let t=document.getElementById('token').value.trim();if(!t)return alert('Isi Token heula!');localStorage.setItem('bos_token',t);token=t;document.getElementById('tokenStatus').innerText='✅ Token tos disimpen!';alert('Token tersimpan! Ayeuna tos OTOMATIS!');}
+function bukaToko(f){window.open('https://riankasep221088-wq.github.io/Warung-V7/'+f+'?v='+Date.now(),'_blank');}
+async function kunciBuka(file, kode, aksi){
+  token=localStorage.getItem('bos_token')||'';
+  if(!token) return alert('Isi TOKEN heula di luhur! Buka github.com/settings/tokens');
+  if(!confirm((aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' ?')) return;
+  log('⏳ Nuju '+(aksi=='KUNCI'?'ngunci':'muka')+' '+file+' ...');
+  document.body.classList.add('loading');
+  try{
+    let get = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+    if(!get.ok) throw new Error('Gagal ambil file! Cek Token / Nama file!');
+    let data = await get.json();
+    let isi = atob(data.content.replace(/\n/g
