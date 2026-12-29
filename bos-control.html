@@ -1,17 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V4 JITU</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:20px;text-align:center}button{width:100%;padding:18px;margin:8px 0;border:none;border-radius:12px;font-size:18px;font-weight:bold}.kunci{background:#ff3b30;color:#fff}.buka{background:#22c55e;color:#fff}.cek{background:#333;color:#fff}input{width:100%;padding:14px;border-radius:10px;border:none;margin:10px 0;color:#000}#log{background:#000;padding:15px;text-align:left;border-radius:12px;white-space:pre-wrap;font-size:13px;min-height:100px}</style></head><body>
-<h1>👑 BOS-CONTROL V4 JITU</h1>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V5 STATUS</title><style>body{font-family:sans-serif;background:#111;color:#fff;padding:20px;text-align:center}button{width:100%;padding:18px;margin:8px 0;border:none;border-radius:12px;font-size:18px;font-weight:bold}.kunci{background:#ff3b30;color:#fff}.buka{background:#22c55e;color:#fff}.cek{background:#333;color:#fff}input{width:100%;padding:14px;border-radius:10px;border:none;margin:10px 0;color:#000}#log{background:#000;padding:15px;text-align:left;border-radius:12px;white-space:pre-wrap;font-size:13px;min-height:80px}.status{padding:20px;border-radius:15px;font-size:22px;font-weight:bold;margin:10px 0}.buka-status{background:#22c55e}.kunci-status{background:#ff3b30}.loading{background:#555}.toko-link{display:block;color:#fff;background:#222;padding:10px;border-radius:10px;margin:5px 0;text-decoration:none;font-size:14px}</style></head><body>
+<h1>👑 BOS-CONTROL V5</h1>
 <input id="token" type="password" placeholder="Tempel Token GitHub di dieu">
 <button class="cek" onclick="cek()">🔄 CEK STATUS 2 TOKO</button>
 <h2>🏪 HAFIDZ</h2>
+<div id="statusHafidz" class="status loading">⏳ BELUM DI CEK...</div>
 <button class="kunci" onclick="atur('Hafidz.html',true)">🔒 KUNCI - HAFIDZ</button>
 <button class="buka" onclick="atur('Hafidz.html',false)">🟢 BUKA - HAFIDZ</button>
+<a class="toko-link" href="https://riankasep221088-wq.github.io/Warung-V7/Hafidz.html" target="_blank">👀 LIHAT TOKO HAFIDZ</a>
 <h2>🏪 HARAPAN MAJU</h2>
+<div id="statusHarapan" class="status loading">⏳ BELUM DI CEK...</div>
 <button class="kunci" onclick="atur('harapan.html',true)">🔒 KUNCI - HARAPAN</button>
 <button class="buka" onclick="atur('harapan.html',false)">🟢 BUKA - HARAPAN</button>
-<div id="log">Siap...</div>
+<a class="toko-link" href="https://riankasep221088-wq.github.io/Warung-V7/harapan.html" target="_blank">👀 LIHAT TOKO HARAPAN</a>
+<div id="log">Siap... Pencet CEK STATUS!</div>
 <script>
 let REPO="riankasep221088-wq/Warung-V7";
 function log(t){document.getElementById('log').innerText+="\n"+t;}
+function setStatus(id,kunci){
+ let el=document.getElementById(id);
+ if(kunci){el.className="status kunci-status"; el.innerText="🔒 KAKUNCI - TOKO TUTUP";}
+ else{el.className="status buka-status"; el.innerText="🟢 KABUKA - TOKO BUKA";}
+}
 async function getFile(f){
  let tk=document.getElementById('token').value.trim();
  if(!tk){tk=prompt("Masukkan Token GitHub:");document.getElementById('token').value=tk;}
@@ -24,23 +33,21 @@ async function atur(file,kunci){
   log("⏳ Proses "+file+" -> "+(kunci?"KUNCI":"BUKA")+"...");
   let tk=document.getElementById('token').value.trim();
   let d=await getFile(file);
-  let baru;
-  if(d.isi.includes("let KUNCI_BOS")){
-    baru=d.isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/,"let KUNCI_BOS = "+kunci);
-  } else {
-    baru=d.isi.replace("<script>",`<script>let KUNCI_BOS = ${kunci};\n`);
-  }
-  let r=await fetch(`https://api.github.com/repos/${REPO}/contents/${file}`,{method:"PUT",headers:{Authorization:"token "+tk,"Content-Type":"application/json"},body:JSON.stringify({message:(kunci?"KUNCI":"BUKA")+" "+file+" via BOS-CONTROL",content:btoa(unescape(encodeURIComponent(baru))),sha:d.sha,branch:"main"})});
-  if(!r.ok) throw new Error("Gagal simpan: "+(await r.text()).slice(0,200));
-  log("✅ BERHASIL! "+file+" TOS "+(kunci?"KAKUNCI 🔒":"KABUKA 🟢")+" | Tunggu 20 detik, buka toko pake ?v="+Date.now());
- }catch(e){log("❌ GAGAL: "+e.message+" | Cek Token / Sinyal!");}
+  let baru=d.isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/,"let KUNCI_BOS = "+kunci);
+  let r=await fetch(`https://api.github.com/repos/${REPO}/contents/${file}`,{method:"PUT",headers:{Authorization:"token "+tk,"Content-Type":"application/json"},body:JSON.stringify({message:(kunci?"KUNCI":"BUKA")+" "+file,content:btoa(unescape(encodeURIComponent(baru))),sha:d.sha,branch:"main"})});
+  if(!r.ok) throw new Error("Gagal simpan");
+  log("✅ BERHASIL! "+file+" TOS "+(kunci?"KAKUNCI 🔒":"KABUKA 🟢"));
+  if(file=='Hafidz.html') setStatus('statusHafidz',kunci); else setStatus('statusHarapan',kunci);
+ }catch(e){log("❌ GAGAL: "+e.message);}
 }
 async function cek(){
  try{
   log("⏳ Cek...");
-  let a=await getFile('hafidz.html'); let b=await getFile('harapan.html');
+  let a=await getFile('Hafidz.html'); let b=await getFile('harapan.html');
   let sa=a.isi.match(/let KUNCI_BOS\s*=\s*(true|false)/); let sb=b.isi.match(/let KUNCI_BOS\s*=\s*(true|false)/);
-  log("HAFIDZ: "+(sa&&sa[1]=='true'?"🔒 KAKUNCI":"🟢 KABUKA")+" | HARAPAN: "+(sb&&sb[1]=='true'?"🔒 KAKUNCI":"🟢 KABUKA"));
+  let ka=sa&&sa[1]=='true'; let kb=sb&&sb[1]=='true';
+  setStatus('statusHafidz',ka); setStatus('statusHarapan',kb);
+  log("HAFIDZ: "+(ka?"🔒 KAKUNCI":"🟢 KABUKA")+" | HARAPAN: "+(kb?"🔒 KAKUNCI":"🟢 KABUKA"));
  }catch(e){log("❌ GAGAL CEK: "+e.message);}
 }
 </script></body></html>
