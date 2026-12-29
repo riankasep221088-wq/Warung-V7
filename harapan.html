@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WARUNG HAFIDZ</title>
+<title>WARUNG HARAPAN MAJU</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f2f2;padding-bottom:20px}
 .header{background:#0a8a3a;color:#fff;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
@@ -35,16 +35,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 </style>
 </head>
 <body>
-<!-- KUNCI BOS - MULAI -->
 <div id="kunciBosBox" style="display:none;position:fixed;inset:0;background:#e53935;color:#fff;z-index:9999;text-align:center;padding:40px 20px">
 <h1 style="font-size:50px;margin:0">🔒</h1><h1>TOKO DIKUNCI KU BOS!</h1>
 <p style="font-size:18px">Toko ieu dikunci ku Bos Pusat!<br>Hubungi Bos mun rek dibuka deui!</p>
 <p style="font-size:14px;opacity:.8">Alasan: Belum Lunas / Langgar Aturan</p>
 <button onclick="alert('Hubungi Bos Pusat!')" style="padding:14px 30px;border:none;border-radius:10px;font-weight:bold;font-size:16px;background:#fff;color:#e53935">📞 HUBUNGI BOS</button>
 </div>
-<!-- KUNCI BOS - SELESAI -->
 <div id="loginPage"><div class="loginbox">
-<h1 id="loginJudul" style="color:#0a8a3a;margin:0">WARUNG<br>HAFIDZ</h1>
+<h1 id="loginJudul" style="color:#0a8a3a;margin:0">WARUNG<br>HARAPAN<br>MAJU</h1>
 <p>Pilih Mode Dulu Bos!</p>
 <div class="flex"><button class="modebtn" id="mKasir" onclick="setMode('KASIR')">🛒 KASIR</button><button class="modebtn on" id="mBos" onclick="setMode('BOS')">👑 BOS</button></div>
 <p style="margin:8px 0 0;color:#0a8a3a;font-weight:bold">👇 Ketik PIN, Langsung Asup Otomatis! 👇</p>
@@ -55,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <button class="btn" style="background:#fff;border:1px solid #ddd;margin-top:8px;color:#000" onclick="resetPin()">🔓 LUPA PIN? BALIK KE PIN AWAL</button>
 <div id="loginMsg" style="color:red;font-weight:bold"></div></div></div>
 <div id="app" class="hidden">
-<div class="header"><button class="ham" onclick="toggleDrawer(true)">☰</button><h2 id="namaToko">WARUNG HAFIDZ</h2><span class="bos" id="labelMode">BOS</span></div>
+<div class="header"><button class="ham" onclick="toggleDrawer(true)">☰</button><h2 id="namaToko">WARUNG HARAPAN MAJU</h2><span class="bos" id="labelMode">BOS</span></div>
 <div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
 <div class="drawer" id="drawer"><h3>☰ DAFTAR MENU</h3>
 <button onclick="show('kasir')">🛒 Kasir</button><button id="menuProduk" onclick="show('produk')">📦 Produk</button><button id="menuLaporan" onclick="show('laporan')">📊 Laporan</button><button id="menuHutang" onclick="show('hutang')">💰 Hutang Pembeli</button><button id="menuGrafik" onclick="show('grafik')">📈 Grafik Penjualan</button><button id="menuSales" onclick="show('sales')">🚚 Ambil Barang Tl Sales</button><button id="menuModal" onclick="show('modal')">💰 Modal &amp; Untung</button><button id="menuRugi" onclick="show('rugi')">📉 Kerugian Toko</button><button id="menuGaji" onclick="show('gaji')">👥 Gaji Karyawan</button><button id="menuPengaturan" onclick="show('pengaturan')">⚙️ Pengaturan</button>
@@ -67,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold"><span>Total</span><span id="totalPesanan">Rp 0</span></div>
 <p><b>Metode Pembayaran:</b></p><div class="flex"><button class="btn pay-tunai" id="btnTunai" onclick="setBayar('TUNAI')">💵 TUNAI</button><button class="btn pay-off" id="btnQris" onclick="setBayar('QRIS')">📱 QRIS</button></div>
 <div id="tunaiBox"><input id="bayarInput" type="number" placeholder="Bayar berapa?" oninput="renderCart()"><div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold"><span>Kembalian</span><span id="kembalian">Rp 0</span></div></div>
-<div id="qrisBox" class="hidden"><div class="qrisbox"><b style="font-size:18px">📱 BAYAR PAKE QRIS</b><p style="margin:6px 0">Suruh pembeli scan QR di handap ieu!</p><img id="qrisImg" src="" style="width:200px;height:200px;background:#fff;border-radius:10px"><div style="font-size:19px;font-weight:bold;margin-top:8px">Total QRIS: <span id="qrisTotal">Rp 0</span></div><p style="color:#888;font-size:12px;margin:4px 0">* Pasang QRIS asli Bos di Pengaturan mun tos boga!</p><div style="background:#fff;padding:8px;border-radius:8px;font-size:13px">Nama Toko: <b id="qrisNamaToko">WARUNG HAFIDZ</b></div></div></div>
+<div id="qrisBox" class="hidden"><div class="qrisbox"><b style="font-size:18px">📱 BAYAR PAKE QRIS</b><p style="margin:6px 0">Suruh pembeli scan QR di handap ieu!</p><img id="qrisImg" src="" style="width:200px;height:200px;background:#fff;border-radius:10px"><div style="font-size:19px;font-weight:bold;margin-top:8px">Total QRIS: <span id="qrisTotal">Rp 0</span></div><p style="color:#888;font-size:12px;margin:4px 0">* Pasang QRIS asli Bos di Pengaturan mun tos boga!</p><div style="background:#fff;padding:8px;border-radius:8px;font-size:13px">Nama Toko: <b id="qrisNamaToko">WARUNG HARAPAN MAJU</b></div></div></div>
 <button class="btn btn-yellow" id="btnBayar" style="margin-top:10px" onclick="bayar()">BAYAR TUNAI ➜</button></div></div>
 <div id="produk" class="hidden"><div class="card"><h2 style="margin:0 0 8px">Tambah Produk</h2><input id="pNama" placeholder="Nama barang: Indomie"><input id="pHarga" type="number" placeholder="Harga JUAL: 4500"><input id="pModal" type="number" placeholder="Harga MODAL: 3800"><b>Stok: ⬆️ ⬇️</b><div style="display:flex;gap:8px;align-items:center"><button class="btn btn-red" style="width:50px" onclick="stokFormMin()">⬇️</button><input id="pStok" type="number" value="0"><button class="btn btn-green" style="width:50px" onclick="stokFormPlus()">⬆️</button></div><button class="btn btn-green" onclick="tambahProduk()">⬆️ + TAMBAH PRODUK</button></div>
 <div class="card"><h2 style="margin:0 0 8px">Daftar Produk</h2><input class="search" id="cariProduk" placeholder="🔍 Cari di daftar produk..." oninput="renderAll()"><div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Produk</th><th>Jual</th><th>Modal</th><th>Untung</th><th>Stok</th><th></th></tr></thead><tbody id="listProduk"></tbody></table></div><button class="btn btn-red" style="margin-top:10px" onclick="hapusSemuaProduk()">🗑️ HAPUS SEMUA PRODUK</button></div></div>
@@ -84,15 +82,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <div class="card"><h3 style="margin:0">💰 Per / Bulan - Detail</h3><div id="listPerBulanDetail"></div></div></div>
 <div id="rugi" class="hidden"><div class="card" style="border:2px solid #e53935"><h2 style="margin:0;color:#e53935">📉 Kerugian Toko</h2><b>Jenis Kerugian:</b><select id="rgJenis"><option value="Barang Rusak">📦 Barang Rusak</option><option value="Barang Hilang">❓ Barang Hilang</option><option value="Barang Kadaluarsa">⏰ Barang Kadaluarsa</option><option value="Barang Pecah / Tumpah">💔 Barang Pecah / Tumpah</option><option value="Maling / Kecurian">🚨 Maling / Kecurian</option><option value="Salah Hitung / Selisih Kas">🧮 Salah Hitung / Selisih Kas</option><option value="Listrik / Operasional">💡 Listrik / Operasional</option><option value="Lainnya">📝 Lainnya</option></select><b>Nama Barang / Keterangan:</b><input id="rgNama" placeholder="Conto: Indomie 5 bungkus kadaluarsa..."><b>Nominal Kerugian:</b><input id="rgNominal" type="number" placeholder="Conto: 25000"><b>Tanggal:</b><input id="rgTgl" type="date"><button class="btn btn-red" onclick="tambahRugi()">+ TAMBAH KERUGIAN</button></div><div class="card"><h3>Total Kerugian: <b id="totRugi" style="color:#e53935">Rp 0</b></h3><div id="listRugi"></div><button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaRugi()">🗑️ HAPUS SEMUA KERUGIAN</button></div></div>
 <div id="gaji" class="hidden"><div class="card" style="border:2px solid #ff9800"><h2 style="margin:0;color:#ff9800">👥 Gaji Karyawan</h2><b>Nama Karyawan:</b><input id="gjNama" placeholder="Conto: Mang Udin"><b>Jabatan / Tugas:</b><input id="gjJabatan" placeholder="Conto: Kasir"><b>Gaji Per Bulan:</b><input id="gjNominal" type="number" placeholder="Conto: 1500000"><b>Bulan Gaji:</b><input id="gjBulan" type="month"><b>Status:</b><select id="gjStatus"><option value="Belum Dibayar">⏳ Belum Dibayar</option><option value="Sudah Dibayar">✅ Sudah Dibayar</option></select><button class="btn btn-orange" onclick="tambahGaji()">+ TAMBAH GAJI</button></div><div class="card"><h3>Total Gaji: <b id="totGaji">Rp 0</b> | Belum Dibayar: <b id="totGajiBelum" style="color:#e53935">Rp 0</b></h3><div id="listGaji"></div><button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaGaji()">🗑️ HAPUS SEMUA GAJI</button></div></div>
-<div id="pengaturan" class="hidden"><div class="card" style="border:3px solid #0a8a3a"><h2 style="margin:0;color:#0a8a3a">🏪 GANTI NAMA TOKO</h2><div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center">Nama Ayeuna:<br><b id="previewNama" style="font-size:20px;color:#0a8a3a">WARUNG HAFIDZ</b></div><b>Nama Toko Baru:</b><input id="setNama" placeholder="Conto: WARUNG HAFIDZ..." oninput="previewNamaToko()"><button class="btn btn-green" onclick="simpanPengaturan()">✅ SIMPAN NAMA TOKO</button></div>
+<div id="pengaturan" class="hidden"><div class="card" style="border:3px solid #0a8a3a"><h2 style="margin:0;color:#0a8a3a">🏪 GANTI NAMA TOKO</h2><div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center">Nama Ayeuna:<br><b id="previewNama" style="font-size:20px;color:#0a8a3a">WARUNG HARAPAN MAJU</b></div><b>Nama Toko Baru:</b><input id="setNama" placeholder="Conto: WARUNG HARAPAN MAJU..." oninput="previewNamaToko()"><button class="btn btn-green" onclick="simpanPengaturan()">✅ SIMPAN NAMA TOKO</button></div>
 <div class="card" style="border:3px solid #ffcc00"><h3>🔒 GANTI PIN - KHUSUS BOS DOANK! 👑</h3><b>PIN KASIR BARU (4 Angka):</b><input id="pinKasir" type="number" placeholder="Isi PIN Kasir baru"><b>PIN BOS BARU (4 Angka):</b><input id="pinBos" type="number" placeholder="Isi PIN Bos baru"><button class="btn btn-yellow" onclick="simpanPin()">🔒 SIMPAN PIN BARU - KHUSUS BOS</button><hr><b>RESET PIN - KHUSUS BOS:</b><button class="btn btn-red" style="margin-top:8px" onclick="resetPinBos()">🔄 RESET PIN KE AWAL</button></div>
 <div class="card" style="border:2px solid #1a73e8"><h3>📱 QRIS TOKO</h3><b>Link / Isi QRIS (Opsional):</b><input id="setQris" placeholder="Tempel link QRIS Bos..."><button class="btn btn-blue" onclick="simpanQris()">📱 SIMPAN QRIS</button><button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="hapusQris()">🗑️ Hapus QRIS</button></div>
 <div class="card" style="border:2px solid #1a73e8"><h3>💾 BACKUP &amp; PINDAH HP</h3><div id="infoBackup"></div><br><button class="btn btn-blue" onclick="backupData()">💾 BACKUP SEKARANG</button><br><br><button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE</button><input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)"></div></div>
 </div>
 <script>
-// ===== KUNCI BOS - UBAH DI DIEU HUNGKUL! =====
-// Mun rek NGUNCI toko: ganti false jadi true, terus Commit!
-// Mun rek BUKA deui: ganti true jadi false, terus Commit!
 let KUNCI_BOS = false;
 if (KUNCI_BOS) {
   document.getElementById('kunciBosBox').style.display = 'block';
@@ -100,9 +95,8 @@ if (KUNCI_BOS) {
   document.getElementById('app').style.display = 'none';
   throw new Error('DIKUNCI KU BOS');
 }
-// ===== KUNCI BOS - SELESAI =====
-let P = 'hz_';
-let NAMA_AWAL = 'WARUNG HAFIDZ';
+let P = 'hm_';
+let NAMA_AWAL = 'WARUNG HARAPAN MAJU';
 let PIN_KASIR_AWAL = '1111';
 let PIN_BOS_AWAL = '1234';
 let PIN_DARURAT = '999999';
@@ -169,12 +163,12 @@ function tambahHutang(){let n=document.getElementById('hNama').value;let nom=Num
 function tambahSales(){let salesNama=document.getElementById('sSales').value;let nm=document.getElementById('sNama').value;let q=Number(document.getElementById('sQty').value);let sat=document.getElementById('sSatuan').value;let h=Number(document.getElementById('sHarga').value);let byr=document.getElementById('sBayar').value;let jt=document.getElementById('sJatuh').value;if(!salesNama||!nm||!q||!h)return alert('Isi lengkap!');if(byr!='TUNAI'&&!jt){let hari=byr.includes('7')?7:byr.includes('14')?14:30;let d=new Date();d.setDate(d.getDate()+hari);jt=d.toISOString().slice(0,10);}if(byr=='TUNAI')jt='-';let modalPerPcs=Math.round(h/q);let idx=produk.findIndex(p=>p.nama.toLowerCase()==nm.toLowerCase());if(idx>=0){produk[idx].stok+=q;produk[idx].modal=modalPerPcs;}else{produk.push({nama:nm,harga:0,stok:q,modal:modalPerPcs});}let rec={sales:salesNama,nama:nm,qty:q,satuan:sat,harga:h,bayar:byr,jatuhTempo:jt,tgl:new Date().toLocaleString('id-ID'),tglInput:new Date().toISOString().slice(0,10),bulan:new Date().toISOString().slice(0,7),lunas:(byr=='TUNAI')};sales.push(rec);if(byr!='TUNAI'){hutangSales.push({sales:salesNama,nama:nm,qty:q,satuan:sat,nominal:h,bayar:byr,jatuhTempo:jt,tgl:rec.tgl,lunas:false});}save();document.getElementById('sSales').value='';document.getElementById('sNama').value='';document.getElementById('sQty').value='';document.getElementById('sHarga').value='';document.getElementById('sJatuh').value='';renderAll();alert('BERES! Stok '+nm+' nambah!');}
 function lunasHutangSales(i){hutangSales[i].lunas=true;save();renderAll();alert('LUNAS!');}
 function simpanPengaturan(){let n=document.getElementById('setNama').value.trim()||NAMA_AWAL;localStorage.setItem(P+'nama',n);document.getElementById('namaToko').innerText=n;document.getElementById('previewNama').innerText=n;document.getElementById('loginJudul').innerHTML=n.replace(/ /g,'<br>');document.getElementById('qrisNamaToko').innerText=n;alert('Nama toko diganti jadi:\n'+n);}
-function backupData(){let data={produk,jual,hutang,sales,hutangSales,rugiList,gajiList,nama:localStorage.getItem(P+'nama'),qris:localStorage.getItem(P+'qris'),tgl:new Date().toISOString()};let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-hafidz-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('Backup ka-download!');}
+function backupData(){let data={produk,jual,hutang,sales,hutangSales,rugiList,gajiList,nama:localStorage.getItem(P+'nama'),qris:localStorage.getItem(P+'qris'),tgl:new Date().toISOString()};let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-harapan-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('Backup ka-download!');}
 function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{let d=JSON.parse(r.result);produk=d.produk||produk;jual=d.jual||jual;hutang=d.hutang||hutang;sales=d.sales||sales;hutangSales=d.hutangSales||hutangSales;rugiList=d.rugiList||rugiList;gajiList=d.gajiList||gajiList;if(d.nama){localStorage.setItem(P+'nama',d.nama);document.getElementById('namaToko').innerText=d.nama;document.getElementById('setNama').value=d.nama;document.getElementById('previewNama').innerText=d.nama;}if(d.qris){localStorage.setItem(P+'qris',d.qris);document.getElementById('setQris').value=d.qris;}save();renderAll();alert('Restore berhasil!');}catch(err){alert('File salah!');}};r.readAsText(f);}
 function simpanPin(){if(mode!=='BOS')return alert('Ngan BOS nu bisa ganti PIN!');let k=document.getElementById('pinKasir').value;let b=document.getElementById('pinBos').value;if(k&&k.length!=4)return alert('PIN Kasir kudu 4 angka!');if(b&&b.length!=4)return alert('PIN Bos kudu 4 angka!');if(k)localStorage.setItem(P+'pin_kasir',k);if(b)localStorage.setItem(P+'pin_bos',b);alert('PIN baru tos disimpen ku Bos!');}
 function keluar(){document.getElementById('app').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('pinInput').value='';}
-function unduhExcel(){let csv='No,Tanggal,Jam,Items,Metode,Omset,Untung\n'+jual.map((j,i)=>(i+1)+','+j.tgl+','+(j.jam||'')+',"'+j.items+'",'+j.metode+','+j.total+','+(j.untung||0)).join('\n');let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='laporan-hafidz.csv';a.click();}
-function kirimWA(){let txt='Laporan Hafidz - Total: '+rp(jual.reduce((a,j)=>a+j.total,0));window.open('https://wa.me/?text='+encodeURIComponent(txt));}
+function unduhExcel(){let csv='No,Tanggal,Jam,Items,Metode,Omset,Untung\n'+jual.map((j,i)=>(i+1)+','+j.tgl+','+(j.jam||'')+',"'+j.items+'",'+j.metode+','+j.total+','+(j.untung||0)).join('\n');let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='laporan-harapan.csv';a.click();}
+function kirimWA(){let txt='Laporan Harapan Maju - Total: '+rp(jual.reduce((a,j)=>a+j.total,0));window.open('https://wa.me/?text='+encodeURIComponent(txt));}
 function renderAll(){
 let q=(document.getElementById('cari').value||'').toLowerCase();
 let filt=produk.map((p,i)=>({...p,idx:i})).filter(p=>p.nama.toLowerCase().includes(q));
