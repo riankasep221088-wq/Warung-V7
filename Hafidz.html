@@ -57,7 +57,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <div class="card" style="border:2px solid #ffcc00"><h3>🔒 GANTI PIN - LEUWIH AMAN!</h3><p>PIN lama: Kasir 111, Bos 1234 (Gampang ditebak!)<br>Ganti ku PIN baru minimal 4 angka, ulah 1234 / 1111 / tanggal lahir!</p><b>PIN KASIR BARU (4-6 angka):</b><input id="pinKasir" type="number" placeholder="Conto: 5729"><b>PIN BOS BARU (6 angka, beda jeung Kasir):</b><input id="pinBos" type="number" placeholder="Conto: 842715"><button class="btn btn-yellow" onclick="simpanPin()">🔒 SIMPAN PIN BARU</button></div>
 </div>
 <script>
-let produk=JSON.parse(localStorage.getItem('hafidz_produk')||'[{"nama":"Kopi","harga":2000,"stok":44,"modal":1200}]');
+let produk=JSON.parse(localStorage.getItem('hafidz_produk')||'[]');if(!produk.length){produk=[{nama:"Kopi",harga:2000,stok:44,modal:1200},{nama:"Mie Goreng",harga:3500,stok:20,modal:2500},{nama:"Rokok",harga:25000,stok:10,modal:20000},{nama:"Teh Botol",harga:5000,stok:15,modal:3500}];localStorage.setItem('hafidz_produk',JSON.stringify(produk));}
 let cart={};let bayarMode='TUNAI';let jual=JSON.parse(localStorage.getItem('hafidz_jual')||'[]');
 let hutang=JSON.parse(localStorage.getItem('hafidz_hutang')||'[]');let sales=JSON.parse(localStorage.getItem('hafidz_sales')||'[]');
 let nama=localStorage.getItem('hafidz_nama')||'WARUNG HAFIDZ';document.getElementById('namaToko').innerText=nama;document.getElementById('setNama').value=nama;
