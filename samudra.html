@@ -1,1 +1,1267 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>TOKO SAMUDRA</title></head><body><script>fetch('index.html').then(r=>r.text()).then(t=>{let x=t;x=x.replace(/barang=\[.*?\]/,'barang=[]');x=x.replaceAll('HARAPAN MAJU','SAMUDRA').replaceAll('Harapan Maju','Samudra');x=x.replaceAll('1111','__K__').replaceAll('1234','__B__');x=x.replaceAll('111','1111').replaceAll('2468','1111');x=x.replaceAll('__K__','1111').replaceAll('__B__','1234');document.open();document.write(x);document.close();});</script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WARUNG HARAPAN MAJU</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial; }
+    body { margin: 0; background: #f2f2f2; padding-bottom: 20px; }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: #0a8a3a; color: #fff; padding: 12px;
+      display: flex; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .header h2 { margin: 0; font-size: 19px; flex: 1; }
+    .bos {
+      background: #fff; color: #0a8a3a; padding: 5px 12px;
+      border-radius: 20px; font-weight: bold; font-size: 13px;
+    }
+    .ham {
+      background: #fff; border: none; font-size: 22px;
+      width: 44px; height: 44px; border-radius: 8px; cursor: pointer;
+    }
+
+    /* ===== DRAWER / MENU ===== */
+    .drawer {
+      position: fixed; top: 0; left: -85%; width: 85%; max-width: 340px;
+      height: 100%; background: #fff; z-index: 50; transition: .3s;
+      padding: 14px; overflow: auto; box-shadow: 2px 0 10px #0003;
+    }
+    .drawer.open { left: 0; }
+    .drawer h3 { color: #0a8a3a; margin: 5px 0 12px; }
+    .drawer button {
+      width: 100%; padding: 13px; margin: 5px 0; border: none;
+      border-radius: 10px; text-align: left; font-size: 16px;
+      font-weight: bold; background: #eef2ff; cursor: pointer;
+    }
+    .drawer .red { background: #ffe0e0; }
+    .overlay {
+      position: fixed; inset: 0; background: #0005;
+      display: none; z-index: 40;
+    }
+    .overlay.show { display: block; }
+
+    /* ===== UMUM ===== */
+    .card { background: #fff; margin: 12px; padding: 14px; border-radius: 14px; }
+    input, select {
+      width: 100%; padding: 12px; margin: 6px 0;
+      border: 1px solid #ddd; border-radius: 10px; font-size: 15px;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      font-weight: bold; font-size: 16px; cursor: pointer;
+    }
+    .btn-green { background: #0a8a3a; color: #fff; }
+    .btn-yellow { background: #ffcc00; color: #000; }
+    .btn-red { background: #e53935; color: #fff; }
+    .btn-blue { background: #1a73e8; color: #fff; }
+    .btn-orange { background: #ff9800; color: #fff; }
+    .search { border: 2px solid #0a8a3a !important; border-radius: 12px !important; }
+
+    .prod {
+      background: #fff; border-radius: 14px; padding: 14px;
+      text-align: center; box-shadow: 0 1px 4px #0001;
+    }
+    .prod b { font-size: 18px; }
+    .harga { color: #0a8a3a; font-weight: bold; font-size: 18px; }
+
+    .flex { display: flex; gap: 8px; }
+    .flex > * { flex: 1; }
+    .minus { background: #ffe0e0; font-size: 20px; }
+    .plus { background: #0a8a3a; color: #fff; font-size: 20px; }
+
+    .hidden { display: none; }
+    .item {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid #eee; align-items: center;
+    }
+    .pay-tunai { background: #0a8a3a; color: #fff; }
+    .pay-off { background: #fff; border: 1px solid #ccc !important; color: #000; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #0a8a3a; color: #fff; padding: 8px 4px; text-align: left; }
+    td { padding: 8px 4px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    .untung { color: #0a8a3a; font-weight: bold; }
+    .stokbtn { width: 32px !important; padding: 4px !important; font-size: 16px !important; }
+
+    /* ===== LOGIN ===== */
+    .loginbox {
+      max-width: 380px; margin: 20px auto; background: #fff;
+      border-radius: 18px; padding: 22px; text-align: center;
+    }
+    .modebtn {
+      padding: 12px; border: 2px solid #ddd; background: #fff;
+      border-radius: 10px; font-weight: bold; cursor: pointer;
+    }
+    .modebtn.on { background: #0a8a3a; color: #fff; border-color: #0a8a3a; }
+    #pinInput {
+      font-size: 22px !important; text-align: center;
+      letter-spacing: 8px; font-weight: bold;
+    }
+
+    .trx { border: 1px solid #eee; border-radius: 12px; padding: 10px; margin: 8px 0; }
+    .jatuh { font-weight: bold; color: #d32f2f; }
+    .jatuh-ok { font-weight: bold; color: #0a8a3a; }
+    .del { width: auto !important; padding: 6px 10px !important; font-size: 12px !important; margin-top: 6px !important; }
+
+    .qrisbox {
+      background: #e8f5e9; border: 2px dashed #0a8a3a;
+      border-radius: 14px; padding: 14px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <div id="loginPage">
+    <div class="loginbox">
+      <h1 id="loginJudul" style="color:#0a8a3a;margin:0">WARUNG<br>HARAPAN MAJU</h1>
+      <p>Pilih Mode Dulu Bos!</p>
+
+      <div class="flex">
+        <button class="modebtn" id="mKasir" onclick="setMode('KASIR')">🛒 KASIR</button>
+        <button class="modebtn on" id="mBos" onclick="setMode('BOS')">👑 BOS</button>
+      </div>
+
+      <p style="margin:8px 0 0;color:#0a8a3a;font-weight:bold">
+        👇 Ketik PIN, Langsung Asup Otomatis! 👇
+      </p>
+
+      <input id="pinInput" type="password" inputmode="numeric"
+             maxlength="6" placeholder="••••" oninput="cekPinOtomatis()">
+      <div id="pinStatus" style="font-weight:bold;color:#0a8a3a;min-height:20px"></div>
+
+      <button class="btn btn-green" onclick="login()">MASUK ➜</button>
+      <button class="btn" style="background:#ffcc00;color:#000;margin-top:8px" onclick="bukaDarurat()">
+        🚨 BUKA DARURAT - PIN MACET? PENCET IEU!
+      </button>
+      <button class="btn" style="background:#fff;border:1px solid #ddd;margin-top:8px;color:#000" onclick="resetPin()">
+        🔓 LUPA PIN? BALIK KE PIN AWAL
+      </button>
+      <div id="loginMsg" style="color:red;font-weight:bold"></div>
+    </div>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="app" class="hidden">
+
+    <div class="header">
+      <button class="ham" onclick="toggleDrawer(true)">☰</button>
+      <h2 id="namaToko">WARUNG HARAPAN MAJU</h2>
+      <span class="bos" id="labelMode">BOS</span>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleDrawer(false)"></div>
+
+    <!-- MENU -->
+    <div class="drawer" id="drawer">
+      <h3>☰ DAFTAR MENU</h3>
+      <button onclick="show('kasir')">🛒 Kasir</button>
+      <button id="menuProduk" onclick="show('produk')">📦 Produk</button>
+      <button id="menuLaporan" onclick="show('laporan')">📊 Laporan</button>
+      <button id="menuHutang" onclick="show('hutang')">💰 Hutang Pembeli</button>
+      <button id="menuGrafik" onclick="show('grafik')">📈 Grafik Penjualan</button>
+      <button id="menuSales" onclick="show('sales')">🚚 Ambil Barang Tl Sales</button>
+      <button id="menuModal" onclick="show('modal')">💰 Modal &amp; Untung</button>
+      <button id="menuRugi" onclick="show('rugi')">📉 Kerugian Toko</button>
+      <button id="menuGaji" onclick="show('gaji')">👥 Gaji Karyawan</button>
+      <button id="menuPengaturan" onclick="show('pengaturan')">⚙️ Pengaturan</button>
+      <button class="red" onclick="keluar()">🚪 KELUAR</button>
+      <button onclick="toggleDrawer(false)">❌ Tutup</button>
+    </div>
+
+    <!-- ================= KASIR ================= -->
+    <div id="kasir">
+      <div class="card">
+        <div style="background:#e8f5e9;padding:10px;border-radius:10px;text-align:center">
+          Total Hari Ini: <b id="totalHari">Rp 0</b><br>
+          <small id="tgl"></small>
+        </div>
+      </div>
+
+      <div style="margin:0 12px">
+        <input class="search" id="cari" placeholder="🔍 Cari produk..." oninput="renderAll()">
+      </div>
+
+      <div style="margin:12px">
+        <div id="listKasir" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0">PESANAN</h3>
+        <div id="pesanan" style="color:#888;margin:8px 0">Belum ada pesanan</div>
+
+        <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold">
+          <span>Total</span><span id="totalPesanan">Rp 0</span>
+        </div>
+
+        <p><b>Metode Pembayaran:</b></p>
+        <div class="flex">
+          <button class="btn pay-tunai" id="btnTunai" onclick="setBayar('TUNAI')">💵 TUNAI</button>
+          <button class="btn pay-off" id="btnQris" onclick="setBayar('QRIS')">📱 QRIS</button>
+        </div>
+
+        <!-- TUNAI -->
+        <div id="tunaiBox">
+          <input id="bayarInput" type="number" placeholder="Bayar berapa?" oninput="renderCart()">
+          <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold">
+            <span>Kembalian</span><span id="kembalian">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- QRIS -->
+        <div id="qrisBox" class="hidden">
+          <div class="qrisbox">
+            <b style="font-size:18px">📱 BAYAR PAKE QRIS</b>
+            <p style="margin:6px 0">Suruh pembeli scan QR di handap ieu!</p>
+            <img id="qrisImg" src="" style="width:200px;height:200px;background:#fff;border-radius:10px">
+            <div style="font-size:19px;font-weight:bold;margin-top:8px">
+              Total QRIS: <span id="qrisTotal">Rp 0</span>
+            </div>
+            <p style="color:#888;font-size:12px;margin:4px 0">
+              * Pasang QRIS asli Bos di Pengaturan mun tos boga!
+            </p>
+            <div style="background:#fff;padding:8px;border-radius:8px;font-size:13px">
+              Nama Toko: <b id="qrisNamaToko">WARUNG HARAPAN MAJU</b>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-yellow" id="btnBayar" style="margin-top:10px" onclick="bayar()">
+          BAYAR TUNAI ➜
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= PRODUK ================= -->
+    <div id="produk" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 8px">Tambah Produk</h2>
+        <input id="pNama" placeholder="Nama barang: Indomie">
+        <input id="pHarga" type="number" placeholder="Harga JUAL: 4500">
+        <input id="pModal" type="number" placeholder="Harga MODAL: 3800">
+        <b>Stok: ⬆️ ⬇️</b>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-red" style="width:50px" onclick="stokFormMin()">⬇️</button>
+          <input id="pStok" type="number" value="0">
+          <button class="btn btn-green" style="width:50px" onclick="stokFormPlus()">⬆️</button>
+        </div>
+        <button class="btn btn-green" onclick="tambahProduk()">⬆️ + TAMBAH PRODUK</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px">Daftar Produk</h2>
+        <input class="search" id="cariProduk" placeholder="🔍 Cari di daftar produk..." oninput="renderAll()">
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Produk</th><th>Jual</th><th>Modal</th><th>Untung</th><th>Stok</th><th></th></tr>
+            </thead>
+            <tbody id="listProduk"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-red" style="margin-top:10px" onclick="hapusSemuaProduk()">🗑️ HAPUS SEMUA PRODUK</button>
+      </div>
+    </div>
+
+    <!-- ================= LAPORAN ================= -->
+    <div id="laporan" class="hidden">
+      <div class="card">
+        <b>
+          Total Transaksi: <span id="totTrx">0</span><br>
+          Total Penjualan: <span id="totJual">Rp 0</span><br>
+          <span id="totMetode"></span>
+        </b><br><br>
+        <div class="flex">
+          <button class="btn btn-green" onclick="unduhExcel()">📥 UNDUH EXCEL</button>
+          <button class="btn btn-blue" onclick="window.print()">🖨️ PRINT / PDF</button>
+        </div>
+        <button class="btn btn-green" style="margin-top:8px" onclick="kirimWA()">💬 KIRIM KE WA BOS</button><br>
+        <button class="btn btn-red" onclick="hapusSemuaRiwayat()">🗑️ HAPUS SEMUA RIWAYAT TRANSAKSI</button>
+      </div>
+      <div class="card">
+        <h2 style="margin:0">Riwayat Transaksi</h2>
+        <div id="listLaporan"></div>
+      </div>
+    </div>
+
+    <!-- ================= HUTANG PEMBELI ================= -->
+    <div id="hutang" class="hidden">
+      <div class="card">
+        <b>Hutang Pembeli</b>
+        <input id="hNama" placeholder="Nama Pembeli">
+        <input id="hNominal" type="number" placeholder="Nominal">
+        <b>Tanggal Jatuh Tempo:</b>
+        <input id="hJatuh" type="date">
+        <button class="btn btn-green" onclick="tambahHutang()">+ TAMBAH HUTANG</button>
+        <div id="listHutang"></div>
+        <button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaHutangPembeli()">🗑️ HAPUS SEMUA HUTANG PEMBELI</button>
+      </div>
+    </div>
+
+    <!-- ================= GRAFIK ================= -->
+    <div id="grafik" class="hidden">
+      <div class="card">
+        <b>Grafik Penjualan</b>
+        <div id="listGrafik"></div>
+      </div>
+    </div>
+
+    <!-- ================= SALES ================= -->
+    <div id="sales" class="hidden">
+      <div class="card" style="border:2px solid #ff9800">
+        <h2 style="margin:0">🚚 Ambil Barang Tl Sales - 1x Input Beres!</h2>
+        <p style="color:#666;font-size:13px">Input di dieu = Stok Produk otomatis nambah + Hutang ka Sales kacatet!</p>
+
+        <b>Nama Sales: (Bisa Ketik Manual!)</b>
+        <input id="sSales" list="listSalesNama" placeholder="Ketik bebas: Wings / Indofood / Sales Mang Udin...">
+        <datalist id="listSalesNama">
+          <option value="Wings"><option value="Indofood"><option value="Unilever">
+          <option value="Mayora"><option value="Garudafood"><option value="OT / Orang Tua">
+          <option value="Djarum"><option value="Gudang Garam">
+        </datalist>
+
+        <b>Nama Barang:</b>
+        <input id="sNama" list="listBarangSales" placeholder="Conto: Kopi Kapal Api / Mie Sedaap">
+        <datalist id="listBarangSales">
+          <option value="Kopi Kapal Api"><option value="Kopi ABC"><option value="Mie Sedaap">
+          <option value="Indomie"><option value="Teh Pucuk"><option value="Aqua">
+          <option value="Rokok"><option value="Sabun Lifebuoy">
+        </datalist>
+
+        <b>Jumlah:</b>
+        <input id="sQty" type="number" placeholder="Conto: 2 - Dus / Pack / Krat">
+        <select id="sSatuan">
+          <option value="Dus">Dus</option><option value="Pack">Pack</option>
+          <option value="Krat">Krat</option><option value="Pcs">Pcs</option>
+          <option value="Karton">Karton</option>
+        </select>
+
+        <b>Total Harga:</b>
+        <input id="sHarga" type="number" placeholder="Conto: 500000 - Total 2 Dus">
+
+        <b>Bayar Na Kumaha?</b>
+        <select id="sBayar" onchange="isiJatuhTempo()">
+          <option value="TUNAI">💵 TUNAI - Langsung Bayar</option>
+          <option value="TEMPO 7 HARI">⏳ TEMPO 7 HARI</option>
+          <option value="TEMPO 14 HARI">⏳ TEMPO 14 HARI</option>
+          <option value="TEMPO 30 HARI">⏳ TEMPO 30 HARI</option>
+        </select>
+
+        <b>📅 Tanggal Jatuh Tempo:</b>
+        <input id="sJatuh" type="date">
+        <p style="color:#888;font-size:12px;margin:0">Otomatis ke isi mun pilih TEMPO, tapi bisa dirubah manual!</p>
+        <button class="btn btn-orange" onclick="tambahSales()">🚚 + SIMPAN &amp; TAMBAH STOK</button>
+      </div>
+
+      <div class="card">
+        <h3>💰 Hutang Ka Sales</h3>
+        <div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center">
+          Total Hutang ka Sales: <b id="totHutangSales">Rp 0</b>
+        </div>
+        <div id="listSales"></div>
+        <button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaHutangSales()">🗑️ HAPUS SEMUA HUTANG SALES</button>
+        <button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="hapusRiwayatSalesSalah()">🧹 HAPUS DATA SALES NU SALAH / UNDEFINED</button>
+      </div>
+
+      <div class="card">
+        <h3>📦 Riwayat Ambil Barang Tl Sales</h3>
+        <div id="listSalesRiwayat"></div>
+        <button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaRiwayatSales()">🗑️ HAPUS SEMUA RIWAYAT SALES</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL & UNTUNG ================= -->
+    <div id="modal" class="hidden">
+      <div class="card">
+        <b>Modal &amp; Untung</b>
+        <div>Modal: <b id="mModal"></b></div>
+        <div>Omset: <b id="mOmset"></b></div>
+        <div>Untung Kotor: <b id="mUntung"></b></div>
+        <div>Total Kerugian: <b id="mRugi" style="color:#e53935"></b></div>
+        <div>Total Gaji: <b id="mGaji" style="color:#ff9800"></b></div>
+        <div style="font-size:18px">Untung Bersih: <b id="mBersih" style="color:#0a8a3a"></b></div>
+        <p style="color:#888;font-size:12px;margin:4px 0">Untung Bersih = Untung Kotor - Kerugian - Gaji</p>
+      </div>
+
+      <!-- Per Hari -->
+      <div class="card">
+        <h3 style="margin:0">💰 Per / Hari - Modal &amp; Untung</h3>
+        <p style="color:#888;font-size:12px;margin:4px 0">Per hari: Omset, Modal, Untung, Rugi, Untung Bersih! Gaji dihitung per bulan hungkul.</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Omset</th><th>Modal</th><th>Untung</th><th>Rugi</th><th>Bersih</th></tr></thead>
+            <tbody id="listPerHari"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0">💰 Per / Hari - Detail</h3>
+        <div id="listPerHariDetail"></div>
+      </div>
+
+      <!-- Per Bulan -->
+      <div class="card">
+        <h3 style="margin:0">💰 Per / Bulan - Modal &amp; Untung</h3>
+        <p style="color:#888;font-size:12px;margin:4px 0">Per bulan: Omset, Modal, Untung, Rugi, Gaji, Untung Bersih!</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Bulan</th><th>Omset</th><th>Modal</th><th>Untung</th><th>Rugi</th><th>Gaji</th><th>Bersih</th></tr></thead>
+            <tbody id="listPerBulan"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0">💰 Per / Bulan - Detail</h3>
+        <div id="listPerBulanDetail"></div>
+      </div>
+    </div>
+
+    <!-- ================= KERUGIAN ================= -->
+    <div id="rugi" class="hidden">
+      <div class="card" style="border:2px solid #e53935">
+        <h2 style="margin:0;color:#e53935">📉 Kerugian Toko</h2>
+        <p style="color:#666;font-size:13px;margin:6px 0">Catet barang rusak / hilang / kadaluarsa / pecah / maling / salah hitung, dll!</p>
+        <b>Jenis Kerugian:</b>
+        <select id="rgJenis">
+          <option value="Barang Rusak">📦 Barang Rusak</option>
+          <option value="Barang Hilang">❓ Barang Hilang</option>
+          <option value="Barang Kadaluarsa">⏰ Barang Kadaluarsa</option>
+          <option value="Barang Pecah / Tumpah">💔 Barang Pecah / Tumpah</option>
+          <option value="Maling / Kecurian">🚨 Maling / Kecurian</option>
+          <option value="Salah Hitung / Selisih Kas">🧮 Salah Hitung / Selisih Kas</option>
+          <option value="Listrik / Operasional">💡 Listrik / Operasional</option>
+          <option value="Lainnya">📝 Lainnya</option>
+        </select>
+        <b>Nama Barang / Keterangan:</b>
+        <input id="rgNama" placeholder="Conto: Indomie 5 bungkus kadaluarsa...">
+        <b>Nominal Kerugian:</b>
+        <input id="rgNominal" type="number" placeholder="Conto: 25000">
+        <b>Tanggal:</b>
+        <input id="rgTgl" type="date">
+        <button class="btn btn-red" onclick="tambahRugi()">+ TAMBAH KERUGIAN</button>
+      </div>
+      <div class="card">
+        <h3>Total Kerugian: <b id="totRugi" style="color:#e53935">Rp 0</b></h3>
+        <div id="listRugi"></div>
+        <button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaRugi()">🗑️ HAPUS SEMUA KERUGIAN</button>
+      </div>
+    </div>
+
+    <!-- ================= GAJI ================= -->
+    <div id="gaji" class="hidden">
+      <div class="card" style="border:2px solid #ff9800">
+        <h2 style="margin:0;color:#ff9800">👥 Gaji Karyawan</h2>
+        <p style="color:#666;font-size:13px;margin:6px 0">Catet gaji karyawan per bulan, saha nu tos dibayar / can!</p>
+        <b>Nama Karyawan:</b>
+        <input id="gjNama" placeholder="Conto: Mang Udin / Teh Sari">
+        <b>Jabatan / Tugas:</b>
+        <input id="gjJabatan" placeholder="Conto: Kasir / Bagian Gudang">
+        <b>Gaji Per Bulan:</b>
+        <input id="gjNominal" type="number" placeholder="Conto: 1500000">
+        <b>Bulan Gaji:</b>
+        <input id="gjBulan" type="month">
+        <b>Status:</b>
+        <select id="gjStatus">
+          <option value="Belum Dibayar">⏳ Belum Dibayar</option>
+          <option value="Sudah Dibayar">✅ Sudah Dibayar</option>
+        </select>
+        <button class="btn btn-orange" onclick="tambahGaji()">+ TAMBAH GAJI</button>
+      </div>
+      <div class="card">
+        <h3>Total Gaji: <b id="totGaji">Rp 0</b> | Belum Dibayar: <b id="totGajiBelum" style="color:#e53935">Rp 0</b></h3>
+        <div id="listGaji"></div>
+        <button class="btn btn-red" style="margin-top:8px" onclick="hapusSemuaGaji()">🗑️ HAPUS SEMUA GAJI</button>
+      </div>
+    </div>
+
+    <!-- ================= PENGATURAN ================= -->
+    <div id="pengaturan" class="hidden">
+
+      <div class="card" style="border:3px solid #0a8a3a">
+        <h2 style="margin:0;color:#0a8a3a">🏪 GANTI NAMA TOKO</h2>
+        <p style="color:#666;font-size:13px;margin:6px 0">Ganti nama toko di dieu, langsung robah di luhur + di halaman login!</p>
+        <div style="background:#e8f5e9;padding:12px;border-radius:10px;text-align:center">
+          Nama Ayeuna:<br>
+          <b id="previewNama" style="font-size:20px;color:#0a8a3a">WARUNG HARAPAN MAJU</b>
+        </div>
+        <b>Nama Toko Baru:</b>
+        <input id="setNama" placeholder="Conto: WARUNG HARAPAN MAJU..." oninput="previewNamaToko()">
+        <button class="btn btn-green" onclick="simpanPengaturan()">✅ SIMPAN NAMA TOKO</button>
+      </div>
+
+      <div class="card" style="border:3px solid #ffcc00">
+        <h3>🔒 GANTI PIN - KHUSUS BOS DOANK! 👑</h3>
+        <p style="color:#888;font-size:13px;margin:0">Ngan Bos nu bisa ngaganti PIN di dieu!</p>
+        <b>PIN KASIR BARU (4 Angka):</b>
+        <input id="pinKasir" type="number" placeholder="Isi PIN Kasir baru">
+        <b>PIN BOS BARU (4 Angka):</b>
+        <input id="pinBos" type="number" placeholder="Isi PIN Bos baru">
+        <button class="btn btn-yellow" onclick="simpanPin()">🔒 SIMPAN PIN BARU - KHUSUS BOS</button>
+        <hr>
+        <b>RESET PIN - KHUSUS BOS:</b>
+        <p style="color:#888;font-size:13px;margin:0">Mun PIN poho / macet, pencet ieu, balik ka PIN awal!</p>
+        <button class="btn btn-red" style="margin-top:8px" onclick="resetPinBos()">🔄 RESET PIN KE AWAL</button>
+      </div>
+
+      <div class="card" style="border:2px solid #1a73e8">
+        <h3>📱 QRIS TOKO - PASANG QRIS ASLI BOS!</h3>
+        <p style="color:#666;font-size:13px;margin:6px 0">Tempel link / isi QRIS Bos di dieu, biar di Kasir muncul QRIS asli Bos!</p>
+        <b>Link / Isi QRIS (Opsional):</b>
+        <input id="setQris" placeholder="Tempel link QRIS Bos / No Dana / No Rekening...">
+        <button class="btn btn-blue" onclick="simpanQris()">📱 SIMPAN QRIS</button>
+        <button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="hapusQris()">🗑️ Hapus QRIS - Balik ka QR Conto</button>
+      </div>
+
+      <div class="card" style="border:2px solid #1a73e8">
+        <h3>💾 BACKUP &amp; PINDAH HP</h3>
+        <div id="infoBackup"></div><br>
+        <button class="btn btn-blue" onclick="backupData()">💾 BACKUP SEKARANG</button><br><br>
+        <button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE</button>
+        <input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)">
+      </div>
+    </div>
+
+  </div>
+
+<script>
+/* ============================================================
+   KONFIG - GANTI DI DIEU MUN MAU BUAT TOKO LAIN:
+   Harapan Maju : P = 'hm_' , NAMA_AWAL = 'WARUNG HARAPAN MAJU'
+   Samudra      : P = 'sm_' , NAMA_AWAL = 'TOKO SAMUDRA'
+   Hafidz       : P = 'hz_' , NAMA_AWAL = 'WARUNG HAFIDZ'
+============================================================ */
+let P = 'hm_';
+let NAMA_AWAL = 'WARUNG HARAPAN MAJU';
+let PIN_KASIR_AWAL = '1111';
+let PIN_BOS_AWAL = '1234';
+let PIN_DARURAT = '999999';
+
+/* ---------- LOGIN ---------- */
+let mode = 'BOS';
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('mKasir').className = 'modebtn ' + (m == 'KASIR' ? 'on' : '');
+  document.getElementById('mBos').className = 'modebtn ' + (m == 'BOS' ? 'on' : '');
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinStatus').innerText = '';
+  document.getElementById('loginMsg').innerText = '';
+}
+
+function cekPinOtomatis() {
+  let pin = document.getElementById('pinInput').value;
+  document.getElementById('pinStatus').innerText = 'Ketik: ' + pin.length + ' angka';
+  if (pin.length == 4 || pin.length == 6) {
+    document.getElementById('pinStatus').innerText = '⏳ Ngecek PIN...';
+    setTimeout(login, 300);
+  }
+}
+
+function bukaApp() {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('labelMode').innerText = (mode == 'BOS' ? 'BOS' : 'KASIR');
+
+  let isBos = (mode == 'BOS');
+  ['menuProduk','menuLaporan','menuHutang','menuGrafik','menuSales','menuModal','menuRugi','menuGaji','menuPengaturan']
+    .forEach(id => {
+      let el = document.getElementById(id);
+      if (el) el.style.display = isBos ? 'block' : 'none';
+    });
+
+  if (mode == 'KASIR') show('kasir');
+  else renderAll();
+}
+
+function login() {
+  let pin = document.getElementById('pinInput').value;
+  if (!pin) return;
+  let pk = localStorage.getItem(P + 'pin_kasir') || PIN_KASIR_AWAL;
+  let pb = localStorage.getItem(P + 'pin_bos') || PIN_BOS_AWAL;
+  let ok = (mode == 'KASIR' && (pin == pk || pin == PIN_DARURAT)) ||
+           (mode == 'BOS' && (pin == pb || pin == PIN_DARURAT));
+  if (!ok) {
+    document.getElementById('loginMsg').innerText = 'PIN Salah! Coba deui / pencet BUKA DARURAT!';
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinStatus').innerText = '';
+    return;
+  }
+  bukaApp();
+}
+
+function bukaDarurat() {
+  localStorage.setItem(P + 'pin_kasir', PIN_KASIR_AWAL);
+  localStorage.setItem(P + 'pin_bos', PIN_BOS_AWAL);
+  alert('PIN DARURAT dibuka! PIN dibalikkeun ka awal!');
+  bukaApp();
+}
+
+function resetPin() {
+  localStorage.setItem(P + 'pin_kasir', PIN_KASIR_AWAL);
+  localStorage.setItem(P + 'pin_bos', PIN_BOS_AWAL);
+  alert('PIN tos dibalikkeun ka awal!');
+  document.getElementById('pinInput').value = '';
+}
+
+function resetPinBos() {
+  if (mode !== 'BOS') return alert('Ngan BOS nu bisa reset PIN!');
+  if (confirm('Reset PIN ka awal?')) {
+    localStorage.setItem(P + 'pin_kasir', PIN_KASIR_AWAL);
+    localStorage.setItem(P + 'pin_bos', PIN_BOS_AWAL);
+    alert('PIN tos direset ku Bos!');
+  }
+}
+
+/* ---------- DATA ---------- */
+let _s = localStorage.getItem(P + 'produk');
+let produk = _s ? JSON.parse(_s) : null;
+if (produk === null) {
+  produk = [];
+  localStorage.setItem(P + 'produk', JSON.stringify(produk));
+}
+
+let cart = {};
+let bayarMode = 'TUNAI';
+let jual = JSON.parse(localStorage.getItem(P + 'jual') || '[]');
+let hutang = JSON.parse(localStorage.getItem(P + 'hutang') || '[]');
+let sales = JSON.parse(localStorage.getItem(P + 'sales') || '[]');
+let hutangSales = JSON.parse(localStorage.getItem(P + 'hutang_sales') || '[]');
+let rugiList = JSON.parse(localStorage.getItem(P + 'rugi') || '[]');
+let gajiList = JSON.parse(localStorage.getItem(P + 'gaji') || '[]');
+
+let nama = localStorage.getItem(P + 'nama') || NAMA_AWAL;
+document.getElementById('namaToko').innerText = nama;
+document.getElementById('setNama').value = nama;
+document.getElementById('previewNama').innerText = nama;
+document.getElementById('loginJudul').innerHTML = nama.replace(/ /g, '<br>');
+document.getElementById('qrisNamaToko').innerText = nama;
+let qrisSaved = localStorage.getItem(P + 'qris') || '';
+if (document.getElementById('setQris')) document.getElementById('setQris').value = qrisSaved;
+
+/* ---------- HELPER ---------- */
+function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+
+function fmtTgl(iso) {
+  if (!iso || iso == '-' || iso == 'undefined') return '-';
+  let d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function namaBulan(ym) {
+  if (!ym) return '-';
+  let p = ym.split('-');
+  let bl = ['', 'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return (bl[Number(p[1])] || p[1]) + ' ' + p[0];
+}
+
+function ambilBulan(tglStr) {
+  if (!tglStr) return '';
+  if (tglStr.includes('/')) {
+    let p = tglStr.split(',')[0].split('/');
+    if (p.length == 3) return p[2] + '-' + p[1].padStart(2, '0');
+  }
+  if (tglStr.length >= 7) return tglStr.slice(0, 7);
+  return '';
+}
+
+function ambilTanggal(tglStr) {
+  if (!tglStr) return '';
+  if (tglStr.includes('/')) {
+    let p = tglStr.split(',')[0].split('/');
+    if (p.length == 3) return p[2] + '-' + p[1].padStart(2, '0') + '-' + p[0].padStart(2, '0');
+  }
+  if (tglStr.length >= 10) return tglStr.slice(0, 10);
+  return tglStr;
+}
+
+function sisaHari(iso) {
+  if (!iso || iso == '-') return '';
+  let a = new Date(); a.setHours(0, 0, 0, 0);
+  let b = new Date(iso + 'T00:00:00');
+  let diff = Math.ceil((b - a) / 86400000);
+  if (diff < 0) return ' ⛔ TELAT ' + Math.abs(diff) + ' HARI!';
+  if (diff == 0) return ' ⚠️ JATUH TEMPO HARI INI!';
+  return ' ⏳ Sisa ' + diff + ' Hari';
+}
+
+function isiJatuhTempo() {
+  let v = document.getElementById('sBayar').value;
+  let inp = document.getElementById('sJatuh');
+  if (v == 'TUNAI') { inp.value = ''; return; }
+  let hari = v.includes('7') ? 7 : v.includes('14') ? 14 : 30;
+  let d = new Date(); d.setDate(d.getDate() + hari);
+  inp.value = d.toISOString().slice(0, 10);
+}
+
+function save() {
+  localStorage.setItem(P + 'produk', JSON.stringify(produk));
+  localStorage.setItem(P + 'jual', JSON.stringify(jual));
+  localStorage.setItem(P + 'hutang', JSON.stringify(hutang));
+  localStorage.setItem(P + 'sales', JSON.stringify(sales));
+  localStorage.setItem(P + 'hutang_sales', JSON.stringify(hutangSales));
+  localStorage.setItem(P + 'rugi', JSON.stringify(rugiList));
+  localStorage.setItem(P + 'gaji', JSON.stringify(gajiList));
+}
+
+/* ---------- NAVIGASI ---------- */
+function toggleDrawer(o) {
+  document.getElementById('drawer').classList.toggle('open', o);
+  document.getElementById('overlay').classList.toggle('show', o);
+}
+
+function show(id) {
+  if (mode == 'KASIR' && id != 'kasir') {
+    alert('Ngan BOS nu bisa buka menu ieu!');
+    return;
+  }
+  ['kasir','produk','laporan','hutang','grafik','sales','modal','rugi','gaji','pengaturan']
+    .forEach(x => document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  toggleDrawer(false);
+  renderAll();
+}
+
+/* ---------- KASIR / QRIS ---------- */
+function setBayar(m) {
+  bayarMode = m;
+  document.getElementById('btnTunai').className = 'btn ' + (m == 'TUNAI' ? 'pay-tunai' : 'pay-off');
+  document.getElementById('btnQris').className = 'btn ' + (m == 'QRIS' ? 'pay-tunai' : 'pay-off');
+  document.getElementById('tunaiBox').classList.toggle('hidden', m == 'QRIS');
+  document.getElementById('qrisBox').classList.toggle('hidden', m != 'QRIS');
+  document.getElementById('btnBayar').innerText = (m == 'QRIS' ? '✅ KONFIRMASI BAYAR QRIS - PEMBELI TOS SCAN' : 'BAYAR TUNAI ➜');
+  document.getElementById('btnBayar').style.background = (m == 'QRIS' ? '#1a73e8' : '#ffcc00');
+  document.getElementById('btnBayar').style.color = (m == 'QRIS' ? '#fff' : '#000');
+  updateQris();
+}
+
+function updateQris() {
+  let tot = Object.keys(cart).reduce((a, k) => a + (produk[k] ? produk[k].harga * cart[k] : 0), 0);
+  document.getElementById('qrisTotal').innerText = rp(tot);
+  let q = localStorage.getItem(P + 'qris') || '';
+  let namaToko = localStorage.getItem(P + 'nama') || NAMA_AWAL;
+  let isi = q || ('QRIS-' + namaToko + '-' + tot);
+  document.getElementById('qrisImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(isi);
+  document.getElementById('qrisNamaToko').innerText = namaToko;
+}
+
+function simpanQris() {
+  let v = document.getElementById('setQris').value.trim();
+  localStorage.setItem(P + 'qris', v);
+  alert(v ? 'QRIS tos disimpen!' : 'QRIS dikosongkeun!');
+  updateQris();
+}
+
+function hapusQris() {
+  localStorage.setItem(P + 'qris', '');
+  document.getElementById('setQris').value = '';
+  alert('QRIS dihapus!');
+  updateQris();
+}
+
+function addCart(i) { cart[i] = (cart[i] || 0) + 1; renderAll(); }
+function minCart(i) { if (cart[i]) { cart[i]--; if (cart[i] <= 0) delete cart[i]; } renderAll(); }
+
+function stokPlus(i) { produk[i].stok++; save(); renderAll(); }
+function stokMin(i) { if (produk[i].stok > 0) produk[i].stok--; save(); renderAll(); }
+function stokFormPlus() { let e = document.getElementById('pStok'); e.value = Number(e.value || 0) + 1; }
+function stokFormMin() { let e = document.getElementById('pStok'); e.value = Math.max(0, Number(e.value || 0) - 1); }
+
+function hapusSemuaProduk() {
+  if (confirm('Hapus SEMUA produk?')) { produk = []; save(); cart = {}; renderAll(); }
+}
+
+function hapusSatuRiwayat(i) {
+  if (confirm('Hapus transaksi #' + (i + 1) + ' ieu?')) { jual.splice(i, 1); save(); renderAll(); }
+}
+function hapusSemuaRiwayat() {
+  if (!jual.length) return alert('Riwayat tos kosong!');
+  if (confirm('HAPUS SEMUA ' + jual.length + ' RIWAYAT?')) { jual = []; save(); renderAll(); alert('Riwayat tos bersih!'); }
+}
+
+/* ---------- SALES ---------- */
+function hapusRiwayatSalesSalah() {
+  if (confirm('Hapus data sales nu undefined / salah?')) {
+    sales = sales.filter(s => s.nama && s.nama != 'undefined' && s.sales && s.sales != 'undefined');
+    hutangSales = hutangSales.filter(h => h.nama && h.nama != 'undefined' && h.sales && h.sales != 'undefined');
+    save(); renderAll(); alert('Data salah tos dibersihkeun!');
+  }
+}
+function hapusSatuHutangSales(i) {
+  let h = hutangSales[i];
+  if (confirm('Hapus hutang ka ' + (h.sales || '-') + ' - ' + (h.nama || '-') + ' ' + rp(h.nominal || 0) + '?')) {
+    hutangSales.splice(i, 1); save(); renderAll();
+  }
+}
+function hapusSemuaHutangSales() {
+  if (!hutangSales.length) return alert('Hutang sales tos kosong!');
+  if (confirm('HAPUS SEMUA ' + hutangSales.length + ' HUTANG SALES?')) { hutangSales = []; save(); renderAll(); alert('Hutang sales tos bersih!'); }
+}
+function hapusSatuRiwayatSales(idx) {
+  let s = sales[idx];
+  if (confirm('Hapus riwayat ' + (s.sales || '-') + ' - ' + (s.nama || '-') + '?')) { sales.splice(idx, 1); save(); renderAll(); }
+}
+function hapusSemuaRiwayatSales() {
+  if (!sales.length) return alert('Riwayat sales tos kosong!');
+  if (confirm('HAPUS SEMUA ' + sales.length + ' RIWAYAT SALES?')) { sales = []; save(); renderAll(); alert('Riwayat sales tos bersih!'); }
+}
+
+/* ---------- HUTANG PEMBELI ---------- */
+function hapusSatuHutangPembeli(i) {
+  if (confirm('Hapus hutang ' + hutang[i].nama + '?')) { hutang.splice(i, 1); save(); renderAll(); }
+}
+function hapusSemuaHutangPembeli() {
+  if (!hutang.length) return alert('Hutang pembeli tos kosong!');
+  if (confirm('HAPUS SEMUA HUTANG PEMBELI?')) { hutang = []; save(); renderAll(); alert('Hutang pembeli tos bersih!'); }
+}
+
+/* ---------- KERUGIAN ---------- */
+function tambahRugi() {
+  let j = document.getElementById('rgJenis').value;
+  let nm = document.getElementById('rgNama').value;
+  let nom = Number(document.getElementById('rgNominal').value);
+  let tg = document.getElementById('rgTgl').value || new Date().toISOString().slice(0, 10);
+  if (!nm || !nom) return alert('Isi nama & nominal kerugian!');
+  rugiList.push({ jenis: j, nama: nm, nominal: nom, tgl: tg });
+  save();
+  document.getElementById('rgNama').value = '';
+  document.getElementById('rgNominal').value = '';
+  renderAll();
+  alert('Kerugian kacatet: ' + j + ' - ' + rp(nom));
+}
+function hapusSatuRugi(i) {
+  if (confirm('Hapus kerugian ' + rugiList[i].nama + '?')) { rugiList.splice(i, 1); save(); renderAll(); }
+}
+function hapusSemuaRugi() {
+  if (!rugiList.length) return alert('Kerugian tos kosong!');
+  if (confirm('HAPUS SEMUA KERUGIAN?')) { rugiList = []; save(); renderAll(); }
+}
+
+/* ---------- GAJI ---------- */
+function tambahGaji() {
+  let nm = document.getElementById('gjNama').value;
+  let jb = document.getElementById('gjJabatan').value;
+  let nom = Number(document.getElementById('gjNominal').value);
+  let bl = document.getElementById('gjBulan').value || new Date().toISOString().slice(0, 7);
+  let st = document.getElementById('gjStatus').value;
+  if (!nm || !nom) return alert('Isi nama & gaji!');
+  gajiList.push({ nama: nm, jabatan: jb, nominal: nom, bulan: bl, status: st });
+  save();
+  document.getElementById('gjNama').value = '';
+  document.getElementById('gjJabatan').value = '';
+  document.getElementById('gjNominal').value = '';
+  renderAll();
+  alert('Gaji ' + nm + ' kacatet!');
+}
+function hapusSatuGaji(i) {
+  if (confirm('Hapus gaji ' + gajiList[i].nama + '?')) { gajiList.splice(i, 1); save(); renderAll(); }
+}
+function hapusSemuaGaji() {
+  if (!gajiList.length) return alert('Gaji tos kosong!');
+  if (confirm('HAPUS SEMUA GAJI?')) { gajiList = []; save(); renderAll(); }
+}
+
+/* ---------- PENGATURAN ---------- */
+function previewNamaToko() {
+  let v = document.getElementById('setNama').value;
+  document.getElementById('previewNama').innerText = v || '(Kosong)';
+}
+
+function renderCart() {
+  let h = ''; let tot = 0;
+  Object.keys(cart).forEach(k => {
+    let p = produk[k]; if (!p) return;
+    let sub = p.harga * cart[k]; tot += sub;
+    h += `<div class="item"><span>${p.nama} x ${cart[k]}</span><b>${rp(sub)}</b></div>`;
+  });
+  document.getElementById('pesanan').innerHTML = h || 'Belum ada pesanan';
+  document.getElementById('totalPesanan').innerText = rp(tot);
+  let b = Number(document.getElementById('bayarInput').value || 0);
+  document.getElementById('kembalian').innerText = rp(Math.max(0, b - tot));
+  updateQris();
+}
+
+function bayar() {
+  let tot = Object.keys(cart).reduce((a, k) => a + (produk[k] ? produk[k].harga * cart[k] : 0), 0);
+  if (!tot) return alert('Pesanan kosong!');
+  if (bayarMode == 'QRIS') {
+    if (!confirm('Pembeli tos scan QRIS & tos bayar ' + rp(tot) + '?')) return;
+  }
+  let untung = Object.keys(cart).reduce((a, k) => a + (produk[k] ? ((produk[k].harga - (produk[k].modal || 0)) * cart[k]) : 0), 0);
+  Object.keys(cart).forEach(k => { if (produk[k]) produk[k].stok -= cart[k]; });
+  jual.push({
+    tgl: new Date().toISOString().slice(0, 10),
+    jam: new Date().toLocaleString('id-ID'),
+    total: tot, untung: untung, metode: bayarMode,
+    items: Object.keys(cart).map(k => produk[k] ? produk[k].nama + ' x' + cart[k] : '').join(', ')
+  });
+  cart = {};
+  document.getElementById('bayarInput').value = '';
+  save(); renderAll();
+  alert('Berhasil! ' + rp(tot));
+}
+
+function tambahProduk() {
+  let n = document.getElementById('pNama').value;
+  let h = Number(document.getElementById('pHarga').value);
+  let s = Number(document.getElementById('pStok').value);
+  let m = Number(document.getElementById('pModal').value || 0);
+  if (!n || !h) return alert('Isi nama & harga jual');
+  produk.push({ nama: n, harga: h, stok: s, modal: m });
+  save();
+  document.getElementById('pNama').value = '';
+  document.getElementById('pHarga').value = '';
+  document.getElementById('pModal').value = '';
+  document.getElementById('pStok').value = '0';
+  renderAll();
+  alert('Ditambah! Untung: ' + rp(h - m));
+}
+
+function tambahHutang() {
+  let n = document.getElementById('hNama').value;
+  let nom = Number(document.getElementById('hNominal').value);
+  let jt = document.getElementById('hJatuh').value;
+  if (!n || !nom) return alert('Isi lengkap');
+  hutang.push({ nama: n, nominal: nom, lunas: false, jatuhTempo: jt || '-' });
+  save();
+  document.getElementById('hJatuh').value = '';
+  renderAll();
+}
+
+function tambahSales() {
+  let salesNama = document.getElementById('sSales').value;
+  let nm = document.getElementById('sNama').value;
+  let q = Number(document.getElementById('sQty').value);
+  let sat = document.getElementById('sSatuan').value;
+  let h = Number(document.getElementById('sHarga').value);
+  let byr = document.getElementById('sBayar').value;
+  let jt = document.getElementById('sJatuh').value;
+  if (!salesNama || !nm || !q || !h) return alert('Isi lengkap!');
+  if (byr != 'TUNAI' && !jt) {
+    let hari = byr.includes('7') ? 7 : byr.includes('14') ? 14 : 30;
+    let d = new Date(); d.setDate(d.getDate() + hari);
+    jt = d.toISOString().slice(0, 10);
+  }
+  if (byr == 'TUNAI') jt = '-';
+  let modalPerPcs = Math.round(h / q);
+  let idx = produk.findIndex(p => p.nama.toLowerCase() == nm.toLowerCase());
+  if (idx >= 0) { produk[idx].stok += q; produk[idx].modal = modalPerPcs; }
+  else { produk.push({ nama: nm, harga: 0, stok: q, modal: modalPerPcs }); }
+
+  let rec = {
+    sales: salesNama, nama: nm, qty: q, satuan: sat, harga: h,
+    bayar: byr, jatuhTempo: jt, tgl: new Date().toLocaleString('id-ID'),
+    tglInput: new Date().toISOString().slice(0, 10),
+    bulan: new Date().toISOString().slice(0, 7),
+    lunas: (byr == 'TUNAI')
+  };
+  sales.push(rec);
+  if (byr != 'TUNAI') {
+    hutangSales.push({ sales: salesNama, nama: nm, qty: q, satuan: sat, nominal: h, bayar: byr, jatuhTempo: jt, tgl: rec.tgl, lunas: false });
+  }
+  save();
+  document.getElementById('sSales').value = '';
+  document.getElementById('sNama').value = '';
+  document.getElementById('sQty').value = '';
+  document.getElementById('sHarga').value = '';
+  document.getElementById('sJatuh').value = '';
+  renderAll();
+  alert('BERES! Stok ' + nm + ' nambah!');
+}
+
+function lunasHutangSales(i) {
+  hutangSales[i].lunas = true;
+  save(); renderAll();
+  alert('LUNAS!');
+}
+
+function simpanPengaturan() {
+  let n = document.getElementById('setNama').value.trim() || NAMA_AWAL;
+  localStorage.setItem(P + 'nama', n);
+  document.getElementById('namaToko').innerText = n;
+  document.getElementById('previewNama').innerText = n;
+  document.getElementById('loginJudul').innerHTML = n.replace(/ /g, '<br>');
+  document.getElementById('qrisNamaToko').innerText = n;
+  alert('Nama toko diganti jadi:\n' + n);
+}
+
+function backupData() {
+  let data = { produk, jual, hutang, sales, hutangSales, rugiList, gajiList,
+               nama: localStorage.getItem(P + 'nama'),
+               qris: localStorage.getItem(P + 'qris'),
+               tgl: new Date().toISOString() };
+  let blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'backup-' + NAMA_AWAL.toLowerCase().replace(/ /g, '-') + '-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  alert('Backup ka-download!');
+}
+
+function restoreData(e) {
+  let f = e.target.files[0];
+  if (!f) return;
+  let r = new FileReader();
+  r.onload = function() {
+    try {
+      let d = JSON.parse(r.result);
+      produk = d.produk || produk; jual = d.jual || jual; hutang = d.hutang || hutang;
+      sales = d.sales || sales; hutangSales = d.hutangSales || hutangSales;
+      rugiList = d.rugiList || rugiList; gajiList = d.gajiList || gajiList;
+      if (d.nama) {
+        localStorage.setItem(P + 'nama', d.nama);
+        document.getElementById('namaToko').innerText = d.nama;
+        document.getElementById('setNama').value = d.nama;
+        document.getElementById('previewNama').innerText = d.nama;
+      }
+      if (d.qris) { localStorage.setItem(P + 'qris', d.qris); document.getElementById('setQris').value = d.qris; }
+      save(); renderAll(); alert('Restore berhasil!');
+    } catch (err) { alert('File salah!'); }
+  };
+  r.readAsText(f);
+}
+
+function simpanPin() {
+  if (mode !== 'BOS') return alert('Ngan BOS nu bisa ganti PIN!');
+  let k = document.getElementById('pinKasir').value;
+  let b = document.getElementById('pinBos').value;
+  if (k && k.length != 4) return alert('PIN Kasir kudu 4 angka!');
+  if (b && b.length != 4) return alert('PIN Bos kudu 4 angka!');
+  if (k) localStorage.setItem(P + 'pin_kasir', k);
+  if (b) localStorage.setItem(P + 'pin_bos', b);
+  alert('PIN baru tos disimpen ku Bos!');
+}
+
+function keluar() {
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('pinInput').value = '';
+}
+
+function unduhExcel() {
+  let csv = 'No,Tanggal,Jam,Items,Metode,Omset,Untung\n' +
+    jual.map((j, i) => (i + 1) + ',' + j.tgl + ',' + (j.jam || '') + ',"' + j.items + '",' + j.metode + ',' + j.total + ',' + (j.untung || 0)).join('\n');
+  let blob = new Blob([csv], { type: 'text/csv' });
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'laporan.csv';
+  a.click();
+}
+
+function kirimWA() {
+  let txt = 'Laporan ' + NAMA_AWAL + ' - Total: ' + rp(jual.reduce((a, j) => a + j.total, 0));
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt));
+}
+
+/* ---------- RENDER UTAMA ---------- */
+function renderAll() {
+  // Kasir - Produk
+  let q = (document.getElementById('cari').value || '').toLowerCase();
+  let filt = produk.map((p, i) => ({ ...p, idx: i })).filter(p => p.nama.toLowerCase().includes(q));
+  document.getElementById('listKasir').innerHTML = filt.map(p => `
+    <div class="prod">
+      <b>${p.nama}</b>
+      <div class="harga">${rp(p.harga)}</div>
+      <div>Stok: ${p.stok}</div>
+      <div>Sisa: ${p.stok - (cart[p.idx] || 0)}</div>
+      <div class="flex" style="margin-top:8px">
+        <button class="btn minus" onclick="minCart(${p.idx})">⬇️</button>
+        <button class="btn plus" onclick="addCart(${p.idx})">⬆️</button>
+      </div>
+      <div>Di pesanan: ${cart[p.idx] || 0}</div>
+    </div>`).join('');
+  renderCart();
+
+  let hari = new Date().toISOString().slice(0, 10);
+  document.getElementById('totalHari').innerText = rp(jual.filter(j => j.tgl == hari).reduce((a, j) => a + j.total, 0));
+  document.getElementById('tgl').innerText = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  // Daftar Produk
+  let qp = (document.getElementById('cariProduk') ? document.getElementById('cariProduk').value || '' : '').toLowerCase();
+  let fp = produk.map((p, i) => ({ ...p, idx: i })).filter(p => p.nama.toLowerCase().includes(qp));
+  document.getElementById('listProduk').innerHTML = fp.map(p => `
+    <tr>
+      <td>${p.idx + 1}</td><td><b>${p.nama}</b></td>
+      <td>${rp(p.harga)}</td><td>${rp(p.modal || 0)}</td>
+      <td class="untung">${rp((p.harga || 0) - (p.modal || 0))}</td>
+      <td>${p.stok}</td>
+      <td>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <button class="btn btn-green stokbtn" onclick="stokPlus(${p.idx})">⬆️</button>
+          <button class="btn btn-red stokbtn" onclick="stokMin(${p.idx})">⬇️</button>
+          <button class="btn" style="padding:4px;font-size:12px" onclick="produk.splice(${p.idx},1);save();renderAll()">Hapus</button>
+        </div>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="7">Belum ada produk</td></tr>';
+
+  // Laporan
+  document.getElementById('totTrx').innerText = jual.length;
+  document.getElementById('totJual').innerText = rp(jual.reduce((a, j) => a + j.total, 0));
+  document.getElementById('totMetode').innerText =
+    'QRIS: ' + rp(jual.filter(j => j.metode == 'QRIS').reduce((a, j) => a + j.total, 0)) +
+    ' | Tunai: ' + rp(jual.filter(j => j.metode != 'QRIS').reduce((a, j) => a + j.total, 0));
+
+  document.getElementById('listLaporan').innerHTML = jual.map((j, i) => `
+    <div class="trx">
+      <div style="display:flex;justify-content:space-between">
+        <b>#${i + 1} - ${j.metode == 'QRIS' ? '📱 QRIS' : '💵 TUNAI'}</b>
+        <span>🕒 ${j.jam || j.tgl}</span>
+      </div>
+      <div>${j.items}</div>
+      <div style="display:flex;justify-content:space-between">
+        <span>Omset: <b>${rp(j.total)}</b></span>
+        <span>Untung: <b style="color:#0a8a3a">${rp(j.untung || 0)}</b></span>
+      </div>
+      <button class="btn btn-red" style="padding:6px;margin-top:6px;font-size:13px" onclick="hapusSatuRiwayat(${i})">❌ Hapus Transaksi Ieu</button>
+    </div>`).join('') || 'Belum ada transaksi!';
+
+  // Hutang Pembeli
+  document.getElementById('listHutang').innerHTML = hutang.map((h, i) => `
+    <div class="item">
+      <span>${h.nama} - ${h.lunas ? 'LUNAS ✅' : 'Belum Lunas'}<br>
+        <small>📅 Jatuh Tempo: ${fmtTgl(h.jatuhTempo || '-')}${!h.lunas ? sisaHari(h.jatuhTempo || '-') : ''}</small><br>
+        <button class="btn btn-red del" onclick="hapusSatuHutangPembeli(${i})">❌ Hapus</button>
+      </span>
+      <span>${rp(h.nominal)} <button class="btn btn-green" style="width:auto" onclick="hutang[${i}].lunas=true;save();renderAll()">Lunas</button></span>
+    </div>`).join('') || 'Tidak ada hutang';
+
+  // Hutang Sales
+  let hsBelum = hutangSales.filter(h => !h.lunas);
+  document.getElementById('totHutangSales').innerText = rp(hsBelum.reduce((a, h) => a + h.nominal, 0));
+  document.getElementById('listSales').innerHTML = hutangSales.map((h, i) => {
+    let jt = h.jatuhTempo || '-';
+    return `<div class="item">
+      <span><b>${h.sales || '-'}</b> - ${h.nama || '-'} x ${h.qty || 0} ${h.satuan || ''}<br>
+        ${h.bayar} | Ambil: ${h.tgl}<br>
+        <span class="${sisaHari(jt).includes('TELAT') || sisaHari(jt).includes('HARI INI') ? 'jatuh' : 'jatuh-ok'}">📅 Jatuh Tempo: ${fmtTgl(jt)}${!h.lunas ? sisaHari(jt) : ''}</span><br>
+        ${h.lunas ? 'LUNAS ✅' : 'Belum Lunas ⏳'}<br>
+        <button class="btn btn-red del" onclick="hapusSatuHutangSales(${i})">❌ Hapus Hutang Ieu</button>
+      </span>
+      <span>${rp(h.nominal)} ${!h.lunas ? `<button class="btn btn-green" style="width:auto" onclick="lunasHutangSales(${i})">Lunas</button>` : ''}</span>
+    </div>`;
+  }).join('') || 'Tidak ada hutang ka sales - Bersih!';
+
+  document.getElementById('listSalesRiwayat').innerHTML = sales.map((s, idx) => `
+    <div class="item">
+      <span><b>${s.sales || '-'}</b> - ${s.nama || '-'} x ${s.qty || 0} ${s.satuan || ''}<br>
+        ${s.bayar} | 📅 Jatuh Tempo: ${fmtTgl(s.jatuhTempo || '-')} | ${s.tgl} - ${s.lunas ? 'LUNAS ✅' : 'Tempo ⏳'}<br>
+        <button class="btn btn-red del" onclick="hapusSatuRiwayatSales(${idx})">❌ Hapus Riwayat Ieu</button>
+      </span>
+      <b>${rp(s.harga || 0)}</b>
+    </div>`).join('') || 'Belum ada';
+
+  // Modal & Untung - Total
+  let omset = jual.reduce((a, j) => a + j.total, 0);
+  let modStok = produk.reduce((a, p) => a + (p.modal || 0) * p.stok, 0);
+  let modSales = sales.reduce((a, s) => a + s.harga, 0);
+  let mod = modStok + modSales;
+  let untungKotor = jual.reduce((a, j) => a + (j.untung || 0), 0);
+  let totRugiAll = rugiList.reduce((a, r) => a + r.nominal, 0);
+  let totGajiAll = gajiList.reduce((a, g) => a + g.nominal, 0);
+  let bersih = untungKotor - totRugiAll - totGajiAll;
+
+  document.getElementById('mOmset').innerText = rp(omset);
+  document.getElementById('mModal').innerText = rp(mod);
+  document.getElementById('mUntung').innerText = rp(untungKotor);
+  document.getElementById('mRugi').innerText = rp(totRugiAll);
+  document.getElementById('mGaji').innerText = rp(totGajiAll);
+  document.getElementById('mBersih').innerText = rp(bersih);
+
+  // Per Hari
+  let perHari = {};
+  jual.forEach(j => {
+    let k = j.tgl || ''; if (!k) return;
+    perHari[k] = perHari[k] || { omset: 0, untung: 0, modal: 0, rugi: 0 };
+    perHari[k].omset += j.total; perHari[k].untung += (j.untung || 0);
+  });
+  sales.forEach(s => {
+    let k = s.tglInput || ambilTanggal(s.tgl); if (!k) return;
+    perHari[k] = perHari[k] || { omset: 0, untung: 0, modal: 0, rugi: 0 };
+    perHari[k].modal += s.harga;
+  });
+  rugiList.forEach(r => {
+    let k = r.tgl || ''; if (!k) return;
+    perHari[k] = perHari[k] || { omset: 0, untung: 0, modal: 0, rugi: 0 };
+    perHari[k].rugi += r.nominal;
+  });
+  let keysHari = Object.keys(perHari).sort();
+  document.getElementById('listPerHari').innerHTML = keysHari.map(k => {
+    let p = perHari[k]; let b = p.untung - p.rugi;
+    return `<tr><td><b>${fmtTgl(k)}</b></td><td>${rp(p.omset)}</td><td>${rp(p.modal)}</td><td class="untung">${rp(p.untung)}</td><td style="color:#e53935">${rp(p.rugi)}</td><td style="font-weight:bold;color:${b >= 0 ? '#0a8a3a' : '#e53935'}">${rp(b)}</td></tr>`;
+  }).join('') || '<tr><td colspan="6">Belum ada data per hari</td></tr>';
+
+  document.getElementById('listPerHariDetail').innerHTML = keysHari.slice().reverse().map(k => {
+    let p = perHari[k]; let b = p.untung - p.rugi;
+    return `<div class="trx"><b>${fmtTgl(k)}</b><br>Omset: ${rp(p.omset)} | Modal Sales: ${rp(p.modal)}<br>Untung: <b style="color:#0a8a3a">${rp(p.untung)}</b> - Rugi: <b style="color:#e53935">${rp(p.rugi)}</b><br>Untung Bersih Hari Itu: <b style="color:${b >= 0 ? '#0a8a3a' : '#e53935'}">${rp(b)}</b></div>`;
+  }).join('') || 'Belum ada data';
+
+  // Per Bulan
+  let per = {};
+  jual.forEach(j => {
+    let k = (j.tgl || '').slice(0, 7); if (!k) return;
+    per[k] = per[k] || { omset: 0, untung: 0, modal: 0, rugi: 0, gaji: 0 };
+    per[k].omset += j.total; per[k].untung += (j.untung || 0);
+  });
+  sales.forEach(s => {
+    let k = s.bulan || ambilBulan(s.tgl); if (!k) return;
+    per[k] = per[k] || { omset: 0, untung: 0, modal: 0, rugi: 0, gaji: 0 };
+    per[k].modal += s.harga;
+  });
+  rugiList.forEach(r => {
+    let k = (r.tgl || '').slice(0, 7); if (!k) return;
+    per[k] = per[k] || { omset: 0, untung: 0, modal: 0, rugi: 0, gaji: 0 };
+    per[k].rugi += r.nominal;
+  });
+  gajiList.forEach(g => {
+    let k = g.bulan || ''; if (!k) return;
+    per[k] = per[k] || { omset: 0, untung: 0, modal: 0, rugi: 0, gaji: 0 };
+    per[k].gaji += g.nominal;
+  });
+  let keys = Object.keys(per).sort();
+  document.getElementById('listPerBulan').innerHTML = keys.map(k => {
+    let p = per[k]; let b = p.untung - p.rugi - p.gaji;
+    return `<tr><td><b>${namaBulan(k)}</b></td><td>${rp(p.omset)}</td><td>${rp(p.modal)}</td><td class="untung">${rp(p.untung)}</td><td style="color:#e53935">${rp(p.rugi)}</td><td style="color:#ff9800">${rp(p.gaji)}</td><td style="font-weight:bold;color:${b >= 0 ? '#0a8a3a' : '#e53935'}">${rp(b)}</td></tr>`;
+  }).join('') || '<tr><td colspan="7">Belum ada data per bulan</td></tr>';
+
+  document.getElementById('listPerBulanDetail').innerHTML = keys.slice().reverse().map(k => {
+    let p = per[k]; let b = p.untung - p.rugi - p.gaji;
+    return `<div class="trx"><b>${namaBulan(k)}</b><br>Omset: ${rp(p.omset)} | Modal Sales: ${rp(p.modal)}<br>Untung: <b style="color:#0a8a3a">${rp(p.untung)}</b> - Rugi: <b style="color:#e53935">${rp(p.rugi)}</b> - Gaji: <b style="color:#ff9800">${rp(p.gaji)}</b><br>Untung Bersih: <b style="color:${b >= 0 ? '#0a8a3a' : '#e53935'}">${rp(b)}</b></div>`;
+  }).join('') || 'Belum ada data';
+
+  // Kerugian & Gaji List
+  document.getElementById('totRugi').innerText = rp(totRugiAll);
+  document.getElementById('listRugi').innerHTML = rugiList.map((r, i) => `
+    <div class="item">
+      <span><b>${r.jenis}</b> - ${r.nama}<br><small>${fmtTgl(r.tgl)}</small><br>
+        <button class="btn btn-red del" onclick="hapusSatuRugi(${i})">❌ Hapus</button>
+      </span>
+      <b style="color:#e53935">-${rp(r.nominal)}</b>
+    </div>`).join('') || 'Belum ada kerugian - Alhamdulillah!';
+
+  document.getElementById('totGaji').innerText = rp(totGajiAll);
+  document.getElementById('totGajiBelum').innerText = rp(gajiList.filter(g => g.status != 'Sudah Dibayar').reduce((a, g) => a + g.nominal, 0));
+  document.getElementById('listGaji').innerHTML = gajiList.map((g, i) => `
+    <div class="item">
+      <span><b>${g.nama}</b> - ${g.jabatan || '-'}<br><small>${namaBulan(g.bulan)} | ${g.status}</small><br>
+        <button class="btn btn-red del" onclick="hapusSatuGaji(${i})">❌ Hapus</button>
+      </span>
+      <span>${rp(g.nominal)} ${g.status != 'Sudah Dibayar' ? `<button class="btn btn-green" style="width:auto" onclick="gajiList[${i}].status='Sudah Dibayar';save();renderAll()">Bayar</button>` : ''}</span>
+    </div>`).join('') || 'Belum ada gaji';
+
+  // Grafik
+  let g = {};
+  jual.forEach(j => g[j.tgl] = (g[j.tgl] || 0) + j.total);
+  document.getElementById('listGrafik').innerHTML = Object.entries(g).slice(-7).map(([t, v]) => `
+    <div>${t}: ${rp(v)}<div style="background:#0a8a3a;height:12px;width:${Math.min(100, v / 1000)}%;border-radius:4px"></div></div>`).join('') || 'Belum ada data';
+
+  let ib = document.getElementById('infoBackup');
+  if (ib) ib.innerText = 'Produk: ' + produk.length + ' | Transaksi: ' + jual.length + ' | Hutang: ' + hutang.length + ' | Rugi: ' + rugiList.length + ' | Gaji: ' + gajiList.length;
+}
+renderAll();
+</script>
+</body>
+</html>
