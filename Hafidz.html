@@ -34,7 +34,6 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <button onclick="show('pengaturan')">⚙️ Pengaturan</button>
 <button class="red" onclick="keluar()">🚪 KELUAR</button>
 <button onclick="toggleDrawer(false)">❌ Tutup</button></div>
-
 <div id="kasir">
 <div class="card"><div style="background:#e8f5e9;padding:10px;border-radius:10px;text-align:center">Total Hari Ini: <b id="totalHari">Rp 0</b><br><small id="tgl"></small></div></div>
 <div style="margin:0 12px"><input class="search" id="cari" placeholder="🔍 Cari produk... ketik Mie / Kopi / Rokok" oninput="renderAll()"></div>
@@ -46,15 +45,17 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold"><span>Kembalian</span><span id="kembalian">Rp 0</span></div>
 <button class="btn btn-yellow" style="margin-top:10px" onclick="bayar()">BAYAR TUNAI ➜</button></div>
 </div>
-
 <div id="produk" class="hidden"><div class="card"><b>Tambah Produk</b><input id="pNama" placeholder="Nama Barang"><input id="pHarga" type="number" placeholder="Harga"><input id="pStok" type="number" placeholder="Stok"><input id="pModal" type="number" placeholder="Modal per pcs"><button class="btn btn-green" onclick="tambahProduk()">+ TAMBAH PRODUK</button><div id="listProduk"></div></div></div>
 <div id="laporan" class="hidden"><div class="card"><b>Laporan</b><div id="listLaporan"></div><button class="btn btn-red" onclick="resetLaporan()">Hapus Laporan</button></div></div>
 <div id="hutang" class="hidden"><div class="card"><b>Hutang Pembeli</b><input id="hNama" placeholder="Nama Pembeli"><input id="hNominal" type="number" placeholder="Nominal"><button class="btn btn-green" onclick="tambahHutang()">+ TAMBAH HUTANG</button><div id="listHutang"></div></div></div>
 <div id="grafik" class="hidden"><div class="card"><b>Grafik Penjualan</b><div id="listGrafik"></div></div></div>
 <div id="sales" class="hidden"><div class="card"><b>Ambil Barang Tl Sales</b><input id="sNama" placeholder="Nama Barang"><input id="sQty" type="number" placeholder="Jumlah"><input id="sHarga" type="number" placeholder="Total Harga"><button class="btn btn-green" onclick="tambahSales()">+ SIMPAN</button><div id="listSales"></div></div></div>
 <div id="modal" class="hidden"><div class="card"><b>Modal & Untung</b><div>Modal: <b id="mModal"></b></div><div>Omset: <b id="mOmset"></b></div><div>Untung: <b id="mUntung"></b></div></div></div>
-<div id="pengaturan" class="hidden"><div class="card"><b>Pengaturan - Ganti Nama Toko</b><input id="setNama"><button class="btn btn-green" onclick="simpanPengaturan()">SIMPAN PENGATURAN</button><p><small>Ngaran bisa diganti lamun konsumen menta ganti.</small></p></div></div>
-
+<div id="pengaturan" class="hidden">
+<div class="card"><b>Pengaturan - Ganti Nama Toko</b><input id="setNama"><button class="btn btn-green" onclick="simpanPengaturan()">SIMPAN PENGATURAN</button><p><small>Ngaran bisa diganti lamun konsumen menta ganti.</small></p></div>
+<div class="card" style="border:2px solid #1a73e8"><h3>💾 BACKUP & PINDAH HP - No. 1 TOS DIBENERKEUN!</h3><p>Mun HP rusak / ganti HP, data teu leungit deui!<br><b>Cara Backup:</b> Pencet BACKUP -> File ka-download -> Simpen di Google Drive / WA Bos<br><b>Cara Pindah HP:</b> Di HP baru, buka aplikasi -> Pengaturan -> Pilih File Backup -> RESTORE!</p><div id="infoBackup">Produk: 0 | Transaksi: 0 | Hutang: 0</div><br><button class="btn" style="background:#1a73e8;color:#fff" onclick="backupData()">💾 BACKUP SEKARANG - DOWNLOAD FILE</button><br><br><button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE - PILIH FILE BACKUP</button><input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)"><br><br><button class="btn btn-green" onclick="backupData()">💬 KIRIM BACKUP KE WA / DRIVE</button><p style="color:red">⚠️ Restore bakal nimpa data lama di HP ieu! Backup heula samemeh restore!</p></div>
+<div class="card" style="border:2px solid #ffcc00"><h3>🔒 GANTI PIN - LEUWIH AMAN!</h3><p>PIN lama: Kasir 111, Bos 1234 (Gampang ditebak!)<br>Ganti ku PIN baru minimal 4 angka, ulah 1234 / 1111 / tanggal lahir!</p><b>PIN KASIR BARU (4-6 angka):</b><input id="pinKasir" type="number" placeholder="Conto: 5729"><b>PIN BOS BARU (6 angka, beda jeung Kasir):</b><input id="pinBos" type="number" placeholder="Conto: 842715"><button class="btn btn-yellow" onclick="simpanPin()">🔒 SIMPAN PIN BARU</button></div>
+</div>
 <script>
 let produk=JSON.parse(localStorage.getItem('hafidz_produk')||'[{"nama":"Kopi","harga":2000,"stok":44,"modal":1200}]');
 let cart={};let bayarMode='TUNAI';let jual=JSON.parse(localStorage.getItem('hafidz_jual')||'[]');
@@ -72,6 +73,9 @@ function tambahProduk(){let n=document.getElementById('pNama').value,h=Number(do
 function tambahHutang(){let n=document.getElementById('hNama').value,nom=Number(document.getElementById('hNominal').value);if(!n||!nom)return alert('Isi lengkap');hutang.push({nama:n,nominal:nom,lunas:false});save();renderAll()}
 function tambahSales(){let n=document.getElementById('sNama').value,q=Number(document.getElementById('sQty').value),h=Number(document.getElementById('sHarga').value);sales.push({nama:n,qty:q,harga:h,tgl:new Date().toLocaleDateString('id-ID')});save();renderAll()}
 function simpanPengaturan(){let n=document.getElementById('setNama').value||'WARUNG HAFIDZ';localStorage.setItem('hafidz_nama',n);document.getElementById('namaToko').innerText=n;alert('Nama diganti jadi: '+n)}
+function backupData(){let data={produk,jual,hutang,sales,nama:localStorage.getItem('hafidz_nama'),tgl:new Date().toISOString()};let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-hafidz-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('Backup ka-download! Simpen di Drive / WA Bos!')}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{let d=JSON.parse(r.result);produk=d.produk||produk;jual=d.jual||jual;hutang=d.hutang||hutang;sales=d.sales||sales;save();renderAll();alert('Restore berhasil!')}catch(err){alert('File backup salah!')}};r.readAsText(f)}
+function simpanPin(){let k=document.getElementById('pinKasir').value,b=document.getElementById('pinBos').value;if(k.length<4)return alert('PIN Kasir minimal 4 angka!');if(b&&b.length<6)return alert('PIN Bos 6 angka!');if(k) localStorage.setItem('hafidz_pin_kasir',k);if(b) localStorage.setItem('hafidz_pin_bos',b);alert('PIN baru tos disimpen! Kasir: '+k+' Bos: '+b)}
 function keluar(){show('kasir')}function resetLaporan(){if(confirm('Hapus laporan?')){jual=[];save();renderAll()}}
 function renderAll(){let q=(document.getElementById('cari').value||'').toLowerCase();let filt=produk.map((p,i)=>({...p,idx:i})).filter(p=>p.nama.toLowerCase().includes(q));document.getElementById('jmlProd').innerText='- '+filt.length+' produk';document.getElementById('listKasir').innerHTML=filt.map(p=>`<div class="prod"><b>${p.nama}</b><div class="harga">${rp(p.harga)}</div><div>Stok: ${p.stok}</div><div>Sisa mun dibeli: ${p.stok-(cart[p.idx]||0)}</div><div class="flex" style="margin-top:8px"><button class="btn minus" onclick="minCart(${p.idx})">⬇️</button><button class="btn plus" onclick="addCart(${p.idx})">⬆️</button></div><div>Di pesanan: ${cart[p.idx]||0}</div></div>`).join('')||'Belum ada barang';renderCart();
 let hari=new Date().toISOString().slice(0,10);document.getElementById('totalHari').innerText=rp(jual.filter(j=>j.tgl==hari).reduce((a,j)=>a+j.total,0));document.getElementById('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -80,6 +84,7 @@ document.getElementById('listLaporan').innerHTML=jual.slice().reverse().map(j=>`
 document.getElementById('listHutang').innerHTML=hutang.map((h,i)=>`<div class="item"><span>${h.nama} - ${h.lunas?'LUNAS ✅':'Belum Lunas'}</span><span>${rp(h.nominal)} <button class="btn btn-green" style="width:auto" onclick="hutang[${i}].lunas=true;save();renderAll()">Lunas</button></span></div>`).join('')||'Tidak ada hutang';
 document.getElementById('listSales').innerHTML=sales.map(s=>`<div class="item"><span>${s.nama} x ${s.qty}<br>${s.tgl}</span><b>${rp(s.harga)}</b></div>`).join('')||'Belum ada';
 let omset=jual.reduce((a,j)=>a+j.total,0);let mod=produk.reduce((a,p)=>a+p.modal*p.stok,0)+sales.reduce((a,s)=>a+s.harga,0);document.getElementById('mOmset').innerText=rp(omset);document.getElementById('mModal').innerText=rp(mod);document.getElementById('mUntung').innerText=rp(Math.max(0,omset-mod));
-let g={};jual.forEach(j=>g[j.tgl]=(g[j.tgl]||0)+j.total);document.getElementById('listGrafik').innerHTML=Object.entries(g).slice(-7).map(([t,v])=>`<div>${t}: ${rp(v)}<div style="background:#0a8a3a;height:12px;width:${Math.min(100,v/1000)}%;border-radius:4px"></div></div>`).join('')||'Belum ada data';}
+let g={};jual.forEach(j=>g[j.tgl]=(g[j.tgl]||0)+j.total);document.getElementById('listGrafik').innerHTML=Object.entries(g).slice(-7).map(([t,v])=>`<div>${t}: ${rp(v)}<div style="background:#0a8a3a;height:12px;width:${Math.min(100,v/1000)}%;border-radius:4px"></div></div>`).join('')||'Belum ada data';
+let ib=document.getElementById('infoBackup');if(ib)ib.innerText='Produk: '+produk.length+' | Transaksi: '+jual.length+' | Hutang: '+hutang.length;}
 renderAll();
 </script></body></html>
