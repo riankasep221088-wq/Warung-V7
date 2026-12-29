@@ -1,1 +1,94 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>WARUNG HAFIDZ</title></head><body><script>fetch('index.html').then(r=>r.text()).then(t=>{let x=t;x=x.replace(/barang=\[.*?\]/,'barang=[]');x=x.replaceAll('HARAPAN MAJU','HAFIDZ').replaceAll('Harapan Maju','Hafidz');x=x.replaceAll('1111','__K__').replaceAll('1234','__B__');x=x.replaceAll('222','2222').replaceAll('1357','2222');x=x.replaceAll('__K__','1111').replaceAll('__B__','1234');document.open();document.write(x);document.close();});</script></body></html>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARUNG HAFIDZ</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f1f1;padding-bottom:80px}
+.header{background:#1a73e8;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+.header h2{margin:0}.total{background:#fff;margin:10px;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
+.card{background:#fff;margin:10px;padding:12px;border-radius:10px}
+input,select,button{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{background:#1a73e8;color:#fff;border:none;font-weight:bold;cursor:pointer}
+.btn-yellow{background:#ffcc00;color:#000}.btn-green{background:#00a651}.btn-red{background:#e53935}.btn-gray{background:#666}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:8px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
+.nav button{background:#fff;color:#333;font-size:12px;border-radius:0}
+.nav button.active{background:#1a73e8;color:#fff}
+.hidden{display:none}.flex{display:flex;gap:8px}.flex>*{flex:1}
+.topmenu{background:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}
+</style></head>
+<body>
+<div class="header"><h2 id="namaToko">WARUNG HAFIDZ</h2><small>Mode KASIR - Bos Pengendali</small></div>
+<div class="topmenu"><b>☰ DAFTAR MENU</b><button onclick="bukaMenu()" style="width:auto;padding:6px 14px">Buka</button></div>
+
+<div id="menuList" class="card hidden">
+<button onclick="show('kasir')">🛒 Kasir</button>
+<button onclick="show('produk')">📦 Produk</button>
+<button onclick="show('laporan')">📊 Laporan</button>
+<button onclick="show('hutang')">💰 Hutang Pembeli</button>
+<button onclick="show('grafik')">📈 Grafik Penjualan</button>
+<button onclick="show('sales')">🚚 Ambil Barang Tl Sales</button>
+<button onclick="show('modal')">💰 Modal & Untung</button>
+<button onclick="show('pengaturan')">⚙️ Pengaturan</button>
+<button class="btn-red" onclick="keluar()">🚪 KELUAR</button>
+</div>
+
+<div id="kasir">
+<div class="total">Total Hari Ini: <span id="totalHari">Rp 0</span><br><small id="tgl">-</small></div>
+<div class="card"><b>Cari Produk...</b><input id="cari" placeholder="Mie / Kopi / Rokok" oninput="renderProdukKasir()">
+<div id="listKasir"></div></div>
+<div class="card"><b>PESANAN</b><div id="pesanan"></div>
+<div class="flex"><button id="btnTunai" onclick="setBayar('TUNAI')">TUNAI</button><button id="btnQris" onclick="setBayar('QRIS')" style="background:#eee;color:#000">QRIS</button></div>
+<input id="bayarInput" type="number" placeholder="Bayar berapa?"><div>Kembalian: <b id="kembalian">Rp 0</b></div>
+<div>Total Pesanan: <b id="totalPesanan">Rp 0</b></div>
+<button class="btn-yellow" onclick="bayar()">BAYAR TUNAI</button></div>
+</div>
+
+<div id="produk" class="hidden"><div class="card"><b>Tambah Produk</b>
+<input id="pNama" placeholder="Nama Barang"><input id="pHarga" type="number" placeholder="Harga"><input id="pStok" type="number" placeholder="Stok"><input id="pModal" type="number" placeholder="Modal per pcs (buat untung)">
+<button onclick="tambahProduk()">+ TAMBAH PRODUK</button><div id="listProduk"></div></div></div>
+
+<div id="laporan" class="hidden"><div class="card"><b>Laporan Penjualan</b><div id="listLaporan"></div><button class="btn-red" onclick="resetLaporan()">Hapus Laporan</button></div></div>
+<div id="hutang" class="hidden"><div class="card"><b>Hutang Pembeli</b><input id="hNama" placeholder="Nama Pembeli"><input id="hNominal" type="number" placeholder="Nominal Hutang"><button onclick="tambahHutang()">+ TAMBAH HUTANG</button><div id="listHutang"></div></div></div>
+<div id="grafik" class="hidden"><div class="card"><b>Grafik Penjualan (7 Hari Terakhir)</b><div id="listGrafik"></div></div></div>
+<div id="sales" class="hidden"><div class="card"><b>Ambil Barang Tl Sales</b><input id="sNama" placeholder="Nama Barang Sales"><input id="sQty" type="number" placeholder="Jumlah"><input id="sHarga" type="number" placeholder="Total Harga Sales"><button onclick="tambahSales()">+ SIMPAN AMBIL BARANG</button><div id="listSales"></div></div></div>
+<div id="modal" class="hidden"><div class="card"><b>Modal & Untung</b><div>Total Modal: <b id="mModal">Rp 0</b></div><div>Total Omset: <b id="mOmset">Rp 0</b></div><div>Total Untung: <b id="mUntung">Rp 0</b></div></div></div>
+<div id="pengaturan" class="hidden"><div class="card"><b>Pengaturan Toko</b>
+<label>Ganti Nama Toko (lamun konsumen menta ganti)</label><input id="setNama" placeholder="WARUNG HAFIDZ">
+<label>No HP Toko</label><input id="setHp" placeholder="08...">
+<button class="btn-green" onclick="simpanPengaturan()">SIMPAN PENGATURAN</button><p><small>Ngaran bisa diganti iraha wae, teu kudu bongkar file.</small></p></div></div>
+
+<div class="nav">
+<button class="active" onclick="show('kasir')">Beranda</button><button onclick="show('kasir')">Kasir</button><button onclick="show('produk')">Produk</button><button onclick="show('laporan')">Riwayat</button>
+</div>
+
+<script>
+let produk=JSON.parse(localStorage.getItem('hafidz_produk')||'[{"nama":"Kopi","harga":2000,"stok":44,"modal":1200},{"nama":"Mie Goreng","harga":3500,"stok":20,"modal":2500}]');
+let cart=[];let bayarMode='TUNAI';let jual=JSON.parse(localStorage.getItem('hafidz_jual')||'[]');
+let hutang=JSON.parse(localStorage.getItem('hafidz_hutang')||'[]');let sales=JSON.parse(localStorage.getItem('hafidz_sales')||'[]');
+let nama=localStorage.getItem('hafidz_nama')||'WARUNG HAFIDZ';
+document.getElementById('namaToko').innerText=nama;document.getElementById('setNama').value=nama;
+function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+function save(){localStorage.setItem('hafidz_produk',JSON.stringify(produk));localStorage.setItem('hafidz_jual',JSON.stringify(jual));localStorage.setItem('hafidz_hutang',JSON.stringify(hutang));localStorage.setItem('hafidz_sales',JSON.stringify(sales))}
+function bukaMenu(){document.getElementById('menuList').classList.toggle('hidden')}
+function show(id){['kasir','produk','laporan','hutang','grafik','sales','modal','pengaturan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('menuList').classList.add('hidden');renderAll()}
+function renderProdukKasir(){let q=(document.getElementById('cari').value||'').toLowerCase();let h='';produk.forEach((p,i)=>{if(p.nama.toLowerCase().includes(q))h+=`<div class="item"><span><b>${p.nama}</b><br>${rp(p.harga)} - Stok: ${p.stok}</span><button style="width:auto" onclick="addCart(${i})">+ Tambah</button></div>`});document.getElementById('listKasir').innerHTML=h||'Belum ada barang'}
+function addCart(i){let f=cart.find(c=>c.i==i);if(f)f.qty++;else cart.push({i,qty:1});renderCart()}
+function renderCart(){let h='';let tot=0;cart.forEach((c,idx)=>{let p=produk[c.i];let sub=p.harga*c.qty;tot+=sub;h+=`<div class="item"><span>${p.nama} x ${c.qty}</span><span>${rp(sub)} <button style="width:auto;background:red" onclick="cart.splice(${idx},1);renderCart()">x</button></span></div>`});document.getElementById('pesanan').innerHTML=h||'Belum ada pesanan';document.getElementById('totalPesanan').innerText=rp(tot);let b=Number(document.getElementById('bayarInput').value||0);document.getElementById('kembalian').innerText=rp(Math.max(0,b-tot))}
+function setBayar(m){bayarMode=m;document.getElementById('btnTunai').style.background=m=='TUNAI'?'#1a73e8':'#eee';document.getElementById('btnTunai').style.color=m=='TUNAI'?'#fff':'#000';document.getElementById('btnQris').style.background=m=='QRIS'?'#1a73e8':'#eee';document.getElementById('btnQris').style.color=m=='QRIS'?'#fff':'#000'}
+function bayar(){if(!cart.length)return alert('Pesanan kosong!');let tot=cart.reduce((a,c)=>a+produk[c.i].harga*c.qty,0);cart.forEach(c=>produk[c.i].stok-=c.qty);jual.push({tgl:new Date().toISOString().slice(0,10),total:tot,metode:bayarMode,items:cart.map(c=>produk[c.i].nama+' x'+c.qty).join(', ')});cart=[];save();renderAll();alert('Berhasil! Total '+rp(tot))}
+function tambahProduk(){let n=document.getElementById('pNama').value,h=Number(document.getElementById('pHarga').value),s=Number(document.getElementById('pStok').value),m=Number(document.getElementById('pModal').value||0);if(!n||!h)return alert('Isi nama & harga');produk.push({nama:n,harga:h,stok:s,modal:m});save();renderAll();alert('Produk ditambah!')}
+function tambahHutang(){let n=document.getElementById('hNama').value,nom=Number(document.getElementById('hNominal').value);if(!n||!nom)return alert('Isi lengkap');hutang.push({nama:n,nominal:nom,lunas:false});save();renderAll()}
+function tambahSales(){let n=document.getElementById('sNama').value,q=Number(document.getElementById('sQty').value),h=Number(document.getElementById('sHarga').value);if(!n)return alert('Isi nama');sales.push({nama:n,qty:q,harga:h,tgl:new Date().toLocaleDateString('id-ID')});save();renderAll()}
+function simpanPengaturan(){let n=document.getElementById('setNama').value||'WARUNG HAFIDZ';localStorage.setItem('hafidz_nama',n);document.getElementById('namaToko').innerText=n;alert('Nama toko diganti jadi: '+n)}
+function keluar(){if(confirm('Keluar?'))show('kasir')}
+function resetLaporan(){if(confirm('Hapus semua laporan?')){jual=[];save();renderAll()}}
+function renderAll(){renderProdukKasir();renderCart();let hari=new Date().toISOString().slice(0,10);let totHari=jual.filter(j=>j.tgl==hari).reduce((a,j)=>a+j.total,0);document.getElementById('totalHari').innerText=rp(totHari);document.getElementById('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('listProduk').innerHTML=produk.map((p,i)=>`<div class="item"><span><b>${p.nama}</b><br>${rp(p.harga)} | Stok ${p.stok} | Modal ${rp(p.modal)}</span><button style="width:auto;background:red" onclick="produk.splice(${i},1);save();renderAll()">Hapus</button></div>`).join('');
+document.getElementById('listLaporan').innerHTML=jual.slice().reverse().map(j=>`<div class="item"><span>${j.tgl} - ${j.items}<br>${j.metode}</span><b>${rp(j.total)}</b></div>`).join('')||'Belum ada penjualan';
+document.getElementById('listHutang').innerHTML=hutang.map((h,i)=>`<div class="item"><span>${h.nama} - ${h.lunas?'LUNAS ✅':'Belum Lunas'}</span><span>${rp(h.nominal)} <button style="width:auto" onclick="hutang[${i}].lunas=true;save();renderAll()">Lunas</button></span></div>`).join('')||'Tidak ada hutang';
+document.getElementById('listSales').innerHTML=sales.map(s=>`<div class="item"><span>${s.nama} x ${s.qty}<br>${s.tgl}</span><b>${rp(s.harga)}</b></div>`).join('')||'Belum ada';
+let omset=jual.reduce((a,j)=>a+j.total,0);let modalTotal=produk.reduce((a,p)=>a+p.modal*p.stok,0)+sales.reduce((a,s)=>a+s.harga,0);document.getElementById('mOmset').innerText=rp(omset);document.getElementById('mModal').innerText=rp(modalTotal);document.getElementById('mUntung').innerText=rp(omset-modalTotal>0?omset-modalTotal:0);
+let g={};jual.forEach(j=>g[j.tgl]=(g[j.tgl]||0)+j.total);document.getElementById('listGrafik').innerHTML=Object.entries(g).slice(-7).map(([t,v])=>`<div>${t}: ${rp(v)}<div style="background:#1a73e8;height:12px;width:${Math.min(100,v/1000)}%;border-radius:4px"></div></div>`).join('')||'Belum ada data';}
+document.getElementById('bayarInput').addEventListener('input',renderCart);
+renderAll();
+</script></body></html>
