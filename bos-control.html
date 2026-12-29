@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V3.1 OTOMATIS</title>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;padding:14px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:14px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:14px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}.red{background:#e53935;color:#fff}.green{background:#0a8a3a;color:#fff}.blue{background:#1a73e8;color:#fff}.toko{border:2px solid #333}.toko h2{margin:0}.status{padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:8px 0}.kunci{background:#e53935}.buka{background:#0a8a3a}</style></head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V3.2</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;padding:14px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:14px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:14px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}.red{background:#e53935;color:#fff}.green{background:#0a8a3a;color:#fff}.blue{background:#1a73e8;color:#fff}.toko{border:2px solid #333}.status{padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:8px 0}.kunci{background:#e53935}.buka{background:#0a8a3a}</style></head>
 <body>
-<h1 style="text-align:center">👑 BOS-CONTROL V3.1<br><small style="font-size:14px;color:#ffcc00">OTOMATIS - Tanpa Buka GitHub!</small></h1>
+<h1 style="text-align:center">👑 BOS-CONTROL V3.2<br><small style="font-size:14px;color:#ffcc00">OTOMATIS + RETRY</small></h1>
 <div class="card"><h3 style="margin:0">🔑 TOKEN GITHUB</h3>
 <input id="token" type="password" placeholder="Tempel TOKEN GitHub di dieu...">
 <button class="btn blue" onclick="simpanToken()">💾 SIMPAN TOKEN</button>
@@ -18,34 +18,41 @@
 <div class="card"><h3 style="margin:0">📜 LOG</h3><div id="log" style="font-size:13px;color:#aaa">Siap...</div></div>
 <script>
 let OWNER='riankasep221088-wq', REPO='Warung-V7', BRANCH='main';
-let token=localStorage.getItem('bos_token')||'';
+let token=localStorage.getItem('bos_token')||''; let lagiJalan=false;
 if(token){document.getElementById('token').value=token;document.getElementById('tokenStatus').innerText='✅ Token tos kesimpen!';}
 function log(t){document.getElementById('log').innerHTML=new Date().toLocaleTimeString('id-ID')+' - '+t+'<br>'+document.getElementById('log').innerHTML;}
 function simpanToken(){let t=document.getElementById('token').value.trim();if(!t)return alert('Isi Token heula!');localStorage.setItem('bos_token',t);token=t;document.getElementById('tokenStatus').innerText='✅ Token tos disimpen!';alert('Token tersimpan!');}
 function bukaToko(f){window.open('https://riankasep221088-wq.github.io/Warung-V7/'+f+'?v='+Date.now(),'_blank');}
 function b64Decode(s){let bin=atob(s.replace(/\n/g,''));let bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
 function b64Encode(s){let bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+async function cobaSekali(file,baru,aksi){
+  let get = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(!get.ok) throw new Error('Gagal ambil file! Status: '+get.status);
+  let data = await get.json();
+  let isi = b64Decode(data.content);
+  if(!isi.includes('let KUNCI_BOS')) throw new Error('KUNCI_BOS teu kapanggih! File na can V2!');
+  isi = isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/, 'let KUNCI_BOS = '+baru);
+  let b64 = b64Encode(isi);
+  let put = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:(aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' via V3.2',content:b64,sha:data.sha,branch:BRANCH})});
+  if(!put.ok){let e=await put.json(); throw new Error('Gagal Commit! '+(e.message||''));}
+  return true;
+}
 async function kunciBuka(file, kode, aksi){
+  if(lagiJalan) return alert('Tunggu! Nuju jalan...');
   token=document.getElementById('token').value.trim()||localStorage.getItem('bos_token')||'';
-  if(!token) return alert('Isi TOKEN heula di luhur! Terus SIMPAN TOKEN!');
+  if(!token) return alert('Isi TOKEN heula!');
   localStorage.setItem('bos_token',token);
   if(!confirm((aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' ?')) return;
-  log('⏳ Nuju '+(aksi=='KUNCI'?'ngunci':'muka')+' '+file+' ...');
+  lagiJalan=true; log('⏳ Nuju '+(aksi=='KUNCI'?'ngunci':'muka')+' '+file+' ...');
   try{
-    let get = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-    if(!get.ok) throw new Error('Gagal ambil file! Token salah / File teu kapanggih! Status: '+get.status);
-    let data = await get.json();
-    let isi = b64Decode(data.content);
     let baru = aksi=='KUNCI' ? true : false;
-    if(!isi.includes('let KUNCI_BOS')) throw new Error('KUNCI_BOS teu kapanggih! File na can V2!');
-    isi = isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/, 'let KUNCI_BOS = '+baru);
-    let b64 = b64Encode(isi);
-    let put = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:(aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' via BOS-CONTROL V3.1',content:b64,sha:data.sha,branch:BRANCH})});
-    if(!put.ok){let e=await put.json(); throw new Error('Gagal Commit! '+(e.message||''));}
+    try{ await cobaSekali(file,baru,aksi); }
+    catch(e1){ if(e1.message.includes('does not match')){ log('🔄 Coba deui otomatis...'); await new Promise(r=>setTimeout(r,2000)); await cobaSekali(file,baru,aksi); } else throw e1; }
     let st=document.getElementById('st-'+kode);
     if(st){st.className='status '+(baru?'kunci':'buka'); st.innerText=baru?'🔒 KAKUNCI':'● KABUKA';}
     log('✅ BERHASIL! '+file+' '+(baru?'KAKUNCI 🔒':'KABUKA 🟢')+'!');
     alert('✅ BERHASIL!\n'+file+' '+(baru?'TOS KAKUNCI 🔒':'TOS KABUKA 🟢')+'\nTunggu 30 detik!');
   }catch(e){log('❌ GAGAL: '+e.message); alert('❌ GAGAL!\n'+e.message);}
+  lagiJalan=false;
 }
 </script></body></html>
