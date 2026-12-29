@@ -35,12 +35,10 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
   <h2>👑 BOS CONTROL V2</h2>
   <p style="margin:4px 0 0;font-size:13px">Kontrol + KUNCI TOTAL Kabeh Toko!</p>
 </div>
-
 <div class="card" style="text-align:center">
   <b>Total Toko: <span id="totToko">0</span> | Aktif: <span id="totAktif" style="color:#0a8a3a">0</span> | Dijual: <span id="totJual" style="color:#ff9800">0</span> | Dikunci: <span id="totKunci" style="color:#e53935">0</span></b><br>
   <small style="color:#888">Harapan Maju + Hafidz + Toko Baru - Kabeh dikontrol + dikunci ti dieu!</small>
 </div>
-
 <div class="card" style="border:3px solid #222">
   <h3 style="margin:0">🔒 CARA KUNCI TOTAL - PALING AMAN!</h3>
   <p style="font-size:14px;line-height:1.6;margin:6px 0">
@@ -51,7 +49,6 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
     <b>5.</b> Mun tos mayar, pencet <b>🔓 BUKA KUNCI</b>, ganti jadi <b>false</b> deui!
   </p>
 </div>
-
 <div class="card" style="border:3px solid #0a8a3a">
   <h3 style="margin:0">➕ TAMBAH TOKO BARU</h3>
   <b>Nama Toko Baru:</b>
@@ -71,12 +68,10 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
   <input id="nHarga" type="number" placeholder="Conto: 5000000">
   <button class="btn btn-green" onclick="tambahToko()">➕ TAMBAH TOKO KE KONTROL</button>
 </div>
-
 <div class="card">
   <h3 style="margin:0">🏪 DAFTAR KABEH TOKO + KUNCI NA</h3>
   <div id="listToko"></div>
 </div>
-
 <script>
 let P = 'boscontrol_';
 let tokoList = JSON.parse(localStorage.getItem(P + 'toko') || '[]');
