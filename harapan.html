@@ -203,7 +203,51 @@ let ib=document.getElementById('infoBackup');if(ib)ib.innerText='Produk: '+produ
 }
 renderAll();
 </script>
-</body><script>
+</body>
+<script>
+// ===== FIX HARAPAN V7 - 1 TEMPELAN =====
+KUNCI_BOS = false;
+var MODE_BOS = 'BOS';
+var PIN_KASIR = '1111';
+var PIN_BOS = '1234';
+function cariBtn(teks){return [...document.querySelectorAll('button')].find(e=>e.innerText && e.innerText.trim().includes(teks));}
+let btnKasir=document.getElementById('modeKasir')||cariBtn('KASIR');
+let btnBos=document.getElementById('modeBos')||cariBtn('BOS');
+let btnMasuk=cariBtn('MASUK');
+let btnDarurat=cariBtn('BUKA DARURAT');
+let btnLupa=cariBtn('LUPA PIN');
+let inpPin=document.getElementById('pinInput');
+function setMode(m){
+ MODE_BOS=m;
+ if(btnKasir){btnKasir.style.background=m=='KASIR'?'#16a34a':'#fff';btnKasir.style.color=m=='KASIR'?'#fff':'#000';btnKasir.style.pointerEvents='auto';}
+ if(btnBos){btnBos.style.background=m=='BOS'?'#16a34a':'#fff';btnBos.style.color=m=='BOS'?'#fff':'#000';btnBos.style.pointerEvents='auto';}
+ if(inpPin){inpPin.value='';inpPin.focus();}
+}
+if(btnKasir){btnKasir.style.pointerEvents='auto';btnKasir.onclick=()=>setMode('KASIR');}
+if(btnBos){btnBos.style.pointerEvents='auto';btnBos.onclick=()=>setMode('BOS');}
+function cekPinBaru(){
+ let pin=(inpPin?inpPin.value:'').trim();
+ let bener=(MODE_BOS=='KASIR'?PIN_KASIR:PIN_BOS);
+ if(pin==bener){
+  localStorage.setItem('modeWarung',MODE_BOS); localStorage.setItem('sudahLogin','1');
+  alert('✅ BERHASIL! Masuk '+MODE_BOS);
+  if(typeof login==='function'){try{login();}catch(e){location.reload();}}
+  else location.reload();
+ } else {alert('❌ PIN SALAH! '+MODE_BOS+' PIN na '+(MODE_BOS=='KASIR'?'1111':'1234')); if(inpPin){inpPin.value='';inpPin.focus();}}
+}
+window.login=cekPinBaru;
+if(btnMasuk){btnMasuk.style.pointerEvents='auto';btnMasuk.onclick=cekPinBaru;}
+if(inpPin){inpPin.addEventListener('keydown',e=>{if(e.key=='Enter') cekPinBaru();}); inpPin.addEventListener('input',()=>{if(inpPin.value.length>=4) cekPinBaru();});}
+function bukaDarurat(){
+ localStorage.clear();
+ alert('🚨 DARURAT DIBUKA! KASIR=1111 / BOS=1234');
+ if(inpPin){inpPin.value='';inpPin.focus();}
+}
+if(btnDarurat){btnDarurat.style.pointerEvents='auto';btnDarurat.onclick=bukaDarurat;}
+if(btnLupa){btnLupa.style.pointerEvents='auto';btnLupa.onclick=bukaDarurat;}
+setMode('BOS');
+</script>
+<script>
 let WA='62881038102688';
 setTimeout(()=>{document.querySelectorAll('button').forEach(b=>{if(b.innerText.includes('HUBUNGI'))b.onclick=()=>window.open('https://wa.me/'+WA+'?text=Halo%20Bos%20toko%20dikunci%20tolong%20buka%20deui','_blank')})},500);
 </script>
