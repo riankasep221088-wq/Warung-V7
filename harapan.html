@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <div class="card" style="border:2px solid #1a73e8"><h3>💾 BACKUP &amp; PINDAH HP</h3><div id="infoBackup"></div><br><button class="btn btn-blue" onclick="backupData()">💾 BACKUP SEKARANG</button><br><br><button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE</button><input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)"></div></div>
 </div>
 <script>
-let KUNCI_BOS = true;
+let KUNCI_BOS = false;
 if (KUNCI_BOS) {
   document.getElementById('kunciBosBox').style.display = 'block';
   document.getElementById('loginPage').style.display = 'none';
