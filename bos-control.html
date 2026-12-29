@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V3.2</title>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;padding:14px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:14px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:14px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}.red{background:#e53935;color:#fff}.green{background:#0a8a3a;color:#fff}.blue{background:#1a73e8;color:#fff}.toko{border:2px solid #333}.status{padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:8px 0}.kunci{background:#e53935}.buka{background:#0a8a3a}</style></head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOS-CONTROL V3.3</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#111;color:#fff;padding:14px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:14px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:14px}.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}.red{background:#e53935;color:#fff}.green{background:#0a8a3a;color:#fff}.blue{background:#1a73e8;color:#fff}.status{padding:8px;border-radius:8px;text-align:center;font-weight:bold;margin:8px 0}.kunci{background:#e53935}.buka{background:#0a8a3a}</style></head>
 <body>
-<h1 style="text-align:center">👑 BOS-CONTROL V3.2<br><small style="font-size:14px;color:#ffcc00">OTOMATIS + RETRY</small></h1>
+<h1 style="text-align:center">👑 BOS-CONTROL V3.3<br><small style="font-size:14px;color:#ffcc00">RETRY 5x - ANTI GAGAL</small></h1>
 <div class="card"><h3 style="margin:0">🔑 TOKEN GITHUB</h3>
 <input id="token" type="password" placeholder="Tempel TOKEN GitHub di dieu...">
 <button class="btn blue" onclick="simpanToken()">💾 SIMPAN TOKEN</button>
 <div id="tokenStatus" style="font-size:13px;color:#0f0"></div></div>
-<div class="card toko"><h2>🏪 HARAPAN MAJU</h2><div id="st-hm" class="status buka">● KABUKA</div>
-<button class="btn red" onclick="kunciBuka('harapan.html','hm','KUNCI')">🔒 KUNCI TOTAL - OTOMATIS!</button>
-<button class="btn green" onclick="kunciBuka('harapan.html','hm','BUKA')">🟢 BUKA KUNCI - OTOMATIS!</button>
+<div class="card"><h2>🏪 HARAPAN MAJU</h2><div id="st-hm" class="status buka">● KABUKA</div>
+<button class="btn red" onclick="kunciBuka('harapan.html','hm','KUNCI')">🔒 KUNCI TOTAL</button>
+<button class="btn green" onclick="kunciBuka('harapan.html','hm','BUKA')">🟢 BUKA KUNCI</button>
 <button class="btn" style="background:#333;color:#fff" onclick="bukaToko('harapan.html')">👁️ LIHAT TOKO</button></div>
-<div class="card toko"><h2>🏪 HAFIDZ</h2><div id="st-hf" class="status buka">● KABUKA</div>
-<button class="btn red" onclick="kunciBuka('Hafidz.html','hf','KUNCI')">🔒 KUNCI TOTAL - OTOMATIS!</button>
-<button class="btn green" onclick="kunciBuka('Hafidz.html','hf','BUKA')">🟢 BUKA KUNCI - OTOMATIS!</button>
+<div class="card"><h2>🏪 HAFIDZ</h2><div id="st-hf" class="status buka">● KABUKA</div>
+<button class="btn red" onclick="kunciBuka('Hafidz.html','hf','KUNCI')">🔒 KUNCI TOTAL</button>
+<button class="btn green" onclick="kunciBuka('Hafidz.html','hf','BUKA')">🟢 BUKA KUNCI</button>
 <button class="btn" style="background:#333;color:#fff" onclick="bukaToko('Hafidz.html')">👁️ LIHAT TOKO</button></div>
 <div class="card"><h3 style="margin:0">📜 LOG</h3><div id="log" style="font-size:13px;color:#aaa">Siap...</div></div>
 <script>
@@ -26,28 +26,30 @@ function bukaToko(f){window.open('https://riankasep221088-wq.github.io/Warung-V7
 function b64Decode(s){let bin=atob(s.replace(/\n/g,''));let bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
 function b64Encode(s){let bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
 async function cobaSekali(file,baru,aksi){
-  let get = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  let get = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Cache-Control':'no-cache','Pragma':'no-cache'}});
   if(!get.ok) throw new Error('Gagal ambil file! Status: '+get.status);
   let data = await get.json();
   let isi = b64Decode(data.content);
   if(!isi.includes('let KUNCI_BOS')) throw new Error('KUNCI_BOS teu kapanggih! File na can V2!');
   isi = isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/, 'let KUNCI_BOS = '+baru);
-  let b64 = b64Encode(isi);
-  let put = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:(aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' via V3.2',content:b64,sha:data.sha,branch:BRANCH})});
+  let put = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','Cache-Control':'no-cache'},body:JSON.stringify({message:(aksi=='KUNCI'?'🔒 KUNCI ':'🟢 BUKA ')+file+' via V3.3',content:b64Encode(isi),sha:data.sha,branch:BRANCH})});
   if(!put.ok){let e=await put.json(); throw new Error('Gagal Commit! '+(e.message||''));}
   return true;
 }
-async function kunciBuka(file, kode, aksi){
-  if(lagiJalan) return alert('Tunggu! Nuju jalan...');
+async function kunciBuka(file,kode,aksi){
+  if(lagiJalan) return alert('Tunggu! Nuju jalan... tong pencet 2x!');
   token=document.getElementById('token').value.trim()||localStorage.getItem('bos_token')||'';
   if(!token) return alert('Isi TOKEN heula!');
   localStorage.setItem('bos_token',token);
   if(!confirm((aksi=='KUNCI'?'🔒 KUNCI TOTAL ':'🟢 BUKA ')+file+' ?')) return;
   lagiJalan=true; log('⏳ Nuju '+(aksi=='KUNCI'?'ngunci':'muka')+' '+file+' ...');
   try{
-    let baru = aksi=='KUNCI' ? true : false;
-    try{ await cobaSekali(file,baru,aksi); }
-    catch(e1){ if(e1.message.includes('does not match')){ log('🔄 Coba deui otomatis...'); await new Promise(r=>setTimeout(r,2000)); await cobaSekali(file,baru,aksi); } else throw e1; }
+    let baru = aksi=='KUNCI' ? true : false; let berhasil=false; let errTerakhir='';
+    for(let i=1;i<=5;i++){
+      try{ await cobaSekali(file,baru,aksi); berhasil=true; break; }
+      catch(e){ errTerakhir=e.message; log('🔄 Coba ke-'+i+' gagal: '+e.message+' - Coba deui 4 detik...'); if(i<5) await new Promise(r=>setTimeout(r,4000)); }
+    }
+    if(!berhasil) throw new Error(errTerakhir);
     let st=document.getElementById('st-'+kode);
     if(st){st.className='status '+(baru?'kunci':'buka'); st.innerText=baru?'🔒 KAKUNCI':'● KABUKA';}
     log('✅ BERHASIL! '+file+' '+(baru?'KAKUNCI 🔒':'KABUKA 🟢')+'!');
