@@ -19,9 +19,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .flex{display:flex;gap:8px}.flex>*{flex:1}.minus{background:#ffe0e0;font-size:20px}.plus{background:#0a8a3a;color:#fff;font-size:20px}
 .hidden{display:none}.item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;align-items:center}
 .pay-tunai{background:#0a8a3a;color:#fff}.pay-off{background:#fff;border:1px solid #ccc!important;color:#000}
-.mini{width:38px!important;padding:8px!important;font-size:18px!important}
 table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;color:#fff;padding:8px 4px;text-align:left}td{padding:8px 4px;border-bottom:1px solid #eee;vertical-align:middle}.untung{color:#0a8a3a;font-weight:bold}
-.stokbox{display:flex;align-items:center;gap:4px}.stokbtn{width:32px!important;padding:4px!important;font-size:16px!important}
+.stokbtn{width:32px!important;padding:4px!important;font-size:16px!important}
 </style></head>
 <body>
 <div class="header"><button class="ham" onclick="toggleDrawer(true)">☰</button><h2 id="namaToko">WARUNG HAFIDZ</h2><span class="bos">BOS</span></div>
@@ -62,6 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <input class="search" id="cariProduk" placeholder="🔍 Cari di daftar produk..." oninput="renderAll()">
 <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Produk</th><th>Jual</th><th>Modal</th><th>Untung</th><th>Stok</th><th></th></tr></thead><tbody id="listProduk"></tbody></table></div>
 <button class="btn btn-red" style="margin-top:10px" onclick="hapusSemuaProduk()">🗑️ HAPUS SEMUA PRODUK</button>
+<button class="btn btn-yellow" style="margin-top:8px" onclick="balikProdukAwal()">↩️ BALIKKEUN PRODUK AWAL (Kopi, Mie, Rokok, Teh)</button>
 </div>
 </div>
 <div id="laporan" class="hidden"><div class="card"><b>Laporan</b><div id="listLaporan"></div><button class="btn btn-red" onclick="resetLaporan()">Hapus Laporan</button></div></div>
@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 <div class="card" style="border:2px solid #ffcc00"><h3>🔒 GANTI PIN</h3><b>PIN KASIR BARU:</b><input id="pinKasir" type="number" placeholder="Conto: 5729"><b>PIN BOS BARU:</b><input id="pinBos" type="number" placeholder="Conto: 842715"><button class="btn btn-yellow" onclick="simpanPin()">🔒 SIMPAN PIN BARU</button></div>
 </div>
 <script>
-let produk=JSON.parse(localStorage.getItem('hafidz_produk')||'[]');if(!produk.length){produk=[{nama:"Kopi",harga:2000,stok:44,modal:1500},{nama:"Mie Goreng",harga:3500,stok:20,modal:2500},{nama:"Rokok",harga:25000,stok:10,modal:20000},{nama:"Teh Botol",harga:5000,stok:15,modal:3500}];localStorage.setItem('hafidz_produk',JSON.stringify(produk));}
+let _saved=localStorage.getItem('hafidz_produk');let produk=_saved?JSON.parse(_saved):null;if(produk===null){produk=[{nama:"Kopi",harga:2000,stok:44,modal:1500},{nama:"Mie Goreng",harga:3500,stok:20,modal:2500},{nama:"Rokok",harga:25000,stok:10,modal:20000},{nama:"Teh Botol",harga:5000,stok:15,modal:3500}];localStorage.setItem('hafidz_produk',JSON.stringify(produk));}
 let cart={};let bayarMode='TUNAI';let jual=JSON.parse(localStorage.getItem('hafidz_jual')||'[]');
 let hutang=JSON.parse(localStorage.getItem('hafidz_hutang')||'[]');let sales=JSON.parse(localStorage.getItem('hafidz_sales')||'[]');
 let nama=localStorage.getItem('hafidz_nama')||'WARUNG HAFIDZ';document.getElementById('namaToko').innerText=nama;document.getElementById('setNama').value=nama;
@@ -87,9 +87,10 @@ function setBayar(m){bayarMode=m;document.getElementById('btnTunai').className='
 function addCart(i){cart[i]=(cart[i]||0)+1;renderAll()}function minCart(i){if(cart[i]){cart[i]--;if(cart[i]<=0)delete cart[i]}renderAll()}
 function stokPlus(i){produk[i].stok++;save();renderAll()}function stokMin(i){if(produk[i].stok>0)produk[i].stok--;save();renderAll()}
 function stokFormPlus(){let e=document.getElementById('pStok');e.value=Number(e.value||0)+1}function stokFormMin(){let e=document.getElementById('pStok');e.value=Math.max(0,Number(e.value||0)-1)}
-function hapusSemuaProduk(){if(confirm('Hapus SEMUA produk? Yakin?')){produk=[];localStorage.setItem('hafidz_produk','[]');renderAll()}}
-function renderCart(){let h='';let tot=0;Object.keys(cart).forEach(k=>{let p=produk[k];let sub=p.harga*cart[k];tot+=sub;h+=`<div class="item"><span>${p.nama} x ${cart[k]}</span><b>${rp(sub)}</b></div>`});document.getElementById('pesanan').innerHTML=h||'Belum ada pesanan';document.getElementById('totalPesanan').innerText=rp(tot);let b=Number(document.getElementById('bayarInput').value||0);document.getElementById('kembalian').innerText=rp(Math.max(0,b-tot))}
-function bayar(){let tot=Object.keys(cart).reduce((a,k)=>a+produk[k].harga*cart[k],0);if(!tot)return alert('Pesanan kosong!');Object.keys(cart).forEach(k=>produk[k].stok-=cart[k]);jual.push({tgl:new Date().toISOString().slice(0,10),total:tot,metode:bayarMode,items:Object.keys(cart).map(k=>produk[k].nama+' x'+cart[k]).join(', ')});cart={};save();renderAll();alert('Berhasil! '+rp(tot))}
+function hapusSemuaProduk(){if(confirm('Hapus SEMUA produk? Yakin? Produk moal balik deui!')){produk=[];save();cart={};renderAll();alert('Semua produk tos dihapus!')}}
+function balikProdukAwal(){if(confirm('Balikkeun produk awal?')){produk=[{nama:"Kopi",harga:2000,stok:44,modal:1500},{nama:"Mie Goreng",harga:3500,stok:20,modal:2500},{nama:"Rokok",harga:25000,stok:10,modal:20000},{nama:"Teh Botol",harga:5000,stok:15,modal:3500}];save();renderAll()}}
+function renderCart(){let h='';let tot=0;Object.keys(cart).forEach(k=>{let p=produk[k];if(!p)return;let sub=p.harga*cart[k];tot+=sub;h+=`<div class="item"><span>${p.nama} x ${cart[k]}</span><b>${rp(sub)}</b></div>`});document.getElementById('pesanan').innerHTML=h||'Belum ada pesanan';document.getElementById('totalPesanan').innerText=rp(tot);let b=Number(document.getElementById('bayarInput').value||0);document.getElementById('kembalian').innerText=rp(Math.max(0,b-tot))}
+function bayar(){let tot=Object.keys(cart).reduce((a,k)=>a+(produk[k]?produk[k].harga*cart[k]:0),0);if(!tot)return alert('Pesanan kosong!');Object.keys(cart).forEach(k=>{if(produk[k])produk[k].stok-=cart[k]});jual.push({tgl:new Date().toISOString().slice(0,10),total:tot,metode:bayarMode,items:Object.keys(cart).map(k=>produk[k]?produk[k].nama+' x'+cart[k]:'').join(', ')});cart={};save();renderAll();alert('Berhasil! '+rp(tot))}
 function tambahProduk(){let n=document.getElementById('pNama').value,h=Number(document.getElementById('pHarga').value),s=Number(document.getElementById('pStok').value),m=Number(document.getElementById('pModal').value||0);if(!n||!h)return alert('Isi nama & harga jual');produk.push({nama:n,harga:h,stok:s,modal:m});save();document.getElementById('pNama').value='';document.getElementById('pHarga').value='';document.getElementById('pModal').value='';document.getElementById('pStok').value='0';renderAll();alert('Ditambah! Untung per pcs: '+rp(h-m))}
 function tambahHutang(){let n=document.getElementById('hNama').value,nom=Number(document.getElementById('hNominal').value);if(!n||!nom)return alert('Isi lengkap');hutang.push({nama:n,nominal:nom,lunas:false});save();renderAll()}
 function tambahSales(){let n=document.getElementById('sNama').value,q=Number(document.getElementById('sQty').value),h=Number(document.getElementById('sHarga').value);sales.push({nama:n,qty:q,harga:h,tgl:new Date().toLocaleDateString('id-ID')});save();renderAll()}
