@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAUNDRY HARAPAN MAJU - PIN OTOMATIS</title>
+<title>LAUNDRY HARAPAN MAJU - PIN KEYPAD</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:30px}
 .top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center;padding-left:60px}
@@ -23,22 +23,27 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 .overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:9990;display:none}
 .overlay.show{display:block}
 .btn-menu-bawah{width:100%;background:#0f766e;color:#fff;margin-top:10px}
-.pin-box{position:fixed;top:0;left:0;right:0;bottom:0;background:#0f766e;z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px}
-.pin-card{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:340px;text-align:center}
-.pin-card input{font-size:26px;text-align:center;letter-spacing:8px;font-weight:bold}
+.pin-box{position:fixed;top:0;left:0;right:0;bottom:0;background:#0f766e;z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.pin-card{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:340px;text-align:center}
+.pin-card input{font-size:28px;text-align:center;letter-spacing:10px;font-weight:bold;background:#f8fafc}
+.keypad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.keypad button{background:#eef2f7;color:#111;font-size:22px;padding:14px;border-radius:12px}
+.keypad button:active{background:#0f766e;color:#fff}
 @media print{body *{visibility:hidden}.struk,.struk *{visibility:visible}.struk{position:absolute;top:0;left:0;width:100%}}
 </style></head>
 <body>
 <div class="pin-box" id="pinBox">
 <div class="pin-card">
-<div style="font-size:50px">👕</div><h2 style="margin:6px 0;color:#0f766e">LAUNDRY<br>HARAPAN MAJU</h2><small>Masukkan PIN Untuk Masuk</small><br><br>
-<input id="inputPin" type="password" inputmode="numeric" placeholder="••••" maxlength="6" onkeydown="if(event.key=='Enter')cekPin()">
-<div id="pinInfo" style="margin-top:8px;font-size:13px;color:#666;min-height:18px">Pilih Mode di Bawah</div><br>
-<div class="row">
-<button style="background:#2563eb;color:#fff;font-size:16px;padding:16px" onclick="cekPin()">👈<br>KASIR</button>
-<button style="background:#111;color:#fff;font-size:16px;padding:16px" onclick="cekPin()">BOS<br>👉</button>
+<div style="font-size:44px">👕</div><h2 style="margin:4px 0;color:#0f766e">LAUNDRY<br>HARAPAN MAJU</h2><small>Masukkan PIN - Otomatis Masuk</small><br><br>
+<input id="inputPin" type="password" readonly placeholder="••••" maxlength="6">
+<div id="pinInfo" style="margin-top:8px;font-size:13px;color:#666;min-height:18px">Pencet Angka di Bawah</div>
+<div class="keypad">
+<button onclick="tambahPin('1')">1</button><button onclick="tambahPin('2')">2</button><button onclick="tambahPin('3')">3</button>
+<button onclick="tambahPin('4')">4</button><button onclick="tambahPin('5')">5</button><button onclick="tambahPin('6')">6</button>
+<button onclick="tambahPin('7')">7</button><button onclick="tambahPin('8')">8</button><button onclick="tambahPin('9')">9</button>
+<button onclick="hapusPin()" style="background:#fee2e2">⌫</button><button onclick="tambahPin('0')">0</button><button onclick="cekPin()" style="background:#16a34a;color:#fff">➔</button>
 </div>
-<button onclick="document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pilih Mode di Bawah';document.getElementById('inputPin').focus()" style="background:none;color:#666;font-size:13px;margin-top:8px;width:100%">🔄 Hapus PIN & Ulangi</button>
+<div class="row" style="margin-top:10px"><button style="background:#2563eb;color:#fff" onclick="cekPin()">👈 KASIR</button><button style="background:#111;color:#fff" onclick="cekPin()">BOS 👉</button></div>
 </div></div>
 
 <button class="burger" onclick="bukaMenu()" id="btnBurger">☰</button>
@@ -100,9 +105,11 @@ let keluar=JSON.parse(localStorage.getItem('laundry_keluar')||'[]');
 let mode=sessionStorage.getItem('laundry_mode')||'';
 let pinKasir=localStorage.getItem('pin_kasir')||'111';
 let pinBos=localStorage.getItem('pin_bos')||'1234';
-function cekPin(){let v=document.getElementById('inputPin').value.trim();if(v==pinKasir){mode='KASIR';sessionStorage.setItem('laundry_mode','KASIR');masuk();}else if(v==pinBos){mode='BOS';sessionStorage.setItem('laundry_mode','BOS');masuk();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN SALAH! Hapus & isi lagi!</b>';document.getElementById('inputPin').value='';document.getElementById('inputPin').focus();}}
+function tambahPin(n){let el=document.getElementById('inputPin');if(el.value.length>=6)return;el.value+=n;document.getElementById('pinInfo').innerText='PIN: '+el.value.length+' angka...';let v=el.value;if(v==pinKasir||v==pinBos){setTimeout(cekPin,300);}}
+function hapusPin(){let el=document.getElementById('inputPin');el.value=el.value.slice(0,-1);document.getElementById('pinInfo').innerText='Pencet Angka di Bawah';}
+function cekPin(){let v=document.getElementById('inputPin').value.trim();if(v==pinKasir){mode='KASIR';sessionStorage.setItem('laundry_mode','KASIR');masuk();}else if(v==pinBos){mode='BOS';sessionStorage.setItem('laundry_mode','BOS');masuk();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN SALAH! Hapus & isi lagi!</b>';document.getElementById('inputPin').value='';}}
 function masuk(){document.getElementById('pinBox').style.display='none';document.getElementById('modeLabel').innerText='MODE: '+mode;document.getElementById('modeTop').innerText=mode;if(mode=='KASIR'){document.getElementById('s3').style.display='none';document.getElementById('s4').style.display='none';document.getElementById('s5').style.display='none';document.getElementById('pengaturanPin').style.display='none';document.getElementById('hapusCard').style.display='none';}else{document.getElementById('s3').style.display='block';document.getElementById('s4').style.display='block';document.getElementById('s5').style.display='block';document.getElementById('pengaturanPin').style.display='block';document.getElementById('hapusCard').style.display='block';}tampil();}
-function logout(){sessionStorage.removeItem('laundry_mode');mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pilih Mode di Bawah';tutupMenu();pindah('Transaksi');}
+function logout(){sessionStorage.removeItem('laundry_mode');mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pencet Angka di Bawah';tutupMenu();pindah('Transaksi');}
 function gantiPin(jenis){if(mode!='BOS')return alert('Hanya BOS yang bisa ganti PIN!');if(jenis=='kasir'){let v=document.getElementById('pinKasirBaru').value.trim();if(!v||v.length<3)return alert('PIN Kasir minimal 3 angka!');localStorage.setItem('pin_kasir',v);pinKasir=v;document.getElementById('pinStatus').innerText='✅ PIN Kasir berhasil diganti!';document.getElementById('pinKasirBaru').value='';}else{let v=document.getElementById('pinBosBaru').value.trim();if(!v||v.length<3)return alert('PIN Bos minimal 3 angka!');localStorage.setItem('pin_bos',v);pinBos=v;document.getElementById('pinStatus').innerText='✅ PIN Bos berhasil diganti!';document.getElementById('pinBosBaru').value='';}}
 function resetPin(){if(mode!='BOS')return alert('Hanya BOS!');if(!confirm('Reset PIN ke Default? Kasir=111, Bos=1234'))return;localStorage.setItem('pin_kasir','111');localStorage.setItem('pin_bos','1234');pinKasir='111';pinBos='1234';document.getElementById('pinStatus').innerText='✅ PIN direset!';}
 function bukaMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
