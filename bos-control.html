@@ -30,7 +30,7 @@ async function getFile(f){
 }
 async function atur(file,kunci){
  try{
-  log("⏳ Proses "+file+" -> "+(kunci?"KUNCI":"BUKA")+"...");
+  log("⏳ Proses "+file+" -> "+(kunci?"KUNCI":"BUKA")+"...");if(file=='harapan.html')localStorage.setItem('KUNCI_HARAPAN',kunci?'KUNCI':'BUKA');
   let tk=document.getElementById('token').value.trim();
   let d=await getFile(file);
   let baru=d.isi.replace(/let KUNCI_BOS\s*=\s*(true|false)/,"let KUNCI_BOS = "+kunci);
