@@ -27,6 +27,7 @@
 .flex{display:flex;gap:8px}.flex>*{flex:1}.kat{font-weight:bold;color:#1a73e8;margin:12px 0 4px}
 .queue{border:2px solid #1a73e8;border-radius:12px;padding:10px;margin-top:12px}.queue2{border:2px solid #9c27b0;border-radius:12px;padding:10px;margin-top:12px}
 .bayar-lunas{background:#c8e6c9;color:#1b5e20;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center}.bayar-belum{background:#ffecb3;color:#7a5c00;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center}
+.box-harian{background:#e8f5e9;padding:12px;border-radius:12px;text-align:center;margin-top:8px}.box-bulanan{background:#e3f2fd;padding:12px;border-radius:12px;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -61,9 +62,10 @@
 <button class="btn btn-blue" onclick="tambahTransaksi()">✅ SIMPAN TRANSAKSI</button>
 </div><div class="card"><h3>Transaksi Terakhir</h3><div id="listTransaksiTerakhir"></div></div></div>
 
-<div id="pelanggan" class="hidden"><div class="card"><h2>👥 Pelanggan</h2><div id="listPelanggan"></div></div></div>
+<div id="pelanggan" class="hidden"><div class="card"><h2>👥 Pelanggan</h2><b>🔍 Cari Nama Pelanggan:</b><input id="cariPelanggan" placeholder="Ketik nama... Contoh: Soro" oninput="renderAll()"><div id="listPelanggan"></div></div></div>
 
 <div id="status" class="hidden"><div class="card"><h2>📦 Status Cucian</h2><p style="color:#666;font-size:13px">Pencet tombol panah gede ➡️ di tiap baris pikeun pindah ka tahap salajengna, otomatis berurutan!</p>
+<b>🔍 Cari Nama:</b><input id="cariStatus" placeholder="Ketik nama... Contoh: Soro / Rindu / Uu" oninput="renderAll()">
 <div class="kat">🧺 BAGIAN CUCI</div>
 <div class="flex"><button class="btn btn-yellow" onclick="filterStatus='ANTRI';renderAll()">Antri</button><button class="btn btn-orange" onclick="filterStatus='DICUCI';renderAll()">Sedang Di Cuci</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" onclick="filterStatus='SELESAI_CUCI';renderAll()">Selesai Dicuci</button></div>
 <div class="kat">👔 BAGIAN SETRIKA</div>
@@ -96,9 +98,13 @@
 <button class="btn btn-blue" onclick="simpanPaket()">✅ SIMPAN SEMUA HARGA</button><p style="color:#666;font-size:13px">Isi harga sesuai harga Bos! Kosongkan = pakai harga awal. Harga ini otomatis terpakai di Transaksi!</p></div>
 </div>
 
-<div id="belum" class="hidden"><div class="card"><h2>💰 Belum Lunas / Titipan</h2><div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center">Total Belum Lunas: <b id="totBelum">Rp 0</b></div><div id="listBelum"></div></div></div>
+<div id="belum" class="hidden"><div class="card"><h2>💰 Belum Lunas / Titipan</h2><div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center">Total Belum Lunas: <b id="totBelum">Rp 0</b></div><b>🔍 Cari Nama:</b><input id="cariBelum" placeholder="Ketik nama..." oninput="renderAll()"><div id="listBelum"></div></div></div>
 
-<div id="laporan" class="hidden"><div class="card"><h2>📊 Laporan</h2><div>Total Transaksi: <b id="lapTrx">0</b></div><div>Total Omset: <b id="lapOmset">Rp 0</b></div><div>Sudah Lunas: <b id="lapLunas">Rp 0</b></div><div>Belum Lunas: <b id="lapBelum">Rp 0</b></div><br><button class="btn btn-green" onclick="unduhExcel()">📥 UNDUH EXCEL</button><button class="btn btn-blue" onclick="window.print()" style="margin-top:8px">🖨️ PRINT / PDF</button><button class="btn btn-blue" onclick="backupData()" style="margin-top:8px">💾 BACKUP DATA</button><button class="btn btn-green" onclick="document.getElementById('fileRestore2').click()" style="margin-top:8px">📂 RESTORE DATA</button><input type="file" id="fileRestore2" accept=".json" style="display:none" onchange="restoreData(event)"><button class="btn btn-red" onclick="hapusSemuaTransaksi()" style="margin-top:8px">🗑️ HAPUS SEMUA TRANSAKSI</button></div><div class="card"><h3>Riwayat</h3><div id="listLaporan"></div></div></div>
+<div id="laporan" class="hidden"><div class="card"><h2>📊 Laporan</h2><div>Total Transaksi: <b id="lapTrx">0</b></div><div>Total Omset: <b id="lapOmset">Rp 0</b></div><div>Sudah Lunas: <b id="lapLunas">Rp 0</b></div><div>Belum Lunas: <b id="lapBelum">Rp 0</b></div>
+<div class="box-harian"><b>📅 PENDAPATAN HARIAN</b><br><small>Pilih tanggal:</small><input id="tglHarian" type="date" onchange="renderAll()"><div style="font-size:22px;font-weight:bold;color:#1b5e20" id="pendHarian">Rp 0</div><div id="ketHarian" style="font-size:12px;color:#666"></div></div>
+<div class="box-bulanan"><b>🗓️ PENDAPATAN BULANAN</b><br><small>Pilih bulan + tahun:</small><input id="blnBulanan" type="month" onchange="renderAll()"><div style="font-size:22px;font-weight:bold;color:#0d47a1" id="pendBulanan">Rp 0</div><div id="ketBulanan" style="font-size:12px;color:#666"></div></div>
+<br><button class="btn btn-green" onclick="unduhExcel()">📥 UNDUH EXCEL</button><button class="btn btn-blue" onclick="window.print()" style="margin-top:8px">🖨️ PRINT / PDF</button><button class="btn btn-blue" onclick="backupData()" style="margin-top:8px">💾 BACKUP DATA</button><button class="btn btn-green" onclick="document.getElementById('fileRestore2').click()" style="margin-top:8px">📂 RESTORE DATA</button><input type="file" id="fileRestore2" accept=".json" style="display:none" onchange="restoreData(event)"><button class="btn btn-red" onclick="hapusSemuaTransaksi()" style="margin-top:8px">🗑️ HAPUS SEMUA TRANSAKSI</button></div>
+<div class="card"><h3>📜 Riwayat (Tanggal + Bulan + Tahun)</h3><b>🔍 Cari Nama / Tanggal:</b><input id="cariLaporan" placeholder="Ketik nama / tanggal... Contoh: Soro / 31/12/2026" oninput="renderAll()"><div id="listLaporan"></div></div></div>
 
 <div id="pengeluaran" class="hidden"><div class="card"><h2>💸 Pengeluaran + Gaji</h2><b>Keterangan:</b><input id="eKet" placeholder="Contoh: Sabun / Gaji Karyawan"><b>Nominal:</b><input id="eNom" type="number" placeholder="50000"><b>Tanggal:</b><input id="eTgl" type="date"><button class="btn btn-red" onclick="tambahPengeluaran()">+ TAMBAH PENGELUARAN</button></div><div class="card"><h3>Total Pengeluaran: <b id="totPengeluaran">Rp 0</b></h3><div id="listPengeluaran"></div><button class="btn btn-red" onclick="hapusSemuaPengeluaran()">🗑️ HAPUS SEMUA</button></div></div>
 
@@ -132,7 +138,7 @@ function hitungTotal(){let qty=Number(document.getElementById('tKg').value||0);l
 function tambahTransaksi(){let nm=document.getElementById('tNama').value.trim();let hp=document.getElementById('tHp').value.trim();let kat=document.getElementById('tKategori').value;let pid=document.getElementById('tPaket').value;let namaPaket=DAFTAR_PAKET[kat].find(p=>p.id==pid)?.nama||pid;let qty=Number(document.getElementById('tKg').value||0);let h=Number(document.getElementById('tHarga').value||0);let byr=document.getElementById('tBayar').value;if(!nm||!qty||!h)return alert('Isi Nama, Jumlah & Harga!');let total=qty*h;let satuan=kat=='KILOAN'?'Kg':kat=='SATUAN'?'Pcs':'Bulan';trx.unshift({nama:nm,hp:hp,paket:namaPaket,kategori:kat,kg:qty,satuan:satuan,harga:h,total:total,bayar:byr,status:'ANTRI',tgl:new Date().toLocaleString('id-ID')});save();document.getElementById('tNama').value='';document.getElementById('tHp').value='';document.getElementById('tKg').value='';document.getElementById('tTotal').innerText=rp(0);renderAll();alert('Transaksi disimpan! Total '+rp(total));}
 function ubahStatus(i){let t=trx[i];let ns=nextStatus(t);if(confirm(t.nama+' pindah dari '+t.status+' jadi '+ns+'?')){t.status=ns;save();renderAll();if(ns=='SIAP DIAMBIL'){if(confirm('Kirim WA ke '+t.nama+' sekarang?')){kirimWA(i);}}}}
 function kirimWA(i){let t=trx[i];let pesan='Halo '+t.nama+', cucian di LAUNDRY ALHAMDULILLAH SUDAH BERES! ✅\n\nPaket: '+t.paket+' - '+t.kg+' '+(t.satuan||'Kg')+'\nTotal: '+rp(t.total)+' ('+t.bayar+')\nStatus: SIAP DIAMBIL 🧺\nSilakan ambil, terima kasih!';let no=(t.hp||'').replace(/\D/g,'');if(no.startsWith('0'))no='62'+no.slice(1);window.open('https://wa.me/'+no+'?text='+encodeURIComponent(pesan));}
-function lunas(i){trx[i].bayar='LUNAS';save();renderAll();}
+function lunas(i){if(confirm('Jadikan LUNAS untuk '+trx[i].nama+' - '+rp(trx[i].total)+'?')){trx[i].bayar='LUNAS';save();renderAll();}}
 function hapusTrx(i){if(confirm('Hapus transaksi '+trx[i].nama+'?')){trx.splice(i,1);save();renderAll();}}
 function hapusSemuaTransaksi(){if(!trx.length)return alert('Sudah kosong!');if(confirm('HAPUS SEMUA TRANSAKSI?')){trx=[];save();renderAll();}}
 function tambahPengeluaran(){let k=document.getElementById('eKet').value;let n=Number(document.getElementById('eNom').value);let t=document.getElementById('eTgl').value||new Date().toISOString().slice(0,10);if(!k||!n)return alert('Isi lengkap!');peng.unshift({ket:k,nom:n,tgl:t});save();document.getElementById('eKet').value='';document.getElementById('eNom').value='';renderAll();}
@@ -148,6 +154,7 @@ let panah = t.status=='SUDAH DIAMBIL' ? '' : `<button class="btn btn-arrow" oncl
 let ketBayar = t.bayar=='LUNAS' ? `<div class="bayar-lunas">✅ LUNAS</div>` : `<div class="bayar-belum">⏳ BELUM LUNAS</div>`;
 return `<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar=='LUNAS'?'LUNAS':'BELUM LUNAS'} - ${rp(t.total)}<br><button class="btn btn-red" style="padding:5px;font-size:12px;width:auto;margin-top:4px" onclick="hapusTrx(${t.idx})">❌ Hapus</button></span><span style="display:flex;flex-direction:column;gap:4px">${panah}${t.bayar!='LUNAS'?`<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button>`:''}<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="kirimWA(${t.idx})">📲 WA</button>${ketBayar}</span></div>`;
 }
+function tglToISO(tglStr){if(!tglStr)return '';let p=tglStr.split(',')[0].trim().split('/');if(p.length==3)return p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0');return '';}
 function renderAll(){
 gantiPaket();let pid=document.getElementById('tPaket').value;if(pid)document.getElementById('tHarga').value=hargaPaket[pid]||0;
 document.getElementById('hK1').innerText=rp(hargaPaket.K1);document.getElementById('hK2').innerText=rp(hargaPaket.K2);document.getElementById('hK3').innerText=rp(hargaPaket.K3);document.getElementById('hK4').innerText=rp(hargaPaket.K4);document.getElementById('hK5').innerText=rp(hargaPaket.K5);
@@ -157,9 +164,13 @@ document.getElementById('listSatuan').innerHTML=DAFTAR_PAKET.SATUAN.map(p=>`<div
 let datalist=document.getElementById('listNamaPelanggan');let uniq=[...new Set(trx.map(t=>t.nama))];datalist.innerHTML=uniq.map(n=>`<option value="${n}">`).join('');
 let htmlTrx=trx.slice(0,5).map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada transaksi';
 document.getElementById('listTransaksiTerakhir').innerHTML=htmlTrx;
+let cariPel=(document.getElementById('cariPelanggan')?.value||'').toLowerCase();
 let pel={};trx.forEach(t=>{if(!pel[t.nama])pel[t.nama]={nama:t.nama,hp:t.hp,total:0,trx:0};pel[t.nama].total+=t.total;pel[t.nama].trx++;});
-document.getElementById('listPelanggan').innerHTML=Object.values(pel).map(p=>`<div class="item"><span><b>${p.nama}</b><br><small>${p.hp||'-'} | ${p.trx}x transaksi</small></span><b>${rp(p.total)}</b></div>`).join('')||'Belum ada pelanggan';
+let pelArr=Object.values(pel).filter(p=>p.nama.toLowerCase().includes(cariPel));
+document.getElementById('listPelanggan').innerHTML=pelArr.map(p=>`<div class="item"><span><b>${p.nama}</b><br><small>${p.hp||'-'} | ${p.trx}x transaksi</small></span><b>${rp(p.total)}</b></div>`).join('')||'Tidak ada pelanggan - Coba kata lain!';
+let cariSt=(document.getElementById('cariStatus')?.value||'').toLowerCase();
 let all=trx.map((t,i)=>({...t,idx:i}));
+if(cariSt)all=all.filter(t=>t.nama.toLowerCase().includes(cariSt)||(t.hp||'').includes(cariSt));
 let filt=all;
 if(filterStatus=='ANTRI')filt=all.filter(t=>t.status=='ANTRI');
 else if(filterStatus=='DICUCI')filt=all.filter(t=>t.status=='SEDANG DI CUCI');
@@ -183,11 +194,24 @@ listEl.innerHTML=filt.map(itemHTML).join('')||'Tidak ada data - Barang belum sam
 }
 let siap=all.filter(t=>t.status=='SIAP DIAMBIL');
 document.getElementById('listNota').innerHTML=siap.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.hp||''} | ${rp(t.total)} - ${t.bayar=='LUNAS'?'LUNAS':'BELUM LUNAS'}</small><br><span class="st-siap">SIAP DIAMBIL</span> - ${t.bayar=='LUNAS'?'LUNAS':'BELUM LUNAS'}</span><button class="btn btn-green" style="width:auto" onclick="kirimWA(${t.idx})">📲 KIRIM WA SUDAH BERES</button></div>`).join('')||'Belum ada yang Siap Diambil - Semua masih diproses!';
-let belum=all.filter(t=>t.bayar!='LUNAS');
-document.getElementById('totBelum').innerText=rp(belum.reduce((a,t)=>a+t.total,0));
+let cariBlm=(document.getElementById('cariBelum')?.value||'').toLowerCase();
+let belum=all.filter(t=>t.bayar!='LUNAS').filter(t=>!cariBlm||t.nama.toLowerCase().includes(cariBlm));
+document.getElementById('totBelum').innerText=rp(all.filter(t=>t.bayar!='LUNAS').reduce((a,t)=>a+t.total,0));
 document.getElementById('listBelum').innerHTML=belum.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ⏳ BELUM LUNAS</span><span><b>${rp(t.total)}</b><br><button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button></span></div>`).join('')||'Semua sudah Lunas! Mantap!';
-document.getElementById('lapTrx').innerText=trx.length;document.getElementById('lapOmset').innerText=rp(trx.reduce((a,t)=>a+t.total,0));document.getElementById('lapLunas').innerText=rp(trx.filter(t=>t.bayar=='LUNAS').reduce((a,t)=>a+t.total,0));document.getElementById('lapBelum').innerText=rp(belum.reduce((a,t)=>a+t.total,0));
-document.getElementById('listLaporan').innerHTML=trx.map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada';
+document.getElementById('lapTrx').innerText=trx.length;document.getElementById('lapOmset').innerText=rp(trx.reduce((a,t)=>a+t.total,0));document.getElementById('lapLunas').innerText=rp(trx.filter(t=>t.bayar=='LUNAS').reduce((a,t)=>a+t.total,0));document.getElementById('lapBelum').innerText=rp(all.filter(t=>t.bayar!='LUNAS').reduce((a,t)=>a+t.total,0));
+let tglH=document.getElementById('tglHarian')?.value||new Date().toISOString().slice(0,10);
+let blnB=document.getElementById('blnBulanan')?.value||new Date().toISOString().slice(0,7);
+if(!document.getElementById('tglHarian').value)document.getElementById('tglHarian').value=tglH;
+if(!document.getElementById('blnBulanan').value)document.getElementById('blnBulanan').value=blnB;
+let harian=trx.filter(t=>tglToISO(t.tgl)==tglH);
+let bulanan=trx.filter(t=>tglToISO(t.tgl).slice(0,7)==blnB);
+document.getElementById('pendHarian').innerText=rp(harian.reduce((a,t)=>a+t.total,0));
+document.getElementById('ketHarian').innerText=harian.length+' transaksi | Lunas: '+rp(harian.filter(t=>t.bayar=='LUNAS').reduce((a,t)=>a+t.total,0))+' | Tanggal: '+tglH;
+document.getElementById('pendBulanan').innerText=rp(bulanan.reduce((a,t)=>a+t.total,0));
+document.getElementById('ketBulanan').innerText=bulanan.length+' transaksi | Lunas: '+rp(bulanan.filter(t=>t.bayar=='LUNAS').reduce((a,t)=>a+t.total,0))+' | Bulan: '+blnB;
+let cariLap=(document.getElementById('cariLaporan')?.value||'').toLowerCase();
+let lapArr=trx.filter(t=>!cariLap||t.nama.toLowerCase().includes(cariLap)||t.tgl.toLowerCase().includes(cariLap));
+document.getElementById('listLaporan').innerHTML=lapArr.map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada / Tidak ketemu!';
 document.getElementById('totPengeluaran').innerText=rp(peng.reduce((a,p)=>a+p.nom,0));
 document.getElementById('listPengeluaran').innerHTML=peng.map((p,i)=>`<div class="item"><span><b>${p.ket}</b><br><small>${p.tgl}</small></span><b style="color:#e53935">-${rp(p.nom)}</b></div>`).join('')||'Belum ada pengeluaran';
 let ib=document.getElementById('infoBackup');if(ib)ib.innerText='Transaksi: '+trx.length+' | Pengeluaran: '+peng.length+' | Harga Paket: 16 Paket';
