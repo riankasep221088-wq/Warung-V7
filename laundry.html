@@ -26,6 +26,7 @@
 .st-ambil{background:#e0e0e0;color:#333;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .flex{display:flex;gap:8px}.flex>*{flex:1}.kat{font-weight:bold;color:#1a73e8;margin:12px 0 4px}
 .queue{border:2px solid #1a73e8;border-radius:12px;padding:10px;margin-top:12px}.queue2{border:2px solid #9c27b0;border-radius:12px;padding:10px;margin-top:12px}
+.bayar-lunas{background:#c8e6c9;color:#1b5e20;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center}.bayar-belum{background:#ffecb3;color:#7a5c00;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@
 
 <div id="pelanggan" class="hidden"><div class="card"><h2>👥 Pelanggan</h2><div id="listPelanggan"></div></div></div>
 
-<div id="status" class="hidden"><div class="card"><h2>📦 Status Cucian</h2><p style="color:#666;font-size:13px">Pencet tombol panah gede ➡️ di tiap baris pikeun pindah ka tahap salajengna, otomatis berurutan! Tombol warna di luhur mah cuma pikeun NINGALI, lain mindahkeun!</p>
+<div id="status" class="hidden"><div class="card"><h2>📦 Status Cucian</h2><p style="color:#666;font-size:13px">Pencet tombol panah gede ➡️ di tiap baris pikeun pindah ka tahap salajengna, otomatis berurutan!</p>
 <div class="kat">🧺 BAGIAN CUCI</div>
 <div class="flex"><button class="btn btn-yellow" onclick="filterStatus='ANTRI';renderAll()">Antri</button><button class="btn btn-orange" onclick="filterStatus='DICUCI';renderAll()">Sedang Di Cuci</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" onclick="filterStatus='SELESAI_CUCI';renderAll()">Selesai Dicuci</button></div>
 <div class="kat">👔 BAGIAN SETRIKA</div>
@@ -144,7 +145,8 @@ function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReade
 function itemHTML(t){
 let ns=nextStatus(t);
 let panah = t.status=='SUDAH DIAMBIL' ? '' : `<button class="btn btn-arrow" onclick="ubahStatus(${t.idx})">➡️ KE ${ns}</button>`;
-return `<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar=='LUNAS'?'LUNAS':'BELUM LUNAS'} - ${rp(t.total)}<br><button class="btn btn-red" style="padding:5px;font-size:12px;width:auto;margin-top:4px" onclick="hapusTrx(${t.idx})">❌ Hapus</button></span><span style="display:flex;flex-direction:column;gap:4px">${panah}${t.bayar!='LUNAS'?`<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button>`:''}<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="kirimWA(${t.idx})">📲 WA</button></span></div>`;
+let ketBayar = t.bayar=='LUNAS' ? `<div class="bayar-lunas">✅ LUNAS</div>` : `<div class="bayar-belum">⏳ BELUM LUNAS</div>`;
+return `<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar=='LUNAS'?'LUNAS':'BELUM LUNAS'} - ${rp(t.total)}<br><button class="btn btn-red" style="padding:5px;font-size:12px;width:auto;margin-top:4px" onclick="hapusTrx(${t.idx})">❌ Hapus</button></span><span style="display:flex;flex-direction:column;gap:4px">${panah}${t.bayar!='LUNAS'?`<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button>`:''}<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="kirimWA(${t.idx})">📲 WA</button>${ketBayar}</span></div>`;
 }
 function renderAll(){
 gantiPaket();let pid=document.getElementById('tPaket').value;if(pid)document.getElementById('tHarga').value=hargaPaket[pid]||0;
@@ -173,8 +175,8 @@ if(filterStatus=='SEMUA'||filterStatus=='ANTRI'){
 let cuci=filt.filter(t=>!isSetrikaSaja(t));
 let setrika=filt.filter(t=>isSetrikaSaja(t));
 let h='';
-h+=`<div class="queue"><b>1️⃣ ANTRIAN CUCI KOMPLIT + SETRIKA</b><br><small>Herman, Cuci Setrika, dll. Jalur: Antri ➡️ Sedang Di Cuci ➡️ Selesai Dicuci ➡️ Sedang Di Setrika ➡️ Selesai Di Setrika ➡️ Sudah Selesai ➡️ Siap Diambil</small>${cuci.map(itemHTML).join('')||'<br>Tidak ada antrian cuci'}</div>`;
-h+=`<div class="queue2"><b>2️⃣ ANTRIAN SETRIKA SAJA</b><br><small>Ani, Setrika Saja. Jalur: Antri ➡️ Sedang Di Setrika ➡️ Selesai Di Setrika ➡️ Sudah Selesai ➡️ Siap Diambil</small>${setrika.map(itemHTML).join('')||'<br>Tidak ada antrian setrika'}</div>`;
+h+=`<div class="queue"><b>1️⃣ ANTRIAN CUCI KOMPLIT + SETRIKA</b>${cuci.map(itemHTML).join('')||'<br>Tidak ada antrian cuci'}</div>`;
+h+=`<div class="queue2"><b>2️⃣ ANTRIAN SETRIKA SAJA</b>${setrika.map(itemHTML).join('')||'<br>Tidak ada antrian setrika'}</div>`;
 listEl.innerHTML=h;
 }else{
 listEl.innerHTML=filt.map(itemHTML).join('')||'Tidak ada data - Barang belum sampai tahap ini! Pencet tombol panah ➡️ di tahap sebelumnya pikeun mindahkeun ka dieu!';
