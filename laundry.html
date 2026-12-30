@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAUNDRY HARAPAN MAJU - MENU KIRI</title>
+<title>LAUNDRY HARAPAN MAJU - MENU KIRI FIX</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:30px}
-.top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center;position:relative}
+.top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center;padding-left:60px}
 .top b{font-size:22px}.jam{background:#fff;color:#111;border-radius:12px;padding:10px;margin-top:10px}
-.burger{position:absolute;left:12px;top:14px;background:#fff;color:#0f766e;border:0;width:42px;height:42px;border-radius:10px;font-size:22px;font-weight:bold;cursor:pointer}
+.burger{position:fixed;left:16px;top:16px;background:#fff;color:#0f766e;border:2px solid #0f766e;width:52px;height:52px;border-radius:14px;font-size:26px;font-weight:bold;cursor:pointer;z-index:10000;box-shadow:0 2px 8px #0005}
 .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
 h3{margin:0 0 10px}input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:16px}
 .row{display:flex;gap:8px}.row>*{flex:1}
@@ -15,30 +15,32 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 .item{background:#f8fafc;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:8px}
 .badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}
 .hide{display:none!important}.qris-box{display:none;background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
-/* MENU KIRI */
-.sidebar{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:9999;transition:0.3s;box-shadow:2px 0 10px #0003;padding:16px}
+.sidebar{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#fff;z-index:9999;transition:0.3s;box-shadow:2px 0 10px #0003;padding:16px;overflow-y:auto}
 .sidebar.open{left:0}
 .sidebar h2{margin:0 0 4px;color:#0f766e}.sidebar small{color:#666}
-.sidebar button{display:block;width:100%;text-align:left;background:#f8fafc;margin-top:10px;padding:14px;font-size:16px;color:#111}
+.sidebar button{display:block;width:100%;text-align:left;background:#f8fafc;margin-top:10px;padding:16px;font-size:17px;color:#111}
 .sidebar button.on{background:#0f766e;color:#fff}
-.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:9998;display:none}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:9990;display:none}
 .overlay.show{display:block}
+.btn-menu-bawah{width:100%;background:#0f766e;color:#fff;margin-top:10px}
 @media print{body *{visibility:hidden}.struk,.struk *{visibility:visible}.struk{position:absolute;top:0;left:0;width:100%}}
 </style></head>
 <body>
+<button class="burger" onclick="bukaMenu()" id="btnBurger">☰</button>
 <div class="overlay" id="overlay" onclick="tutupMenu()"></div>
 <div class="sidebar" id="sidebar">
 <h2>👕 LAUNDRY</h2><small>HARAPAN MAJU</small><hr>
 <button id="s1" class="on" onclick="pindah('Transaksi')">🧺 Transaksi</button>
 <button id="s2" onclick="pindah('Pelanggan')">👥 Pelanggan</button>
 <button id="s3" onclick="pindah('Laporan')">📊 Laporan</button>
-<button onclick="tutupMenu();document.getElementById('pageLaporan').classList.remove('hide');pindah('Laporan');window.scrollTo(0,1000)">💸 Pengeluaran + Gaji</button>
+<button onclick="tutupMenu();pindah('Laporan');setTimeout(()=>window.scrollTo(0,1000),300)">💸 Pengeluaran + Gaji</button>
 <button onclick="tutupMenu()" style="background:#ef4444;color:#fff;text-align:center">✕ Tutup Menu</button>
 <div style="margin-top:16px;background:#eef2f7;padding:10px;border-radius:10px;text-align:center"><small>Omset Hari Ini</small><div id="omsetSide" style="font-weight:bold;font-size:18px">Rp 0</div></div>
 </div>
 
-<div class="top"><button class="burger" onclick="bukaMenu()">☰</button><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small>
+<div class="top"><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small>
 <div class="jam"><div id="omsetHari" style="font-size:18px;font-weight:bold">Rp 0</div><small>Omset Hari Ini • <span id="jmlAktif">0</span> Aktif • <span id="jmlSiap">0</span> Siap Diambil</small></div></div>
+<button class="btn-menu-bawah" onclick="bukaMenu()">☰ BUKA MENU - Pelanggan / Laporan</button>
 
 <div id="pageTransaksi">
 <div class="card"><h3>➕ Order Baru <span id="noOrder" style="font-size:13px;background:#0f766e;color:#fff;padding:4px 8px;border-radius:20px">LM-001</span></h3>
@@ -79,6 +81,7 @@ let data=JSON.parse(localStorage.getItem('laundry_hm')||'[]');
 let keluar=JSON.parse(localStorage.getItem('laundry_keluar')||'[]');
 function bukaMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
 function tutupMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+document.getElementById('btnBurger').addEventListener('click',bukaMenu);
 function lapWaktuUpdate(){let d=new Date();let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];let el=document.getElementById('lapWaktu');if(el)el.innerText=hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear()+' • '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB';}
 setInterval(lapWaktuUpdate,1000);lapWaktuUpdate();
 function cekQris(){try{let b=document.getElementById('bayar').value||'';let q=document.getElementById('qrisBox');let t=document.getElementById('transferBox');if(q)q.style.display=b.indexOf('QRIS')>-1?'block':'none';if(t)t.style.display=b.indexOf('Transfer')>-1?'block':'none';let tot=document.getElementById('totalTxt').innerText;let qt=document.getElementById('qrisTotal');if(qt)qt.innerText=tot;let tt=document.getElementById('transferTotal');if(tt)tt.innerText=tot;}catch(e){}}
