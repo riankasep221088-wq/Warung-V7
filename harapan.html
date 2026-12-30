@@ -230,7 +230,7 @@ function cekPinBaru(){
  let bener=(MODE_BOS=='KASIR'?PIN_KASIR:PIN_BOS);
  if(pin==bener){
   localStorage.setItem('modeWarung',MODE_BOS); localStorage.setItem('sudahLogin','1');
-  alert('✅ BERHASIL! Masuk '+MODE_BOS);
+  
   if(typeof login==='function'){try{login();}catch(e){location.reload();}}
   else location.reload();
  } else {alert('❌ PIN SALAH! '+MODE_BOS+' PIN na '+(MODE_BOS=='KASIR'?'1111':'1234')); if(inpPin){inpPin.value='';inpPin.focus();}}
