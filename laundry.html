@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAUNDRY HARAPAN MAJU V2</title>
+<title>LAUNDRY HARAPAN MAJU - MENU KIRI</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:90px}
-.top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:30px}
+.top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center;position:relative}
 .top b{font-size:22px}.jam{background:#fff;color:#111;border-radius:12px;padding:10px;margin-top:10px}
+.burger{position:absolute;left:12px;top:14px;background:#fff;color:#0f766e;border:0;width:42px;height:42px;border-radius:10px;font-size:22px;font-weight:bold;cursor:pointer}
 .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
 h3{margin:0 0 10px}input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:16px}
 .row{display:flex;gap:8px}.row>*{flex:1}
@@ -13,19 +14,37 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 .btn-red{background:#ef4444;color:#fff}.btn-blue{background:#2563eb;color:#fff}
 .item{background:#f8fafc;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:8px}
 .badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
-.menu button{flex:1;background:none;padding:14px;font-size:13px}.menu button.on{color:#0f766e;font-weight:bold}
-.hide{display:none}.qris-box{display:none;background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.hide{display:none!important}.qris-box{display:none;background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+/* MENU KIRI */
+.sidebar{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;z-index:9999;transition:0.3s;box-shadow:2px 0 10px #0003;padding:16px}
+.sidebar.open{left:0}
+.sidebar h2{margin:0 0 4px;color:#0f766e}.sidebar small{color:#666}
+.sidebar button{display:block;width:100%;text-align:left;background:#f8fafc;margin-top:10px;padding:14px;font-size:16px;color:#111}
+.sidebar button.on{background:#0f766e;color:#fff}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;z-index:9998;display:none}
+.overlay.show{display:block}
 @media print{body *{visibility:hidden}.struk,.struk *{visibility:visible}.struk{position:absolute;top:0;left:0;width:100%}}
 </style></head>
 <body>
-<div class="top"><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small>
+<div class="overlay" id="overlay" onclick="tutupMenu()"></div>
+<div class="sidebar" id="sidebar">
+<h2>👕 LAUNDRY</h2><small>HARAPAN MAJU</small><hr>
+<button id="s1" class="on" onclick="pindah('Transaksi')">🧺 Transaksi</button>
+<button id="s2" onclick="pindah('Pelanggan')">👥 Pelanggan</button>
+<button id="s3" onclick="pindah('Laporan')">📊 Laporan</button>
+<button onclick="tutupMenu();document.getElementById('pageLaporan').classList.remove('hide');pindah('Laporan');window.scrollTo(0,1000)">💸 Pengeluaran + Gaji</button>
+<button onclick="tutupMenu()" style="background:#ef4444;color:#fff;text-align:center">✕ Tutup Menu</button>
+<div style="margin-top:16px;background:#eef2f7;padding:10px;border-radius:10px;text-align:center"><small>Omset Hari Ini</small><div id="omsetSide" style="font-weight:bold;font-size:18px">Rp 0</div></div>
+</div>
+
+<div class="top"><button class="burger" onclick="bukaMenu()">☰</button><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small>
 <div class="jam"><div id="omsetHari" style="font-size:18px;font-weight:bold">Rp 0</div><small>Omset Hari Ini • <span id="jmlAktif">0</span> Aktif • <span id="jmlSiap">0</span> Siap Diambil</small></div></div>
+
 <div id="pageTransaksi">
 <div class="card"><h3>➕ Order Baru <span id="noOrder" style="font-size:13px;background:#0f766e;color:#fff;padding:4px 8px;border-radius:20px">LM-001</span></h3>
 <input id="nama" placeholder="Nama Pelanggan">
 <input id="wa" placeholder="No WA - 0812xxxx">
-<label style="font-size:13px;font-weight:bold">📅 Tanggal Antar (Jemput) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📅 Tanggal Ambil (Selesai)</label>
+<label style="font-size:13px;font-weight:bold">📅 Tanggal Antar (Jemput) &nbsp;&nbsp;&nbsp;&nbsp; 📅 Tanggal Ambil (Selesai)</label>
 <div class="row"><input id="tglAntar" type="date"><input id="tglAmbil" type="date"></div>
 <input id="alamat" placeholder="Alamat Jemput / Antar - Jl...">
 <select id="layanan" onchange="hitung()">
@@ -40,8 +59,9 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 <input id="voucher" placeholder="Kode Voucher (HEMAT10 = Diskon 10%)" oninput="hitung()">
 <label style="font-size:13px">📸 Foto Baju (Anti Pasea)</label><input id="foto" type="file" accept="image/*">
 <div class="row"><select id="antar" onchange="hitung()"><option value="0">Diambil di Toko</option><option value="5000">Antar Jemput (+Rp 5.000)</option><option value="0">Antar Jemput GRATIS</option></select>
-<select id="bayar" onchange="cekQris()"><option>LUNAS - Tunai</option><option>LUNAS - QRIS</option><option>LUNAS - Transfer</option><option>DP / Belum Lunas (Hutang)</option></select></div>
-<div id="qrisBox" class="qris-box"><b>📱 BAYAR VIA QRIS - AKTIF ✅</b><br><img src="qris.jpg" onerror="this.style.display='none';document.getElementById('qrisInfo').style.display='block'" style="width:220px;max-width:95%;border-radius:10px;margin:8px 0"><div id="qrisInfo" style="display:none;font-size:50px">📷</div><br><b>LAUNDRY HARAPAN MAJU</b><br><small>Scan QRIS di atas • <span id="qrisTotal">Rp 0</span></small><br><small style="color:#16a34a">Upload file qris.jpg biar QR asli muncul</small></div>
+<select id="bayar"><option>LUNAS - Tunai</option><option>LUNAS - QRIS</option><option>LUNAS - Transfer</option><option>DP / Belum Lunas (Hutang)</option></select></div>
+<div id="qrisBox" class="qris-box"><b>📱 BAYAR VIA QRIS - AKTIF ✅</b><br><img src="qris.jpg" onerror="this.style.display='none';document.getElementById('qrisInfo').style.display='block'" style="width:220px;max-width:95%;border-radius:10px;margin:8px 0"><div id="qrisInfo" style="display:none;font-size:50px">📷</div><br><b>LAUNDRY HARAPAN MAJU</b><br><small>Scan QRIS di atas • <span id="qrisTotal">Rp 0</span></small><br><small>Transfer Bank: BCA / BRI / Mandiri - Konfirmasi ke kasir</small></div>
+<div id="transferBox" class="qris-box" style="background:#eff6ff;border-color:#2563eb"><b>🏦 TRANSFER BANK</b><br>Silakan transfer ke:<br><b>BCA / BRI / Mandiri</b><br><small>Konfirmasi bukti transfer ke kasir via WA</small><br><b>Total: <span id="transferTotal">Rp 0</span></b></div>
 <div style="background:#fef9c3;padding:12px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold">Total: <span id="totalTxt">Rp 0</span> <span id="diskonTxt" style="font-size:12px;color:#ef4444"></span></div>
 <button class="btn-green" onclick="simpan()">💾 SIMPAN + STRUK</button></div>
 <div class="card"><h3>📦 Pesanan Aktif</h3><input id="cari" placeholder="🔍 Cari nama / No Order..." oninput="tampil()"><div id="list"></div></div>
@@ -53,29 +73,32 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 <div class="card"><h3>💸 Pengeluaran + Gaji</h3><input id="ketKeluar" placeholder="Keterangan: Beli Deterjen / Gaji Karyawan / Listrik"><input id="jmlKeluar" type="number" placeholder="Jumlah Rp"><button class="btn-red" onclick="tambahKeluar()" style="width:100%">➕ Tambah Pengeluaran</button><div id="listKeluar" style="margin-top:10px"></div></div>
 <div class="card"><button class="btn-red" onclick="hapusSemua()" style="width:100%">🗑 Hapus Semua Data</button></div>
 </div>
-<div class="menu"><button id="m1" class="on" onclick="pindah('Transaksi')">🧺<br>Transaksi</button><button id="m2" onclick="pindah('Pelanggan')">👥<br>Pelanggan</button><button id="m3" onclick="pindah('Laporan')">📊<br>Laporan</button></div>
 <div id="strukArea"></div>
 <script>
 let data=JSON.parse(localStorage.getItem('laundry_hm')||'[]');
 let keluar=JSON.parse(localStorage.getItem('laundry_keluar')||'[]');
+function bukaMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function tutupMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
 function lapWaktuUpdate(){let d=new Date();let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];let el=document.getElementById('lapWaktu');if(el)el.innerText=hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear()+' • '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB';}
 setInterval(lapWaktuUpdate,1000);lapWaktuUpdate();
-function cekQris(){let b=document.getElementById('bayar').value;document.getElementById('qrisBox').style.display=b.includes('QRIS')?'block':'none';document.getElementById('qrisTotal').innerText=document.getElementById('totalTxt').innerText;}
-function hitung(){let h=+document.getElementById('layanan').value||0,b=+document.getElementById('berat').value||0,a=+document.getElementById('antar').value||0;let sub=h*b+a;let disc=0;if(document.getElementById('voucher').value.toUpperCase()=='HEMAT10')disc=Math.round(sub*0.1);let t=sub-disc;document.getElementById('totalTxt').innerText='Rp '+t.toLocaleString('id-ID');document.getElementById('diskonTxt').innerText=disc?'(Diskon -Rp '+disc.toLocaleString('id-ID')+')':'';document.getElementById('qrisTotal').innerText='Rp '+t.toLocaleString('id-ID');return t}
+function cekQris(){try{let b=document.getElementById('bayar').value||'';let q=document.getElementById('qrisBox');let t=document.getElementById('transferBox');if(q)q.style.display=b.indexOf('QRIS')>-1?'block':'none';if(t)t.style.display=b.indexOf('Transfer')>-1?'block':'none';let tot=document.getElementById('totalTxt').innerText;let qt=document.getElementById('qrisTotal');if(qt)qt.innerText=tot;let tt=document.getElementById('transferTotal');if(tt)tt.innerText=tot;}catch(e){}}
+setInterval(cekQris,500);
+document.getElementById('bayar').addEventListener('change',cekQris);
+function hitung(){let h=+document.getElementById('layanan').value||0,b=+document.getElementById('berat').value||0,a=+document.getElementById('antar').value||0;let sub=h*b+a;let disc=0;if(document.getElementById('voucher').value.toUpperCase()=='HEMAT10')disc=Math.round(sub*0.1);let t=sub-disc;document.getElementById('totalTxt').innerText='Rp '+t.toLocaleString('id-ID');document.getElementById('diskonTxt').innerText=disc?'(Diskon -Rp '+disc.toLocaleString('id-ID')+')':'';cekQris();return t}
 function simpan(){let n=document.getElementById('nama').value.trim(),w=document.getElementById('wa').value.trim(),b=+document.getElementById('berat').value;if(!n||!b)return alert('Isi Nama + Berat heula Bos!');let no='LM-'+String(data.length+1).padStart(3,'0');let total=hitung();let o={id:Date.now(),no:no,nama:n,wa:w,layanan:document.getElementById('layanan').options[document.getElementById('layanan').selectedIndex].text,berat:b,parfum:document.getElementById('parfum').value,voucher:document.getElementById('voucher').value,antar:document.getElementById('antar').options[document.getElementById('antar').selectedIndex].text,bayar:document.getElementById('bayar').value,tglAntar:document.getElementById('tglAntar').value,tglAmbil:document.getElementById('tglAmbil').value,alamat:document.getElementById('alamat').value,total:total,status:'DITERIMA',tgl:new Date().toLocaleDateString('id-ID')};data.unshift(o);localStorage.setItem('laundry_hm',JSON.stringify(data));document.getElementById('nama').value='';document.getElementById('berat').value='';tampil();cetakStruk(o);}
 function cetakStruk(o){let s=`<div class="struk" style="background:#fff;padding:16px;border:1px solid #000"><center><b>LAUNDRY HARAPAN MAJU</b><br><small>${new Date().toLocaleString('id-ID')}</small><br>------------------------------</center><br>No: ${o.no}<br>Nama: ${o.nama}<br>Layanan: ${o.layanan}<br>Berat: ${o.berat} Kg<br>Parfum: ${o.parfum}<br>Tgl Antar: ${o.tglAntar||'-'}<br>Tgl Ambil: ${o.tglAmbil||'-'}<br>Alamat: ${o.alamat||'-'}<br>Bayar: ${o.bayar}<br><b>Total: Rp ${o.total.toLocaleString('id-ID')}</b><br><center>------------------------------<br>Terima Kasih 🙏</center></div>`;document.getElementById('strukArea').innerHTML=s;if(confirm('✅ BERES! '+o.no+' Total Rp '+o.total.toLocaleString('id-ID')+'\nMau PRINT Struk?'))window.print();}
 function ubahStatus(id,st){data=data.map(d=>d.id==id?{...d,status:st}:d);localStorage.setItem('laundry_hm',JSON.stringify(data));tampil();let d=data.find(x=>x.id==id);if(!d||!d.wa)return;if(st=='SIAP DIAMBIL'){window.open('https://wa.me/'+d.wa.replace(/^0/,'62')+'?text='+encodeURIComponent('Halo '+d.nama+',\n\nLaundry Anda dengan nomor '+d.no+' SUDAH SIAP DIAMBIL 👕✅\n\nLayanan: '+d.layanan+'\nBerat: '+d.berat+' Kg\nTotal: Rp '+d.total.toLocaleString('id-ID')+'\n\nSilakan datang ke LAUNDRY HARAPAN MAJU untuk mengambil pakaian Anda.\n\nTerima kasih 🙏'))}if(st=='SELESAI'){window.open('https://wa.me/'+d.wa.replace(/^0/,'62')+'?text='+encodeURIComponent('Halo '+d.nama+',\n\nPesanan Laundry Anda '+d.no+' TELAH SELESAI ✅👕\n\nBerat: '+d.berat+' Kg\nTotal Pembayaran: Rp '+d.total.toLocaleString('id-ID')+'\n\nSilakan datang ke LAUNDRY HARAPAN MAJU untuk mengambil pakaian dan melakukan pembayaran.\n\n💳 Metode Pembayaran:\n✅ 1. TUNAI - Bayar langsung di kasir\n✅ 2. QRIS - Scan QRIS di kasir\n✅ 3. TRANSFER BANK - BCA / BRI / Mandiri (Konfirmasi ke kasir)\n\nTerima kasih sudah mempercayakan cucian Anda kepada LAUNDRY HARAPAN MAJU! 🙏')))}}
 function hapus(id){if(confirm('Hapus?')){data=data.filter(d=>d.id!=id);localStorage.setItem('laundry_hm',JSON.stringify(data));tampil()}}
 function tambahKeluar(){let k=document.getElementById('ketKeluar').value,j=+document.getElementById('jmlKeluar').value;if(!k||!j)return alert('Isi Keterangan + Jumlah!');keluar.unshift({ket:k,jml:j,tgl:new Date().toLocaleDateString('id-ID')});localStorage.setItem('laundry_keluar',JSON.stringify(keluar));document.getElementById('ketKeluar').value='';document.getElementById('jmlKeluar').value='';tampil();}
-function tampil(){let cari=(document.getElementById('cari').value||'').toLowerCase();let list=data.filter(d=>(d.nama+d.no).toLowerCase().includes(cari));let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);let totalKeluar=keluar.reduce((a,b)=>a+b.jml,0);document.getElementById('omsetHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('jmlAktif').innerText=data.filter(d=>d.status!='SELESAI').length;document.getElementById('jmlSiap').innerText=data.filter(d=>d.status=='SIAP DIAMBIL').length;document.getElementById('noOrder').innerText='LM-'+String(data.length+1).padStart(3,'0');
+function tampil(){try{let cari=(document.getElementById('cari').value||'').toLowerCase();let list=data.filter(d=>(d.nama+d.no).toLowerCase().includes(cari));let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);let totalKeluar=keluar.reduce((a,b)=>a+b.jml,0);document.getElementById('omsetHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('omsetSide').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('jmlAktif').innerText=data.filter(d=>d.status!='SELESAI').length;document.getElementById('jmlSiap').innerText=data.filter(d=>d.status=='SIAP DIAMBIL').length;document.getElementById('noOrder').innerText='LM-'+String(data.length+1).padStart(3,'0');
 document.getElementById('list').innerHTML=list.length?list.map(d=>{let warna=d.status=='DITERIMA'?'#f59e0b':d.status=='DICUCI'?'#2563eb':d.status=='DISETRIKA'?'#9333ea':d.status=='SIAP DIAMBIL'?'#16a34a':'#111';return `<div class="item"><b>${d.no} - ${d.nama}</b> - ${d.berat} Kg<br><small>${d.tgl} • ${d.layanan} • ${d.bayar}</small><br><small>📅 Antar: ${d.tglAntar||'-'} • 📅 Ambil: ${d.tglAmbil||'-'} • ${d.alamat||''}</small><br><b>Rp ${d.total.toLocaleString('id-ID')}</b> <span class="badge" style="background:${warna}">${d.status}</span><br><br><div class="row"><button class="btn-blue" onclick="ubahStatus(${d.id},'DICUCI')">Dicuci</button><button style="background:#9333ea;color:#fff" onclick="ubahStatus(${d.id},'DISETRIKA')">Setrika</button></div><div class="row" style="margin-top:6px"><button class="btn-green" onclick="ubahStatus(${d.id},'SIAP DIAMBIL')">✅ Siap + WA</button><button style="background:#111;color:#fff" onclick="ubahStatus(${d.id},'SELESAI')">Selesai</button><button class="btn-red" onclick="hapus(${d.id})">✕</button></div><button class="btn-dark" style="width:100%;margin-top:6px" onclick="cetakStruk({no:'${d.no}',nama:'${d.nama}',layanan:'${d.layanan}',berat:${d.berat},parfum:'${d.parfum}',tglAntar:'${d.tglAntar||''}',tglAmbil:'${d.tglAmbil||''}',alamat:'${d.alamat||''}',bayar:'${d.bayar}',total:${d.total}})">🖨 Print Struk Lagi</button></div>`}).join(''):'<center>Belum aya pesanan</center>';
 let pel={};data.forEach(d=>{pel[d.nama]=(pel[d.nama]||0)+1});document.getElementById('listPelanggan').innerHTML=Object.keys(pel).length?Object.keys(pel).map(k=>`<div class="item"><b>${k}</b><br><small>${pel[k]}x nyuci • ${pel[k]>=10?'⭐ MEMBER VIP - Gratis 1x!':'Belum Member'}</small></div>`).join(''):'Belum aya pelanggan';
 document.getElementById('listHutang').innerHTML=data.filter(d=>d.bayar.includes('Hutang')||d.bayar.includes('DP')).length?data.filter(d=>d.bayar.includes('Hutang')||d.bayar.includes('DP')).map(d=>`<div class="item"><b>${d.no} - ${d.nama}</b><br><b style="color:#ef4444">Rp ${d.total.toLocaleString('id-ID')} - ${d.bayar}</b></div>`).join(''):'<center>Teu aya hutang ✅</center>';
 document.getElementById('listKeluar').innerHTML=keluar.map(k=>`<div class="item">${k.ket} - <b>Rp ${k.jml.toLocaleString('id-ID')}</b> <small>${k.tgl}</small></div>`).join('');
-document.getElementById('lapHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('lapTotal').innerText='Rp '+data.reduce((a,b)=>a+b.total,0).toLocaleString('id-ID');document.getElementById('lapKilo').innerText=data.reduce((a,b)=>a+b.berat,0);document.getElementById('lapTrans').innerText=data.length;document.getElementById('lapKeluar').innerText='Rp '+totalKeluar.toLocaleString('id-ID');document.getElementById('lapBersih').innerText='Rp '+(data.reduce((a,b)=>a+b.total,0)-totalKeluar).toLocaleString('id-ID');}
-function pindah(p){['Transaksi','Pelanggan','Laporan'].forEach(x=>document.getElementById('page'+x).classList.add('hide'));document.getElementById('page'+p).classList.remove('hide');['m1','m2','m3'].forEach(m=>document.getElementById(m).classList.remove('on'));if(p=='Transaksi')document.getElementById('m1').classList.add('on');if(p=='Pelanggan')document.getElementById('m2').classList.add('on');if(p=='Laporan')document.getElementById('m3').classList.add('on');tampil()}
+document.getElementById('lapHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('lapTotal').innerText='Rp '+data.reduce((a,b)=>a+b.total,0).toLocaleString('id-ID');document.getElementById('lapKilo').innerText=data.reduce((a,b)=>a+b.berat,0);document.getElementById('lapTrans').innerText=data.length;document.getElementById('lapKeluar').innerText='Rp '+totalKeluar.toLocaleString('id-ID');document.getElementById('lapBersih').innerText='Rp '+(data.reduce((a,b)=>a+b.total,0)-totalKeluar).toLocaleString('id-ID');}catch(e){console.log(e)}}
+function pindah(p){document.getElementById('pageTransaksi').classList.add('hide');document.getElementById('pagePelanggan').classList.add('hide');document.getElementById('pageLaporan').classList.add('hide');document.getElementById('page'+p).classList.remove('hide');document.getElementById('s1').classList.remove('on');document.getElementById('s2').classList.remove('on');document.getElementById('s3').classList.remove('on');if(p=='Transaksi')document.getElementById('s1').classList.add('on');if(p=='Pelanggan')document.getElementById('s2').classList.add('on');if(p=='Laporan')document.getElementById('s3').classList.add('on');tutupMenu();window.scrollTo(0,0);tampil();}
 function exportWA(){let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);window.open('https://wa.me/628xxxxxxxxx?text='+encodeURIComponent('📊 LAPORAN LAUNDRY '+hari+'\nOmset: Rp '+omset.toLocaleString('id-ID')))}
 function hapusSemua(){if(confirm('Yakin hapus SEMUA?')){data=[];keluar=[];localStorage.setItem('laundry_hm',JSON.stringify(data));localStorage.setItem('laundry_keluar',JSON.stringify(keluar));tampil()}}
 if(localStorage.getItem('kunci_laundry')=='1'){document.body.innerHTML='<center style="padding:40px"><h1>🔒 LAUNDRY TERKUNCI</h1><p>Hubungi BOS</p></center>'}
-tampil();
+tampil();cekQris();
 </script></body></html>
