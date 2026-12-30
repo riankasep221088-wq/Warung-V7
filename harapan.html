@@ -27,13 +27,14 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;color:#fff;padding:8px 4px;text-align:left}td{padding:8px 4px;border-bottom:1px solid #eee;vertical-align:middle}
 .untung{color:#0a8a3a;font-weight:bold}.stokbtn{width:32px!important;padding:4px!important;font-size:16px!important}
 .loginbox{max-width:380px;margin:20px auto;background:#fff;border-radius:18px;padding:22px;text-align:center}
-#pinInput{font-size:22px!important;text-align:center;letter-spacing:8px;font-weight:bold}
 .trx{border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}.jatuh{font-weight:bold;color:#d32f2f}.jatuh-ok{font-weight:bold;color:#0a8a3a}
 .del{width:auto!important;padding:6px 10px!important;font-size:12px!important;margin-top:6px!important}
 .qrisbox{background:#e8f5e9;border:2px dashed #0a8a3a;border-radius:14px;padding:14px;text-align:center}
 </style>
 </head>
 <body>
+<div id="kunciBosBox" style="display:none;position:fixed;inset:0;background:#e53935;color:#fff;z-index:9999;text-align:center;padding:40px 20px"><h1 style="font-size:50px;margin:0">🔒</h1><h1>TOKO DIKUNCI KU BOS!</h1><p style="font-size:18px">Toko ieu dikunci ku Bos Pusat!<br>Hubungi Bos mun rek dibuka deui!</p><p style="font-size:14px;opacity:.8">Alasan: Belum Lunas / Langgar Aturan</p></div>
+<script>let KUNCI_BOS = false; if(KUNCI_BOS || localStorage.getItem('KUNCI_HARAPAN')==='KUNCI'){document.getElementById('kunciBosBox').style.display='block';}</script>
 <div id="loginPage"><div class="loginbox">
 <h1 id="loginJudul" style="color:#0a8a3a;margin:0">WARUNG<br>HARAPAN<br>MAJU</h1>
 <p><b>Pilih Langsung, Teu Pake PIN!</b></p>
@@ -77,7 +78,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{background:#0a8a3a;c
 </div>
 <script>
 let P='hm_';let NAMA_AWAL='WARUNG HARAPAN MAJU';let mode='BOS';
-function masukLangsung(m){mode=m;localStorage.setItem('modeWarung',m);bukaApp();}
+function masukLangsung(m){if(typeof KUNCI_BOS!=='undefined' && KUNCI_BOS){alert('TOKO DIKUNCI KU BOS!');return;}mode=m;localStorage.setItem('modeWarung',m);bukaApp();}
 function bukaApp(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('labelMode').innerText=(mode=='BOS'?'BOS':'KASIR');let isBos=(mode=='BOS');['menuProduk','menuLaporan','menuHutang','menuGrafik','menuSales','menuModal','menuRugi','menuGaji','menuPengaturan'].forEach(id=>{let el=document.getElementById(id);if(el)el.style.display=isBos?'block':'none';});if(mode=='KASIR')show('kasir');else renderAll();}
 let _s=localStorage.getItem(P+'produk');let produk=_s?JSON.parse(_s):[];if(!_s)localStorage.setItem(P+'produk',JSON.stringify(produk));
 let cart={};let bayarMode='TUNAI';
