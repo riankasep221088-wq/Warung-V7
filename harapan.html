@@ -251,4 +251,25 @@ setMode('BOS');
 let WA='62881038102688';
 setTimeout(()=>{document.querySelectorAll('button').forEach(b=>{if(b.innerText.includes('HUBUNGI'))b.onclick=()=>window.open('https://wa.me/'+WA+'?text=Halo%20Bos%20toko%20dikunci%20tolong%20buka%20deui','_blank')})},500);
 </script>
+  <script>
+setTimeout(()=>{
+  let pinInp=document.getElementById('pinInput');
+  if(pinInp) pinInp.style.display='none';
+  document.querySelectorAll('button').forEach(b=>{
+    let t=b.innerText||'';
+    if(t.includes('MASUK')||t.includes('DARURAT')||t.includes('LUPA PIN')) b.style.display='none';
+  });
+  document.querySelectorAll('p').forEach(p=>{
+    if(p.innerText.includes('Ketik PIN')) p.innerHTML='<b style="color:#0a8a3a">👇 PILIH LANGSUNG, TEU PAKE PIN! 👇</b>';
+  });
+  if(!document.getElementById('btnLangsungKasir')){
+    let box=document.querySelector('.loginbox');
+    let div=document.createElement('div');
+    div.innerHTML=`<button id="btnLangsungKasir" style="width:100%;padding:16px;margin:10px 0;border:none;border-radius:12px;background:#0a8a3a;color:#fff;font-size:19px;font-weight:bold">🛒 MASUK KASIR</button><button id="btnLangsungBos" style="width:100%;padding:16px;margin:5px 0;border:none;border-radius:12px;background:#ffcc00;color:#000;font-size:19px;font-weight:bold">👑 MASUK BOS CONTROL</button>`;
+    box.appendChild(div);
+    document.getElementById('btnLangsungKasir').onclick=()=>{mode='KASIR';bukaApp();};
+    document.getElementById('btnLangsungBos').onclick=()=>{mode='BOS';bukaApp();};
+  }
+},300);
+                            </script>
 </html>
