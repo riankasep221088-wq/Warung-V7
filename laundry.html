@@ -13,12 +13,14 @@
 .drawer .red{background:#ffe0e0}.overlay{position:fixed;inset:0;background:#0005;display:none;z-index:40}.overlay.show{display:block}
 .card{background:#fff;margin:12px;padding:14px;border-radius:14px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
 .btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
-.btn-blue{background:#1a73e8;color:#fff}.btn-green{background:#0a8a3a;color:#fff}.btn-yellow{background:#ffcc00;color:#000}.btn-red{background:#e53935;color:#fff}.btn-orange{background:#ff9800;color:#fff}.btn-purple{background:#9c27b0;color:#fff}.btn-teal{background:#009688;color:#fff}
+.btn-blue{background:#1a73e8;color:#fff}.btn-green{background:#0a8a3a;color:#fff}.btn-yellow{background:#ffcc00;color:#000}.btn-red{background:#e53935;color:#fff}.btn-orange{background:#ff9800;color:#fff}.btn-purple{background:#9c27b0;color:#fff}.btn-teal{background:#009688;color:#fff}.btn-pink{background:#e91e63;color:#fff}.btn-cyan{background:#00acc1;color:#fff}
 .hidden{display:none}.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;align-items:center;gap:8px}
 .loginbox{max-width:380px;margin:20px auto;background:#fff;border-radius:18px;padding:22px;text-align:center}
 .st-antri{background:#ffecb3;color:#7a5c00;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-cuci{background:#bbdefb;color:#0d47a1;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.st-selesai-cuci{background:#90caf9;color:#0d47a1;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-setrika{background:#e1bee7;color:#6a1b9a;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.st-selesai-setrika{background:#ce93d8;color:#4a148c;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-selesai{background:#b2dfdb;color:#004d40;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-siap{background:#c8e6c9;color:#1b5e20;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-ambil{background:#e0e0e0;color:#333;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
@@ -59,7 +61,14 @@
 
 <div id="pelanggan" class="hidden"><div class="card"><h2>👥 Pelanggan</h2><div id="listPelanggan"></div></div></div>
 
-<div id="status" class="hidden"><div class="card"><h2>📦 Status Cucian</h2><p style="color:#666;font-size:13px">Pencet label status di bawah untuk pindah ke status berikutnya! Setrika Saja otomatis lompat Dicuci!</p><div class="flex"><button class="btn btn-yellow" onclick="filterStatus='ANTRI';renderAll()">Antri</button><button class="btn btn-orange" onclick="filterStatus='DICUCI';renderAll()">Dicuci</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-purple" onclick="filterStatus='SETRIKA';renderAll()">Di Setrika</button><button class="btn btn-teal" onclick="filterStatus='SELESAI';renderAll()">Sudah Selesai</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-green" onclick="filterStatus='SIAP';renderAll()">Siap Diambil</button><button class="btn btn-red" onclick="filterStatus='BELUM';renderAll()">Belum Diambil</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-blue" onclick="filterStatus='SEMUA';renderAll()">Lihat Semua</button></div><div id="listStatus" style="margin-top:10px"></div></div></div>
+<div id="status" class="hidden"><div class="card"><h2>📦 Status Cucian</h2><p style="color:#666;font-size:13px">Pencet label status di bawah untuk pindah! Setrika Saja lompat Cuci!</p>
+<div class="kat">🧺 BAGIAN CUCI</div>
+<div class="flex"><button class="btn btn-yellow" onclick="filterStatus='ANTRI';renderAll()">Antri</button><button class="btn btn-orange" onclick="filterStatus='DICUCI';renderAll()">Sedang Di Cuci</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-cyan" onclick="filterStatus='SELESAI_CUCI';renderAll()">Selesai Dicuci</button></div>
+<div class="kat">👔 BAGIAN SETRIKA</div>
+<div class="flex"><button class="btn btn-purple" onclick="filterStatus='SETRIKA';renderAll()">Sedang Di Setrika</button><button class="btn btn-pink" onclick="filterStatus='SELESAI_SETRIKA';renderAll()">Selesai Di Setrika</button></div>
+<div class="kat">✅ SELESAI & AMBIL</div>
+<div class="flex"><button class="btn btn-teal" onclick="filterStatus='SELESAI';renderAll()">Sudah Selesai</button><button class="btn btn-green" onclick="filterStatus='SIAP';renderAll()">Siap Diambil</button></div><div class="flex" style="margin-top:8px"><button class="btn btn-red" onclick="filterStatus='BELUM';renderAll()">Belum Diambil</button><button class="btn btn-blue" onclick="filterStatus='SEMUA';renderAll()">Lihat Semua</button></div>
+<div id="listStatus" style="margin-top:10px"></div></div></div>
 
 <div id="nota" class="hidden"><div class="card"><h2>📲 Nota + WA Sudah Beres</h2><p style="color:#666;font-size:13px">Yang statusnya `SIAP DIAMBIL` ada di sini. Tekan WA untuk memberi tahu pelanggan!</p><div id="listNota"></div></div></div>
 
@@ -107,14 +116,15 @@ function gantiPin(){let v=document.getElementById('setPin').value.trim();if(!v)r
 function resetPin(){if(confirm('Reset PIN jadi 1234?')){localStorage.setItem(P+'pin','1234');alert('PIN sudah direset jadi 1234!');}}
 let trx=JSON.parse(localStorage.getItem(P+'trx')||'[]');
 let peng=JSON.parse(localStorage.getItem(P+'peng')||'[]');
+// Normalisasi status lama ke status baru
+trx.forEach(t=>{if(t.status=='DICUCI')t.status='SEDANG DI CUCI';if(t.status=='DISETRIKA')t.status='SEDANG DI SETRIKA';});
 function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
 function save(){localStorage.setItem(P+'trx',JSON.stringify(trx));localStorage.setItem(P+'peng',JSON.stringify(peng));localStorage.setItem(P+'paket2',JSON.stringify(hargaPaket));}
 function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o);}
 function show(id){if(mode=='KASIR'&&['laporan','pengeluaran','pengaturan'].includes(id)){alert('Hanya BOS yang bisa buka menu ini!');return;}['transaksi','pelanggan','status','nota','paket','belum','laporan','pengeluaran','pengaturan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');toggleDrawer(false);renderAll();}
-function statusClass(s){if(s=='ANTRI')return 'st-antri';if(s=='DICUCI')return 'st-cuci';if(s=='DISETRIKA')return 'st-setrika';if(s=='SUDAH SELESAI')return 'st-selesai';if(s=='SIAP DIAMBIL')return 'st-siap';return 'st-ambil';}
+function statusClass(s){if(s=='ANTRI')return 'st-antri';if(s=='SEDANG DI CUCI')return 'st-cuci';if(s=='SELESAI DICUCI')return 'st-selesai-cuci';if(s=='SEDANG DI SETRIKA')return 'st-setrika';if(s=='SELESAI DI SETRIKA')return 'st-selesai-setrika';if(s=='SUDAH SELESAI')return 'st-selesai';if(s=='SIAP DIAMBIL')return 'st-siap';return 'st-ambil';}
 function isSetrikaSaja(t){return (t.paket||'').toLowerCase().includes('setrika saja');}
-function nextStatus(t){let s=t.status;if(s=='ANTRI'){if(isSetrikaSaja(t))return 'DISETRIKA';return 'DICUCI';}if(s=='DICUCI')return 'DISETRIKA';if(s=='DISETRIKA')return 'SUDAH SELESAI';if(s=='SUDAH SELESAI')return 'SIAP DIAMBIL';if(s=='SIAP DIAMBIL')return 'SUDAH DIAMBIL';return 'SUDAH DIAMBIL';}
-function nextStatusLabel(t){return nextStatus(t);}
+function nextStatus(t){let s=t.status;if(s=='ANTRI'){if(isSetrikaSaja(t))return 'SEDANG DI SETRIKA';return 'SEDANG DI CUCI';}if(s=='SEDANG DI CUCI')return 'SELESAI DICUCI';if(s=='SELESAI DICUCI')return 'SEDANG DI SETRIKA';if(s=='SEDANG DI SETRIKA')return 'SELESAI DI SETRIKA';if(s=='SELESAI DI SETRIKA')return 'SUDAH SELESAI';if(s=='SUDAH SELESAI')return 'SIAP DIAMBIL';if(s=='SIAP DIAMBIL')return 'SUDAH DIAMBIL';return 'SUDAH DIAMBIL';}
 function gantiPaket(){let kat=document.getElementById('tKategori').value;let sel=document.getElementById('tPaket');sel.innerHTML=DAFTAR_PAKET[kat].map(p=>`<option value="${p.id}">${p.nama}</option>`).join('');document.getElementById('labelQty').innerText=(kat=='KILOAN'?'Berat (Kg):':kat=='SATUAN'?'Jumlah (Pcs / Pasang / m2):':'Jumlah (Bulan / Paket):');hitungTotal();}
 function hitungTotal(){let qty=Number(document.getElementById('tKg').value||0);let pid=document.getElementById('tPaket').value;let h=hargaPaket[pid]||0;document.getElementById('tHarga').value=h;document.getElementById('tTotal').innerText=rp(qty*h);}
 function tambahTransaksi(){let nm=document.getElementById('tNama').value.trim();let hp=document.getElementById('tHp').value.trim();let kat=document.getElementById('tKategori').value;let pid=document.getElementById('tPaket').value;let namaPaket=DAFTAR_PAKET[kat].find(p=>p.id==pid)?.nama||pid;let qty=Number(document.getElementById('tKg').value||0);let h=Number(document.getElementById('tHarga').value||0);let byr=document.getElementById('tBayar').value;if(!nm||!qty||!h)return alert('Isi Nama, Jumlah & Harga!');let total=qty*h;let satuan=kat=='KILOAN'?'Kg':kat=='SATUAN'?'Pcs':'Bulan';trx.unshift({nama:nm,hp:hp,paket:namaPaket,kategori:kat,kg:qty,satuan:satuan,harga:h,total:total,bayar:byr,status:'ANTRI',tgl:new Date().toLocaleString('id-ID')});save();document.getElementById('tNama').value='';document.getElementById('tHp').value='';document.getElementById('tKg').value='';document.getElementById('tTotal').innerText=rp(0);renderAll();alert('Transaksi disimpan! Total '+rp(total));}
@@ -143,8 +153,10 @@ let pel={};trx.forEach(t=>{if(!pel[t.nama])pel[t.nama]={nama:t.nama,hp:t.hp,tota
 document.getElementById('listPelanggan').innerHTML=Object.values(pel).map(p=>`<div class="item"><span><b>${p.nama}</b><br><small>${p.hp||'-'} | ${p.trx}x transaksi</small></span><b>${rp(p.total)}</b></div>`).join('')||'Belum ada pelanggan';
 let filt=trx.map((t,i)=>({...t,idx:i}));
 if(filterStatus=='ANTRI')filt=filt.filter(t=>t.status=='ANTRI');
-if(filterStatus=='DICUCI')filt=filt.filter(t=>t.status=='DICUCI');
-if(filterStatus=='SETRIKA')filt=filt.filter(t=>t.status=='DISETRIKA');
+if(filterStatus=='DICUCI')filt=filt.filter(t=>t.status=='SEDANG DI CUCI');
+if(filterStatus=='SELESAI_CUCI')filt=filt.filter(t=>t.status=='SELESAI DICUCI');
+if(filterStatus=='SETRIKA')filt=filt.filter(t=>t.status=='SEDANG DI SETRIKA');
+if(filterStatus=='SELESAI_SETRIKA')filt=filt.filter(t=>t.status=='SELESAI DI SETRIKA');
 if(filterStatus=='SELESAI')filt=filt.filter(t=>t.status=='SUDAH SELESAI');
 if(filterStatus=='SIAP')filt=filt.filter(t=>t.status=='SIAP DIAMBIL');
 if(filterStatus=='BELUM')filt=filt.filter(t=>t.status=='SIAP DIAMBIL');
