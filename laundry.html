@@ -21,7 +21,7 @@
 .st-setrika{background:#e1bee7;color:#6a1b9a;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-siap{background:#c8e6c9;color:#1b5e20;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .st-ambil{background:#e0e0e0;color:#333;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.flex{display:flex;gap:8px}.flex>*{flex:1}
+.flex{display:flex;gap:8px}.flex>*{flex:1}.kat{font-weight:bold;color:#1a73e8;margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -37,7 +37,7 @@
 <button onclick="show('pelanggan')">👥 Pelanggan</button>
 <button onclick="show('status')">📦 Status Cucian</button>
 <button onclick="show('nota')">📲 Nota + WA Sudah Beres</button>
-<button onclick="show('paket')">⚡ Paket Express + Kiloan</button>
+<button onclick="show('paket')">⚡ Paket Kiloan + Satuan + Langganan</button>
 <button onclick="show('belum')">💰 Belum Lunas / Titipan</button>
 <button id="menuLaporan" onclick="show('laporan')">📊 Laporan</button>
 <button id="menuPengeluaran" onclick="show('pengeluaran')">💸 Pengeluaran + Gaji</button>
@@ -47,9 +47,10 @@
 <div id="transaksi"><div class="card"><h2 style="margin:0">🧺 Transaksi Baru</h2>
 <b>Nama Pelanggan:</b><input id="tNama" placeholder="Contoh: Bu Siti" list="listNamaPelanggan"><datalist id="listNamaPelanggan"></datalist>
 <b>No HP / WA:</b><input id="tHp" placeholder="Contoh: 0812xxxx" type="tel">
-<b>Paket:</b><select id="tPaket" onchange="hitungTotal()"><option value="REGULER">🧺 REGULER - Kiloan Biasa (2 Hari)</option><option value="EXPRESS">⚡ EXPRESS - 6 Jam Beres</option><option value="SETrika">👔 SETRIKA SAJA</option></select>
-<b>Berat (Kg):</b><input id="tKg" type="number" placeholder="Contoh: 3" oninput="hitungTotal()">
-<b>Harga / Kg:</b><input id="tHarga" type="number" value="7000" oninput="hitungTotal()">
+<b>Kategori Paket:</b><select id="tKategori" onchange="gantiPaket()"><option value="KILOAN">1. PAKET KILOAN</option><option value="SATUAN">2. PAKET SATUAN (Per Pcs)</option><option value="LANGGANAN">3. PAKET LANGGANAN</option></select>
+<b>Paket:</b><select id="tPaket" onchange="hitungTotal()"></select>
+<b id="labelQty">Berat (Kg):</b><input id="tKg" type="number" placeholder="Contoh: 3" oninput="hitungTotal()">
+<b>Harga:</b><input id="tHarga" type="number" value="7000" oninput="hitungTotal()">
 <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:bold"><span>Total</span><span id="tTotal">Rp 0</span></div>
 <b>Bayar:</b><select id="tBayar"><option value="LUNAS">✅ LUNAS - Sudah Bayar</option><option value="BELUM">⏳ BELUM LUNAS - Bayar Saat Ambil</option></select>
 <button class="btn btn-blue" onclick="tambahTransaksi()">✅ SIMPAN TRANSAKSI</button>
@@ -61,18 +62,42 @@
 
 <div id="nota" class="hidden"><div class="card"><h2>📲 Nota + WA Sudah Beres</h2><p style="color:#666;font-size:13px">Yang statusnya `SIAP DIAMBIL` ada di sini. Tekan WA untuk memberi tahu pelanggan!</p><div id="listNota"></div></div></div>
 
-<div id="paket" class="hidden"><div class="card"><h2>⚡ Paket Express + Kiloan</h2><b>Harga Reguler / Kg:</b><input id="pReg" type="number" value="7000"><b>Harga Express / Kg:</b><input id="pExp" type="number" value="12000"><b>Harga Setrika Saja / Kg:</b><input id="pSet" type="number" value="5000"><button class="btn btn-blue" onclick="simpanPaket()">✅ SIMPAN HARGA PAKET</button><p style="color:#666;font-size:13px">Harga ini otomatis terpakai saat Transaksi Baru!</p></div><div class="card"><h3>Daftar Paket</h3><div>🧺 REGULER: <b id="tampilReg">Rp 7.000</b> / Kg - 2 Hari<br>⚡ EXPRESS: <b id="tampilExp">Rp 12.000</b> / Kg - 6 Jam Beres<br>👔 SETRIKA: <b id="tampilSet">Rp 5.000</b> / Kg</div></div></div>
+<div id="paket" class="hidden">
+<div class="card"><h2>⚡ Daftar Paket</h2>
+<div class="kat">1. PAKET KILOAN</div>
+<div>🧺 <b>Cuci Kering:</b> Cuci + Kering, tidak disetrika, dilipat wangi<br><b id="hK1"></b> / Kg</div><br>
+<div>🧺 <b>Cuci Setrika:</b> Cuci + Kering + Setrika + Wangi<br><b id="hK2"></b> / Kg</div><br>
+<div>👔 <b>Setrika Saja:</b> Baju sudah dicuci dari rumah, hanya disetrika<br><b id="hK3"></b> / Kg</div><br>
+<div>⚡ <b>Cuci Kering Express:</b> Sama seperti Cuci Setrika, tapi beres 3-6 jam<br><b id="hK4"></b> / Kg</div><br>
+<div>⏰ <b>Cuci Kering 1 Hari:</b> Beres 24 jam, tidak perlu antre<br><b id="hK5"></b> / Kg</div>
+<div class="kat">2. PAKET SATUAN (Cuan Besar!)</div>
+<div id="listSatuan"></div>
+<div class="kat">3. PAKET LANGGANAN</div>
+<div>📦 <b>Paket Hemat Bulanan:</b> <b id="hL1"></b> / Bulan</div><br>
+<div>🎓 <b>Paket Mahasiswa / Kontrakan:</b> <b id="hL2"></b> / Bulan</div><br>
+<div>👨‍👩‍👧 <b>Paket Keluarga:</b> <b id="hL3"></b> / Bulan</div>
+</div>
+<div class="card"><h3>✏️ Ubah Harga Paket</h3>
+<b>Cuci Kering / Kg:</b><input id="pK1" type="number"><b>Cuci Setrika / Kg:</b><input id="pK2" type="number"><b>Setrika Saja / Kg:</b><input id="pK3" type="number"><b>Express / Kg:</b><input id="pK4" type="number"><b>1 Hari / Kg:</b><input id="pK5" type="number">
+<b>Bed Cover / pcs:</b><input id="pS1" type="number"><b>Boneka Besar / pcs:</b><input id="pS2" type="number"><b>Jas / Blazer / pcs:</b><input id="pS3" type="number"><b>Gaun / Gamis / pcs:</b><input id="pS4" type="number"><b>Sepatu / pasang:</b><input id="pS5" type="number"><b>Tas / pcs:</b><input id="pS6" type="number"><b>Karpet Kecil / m2:</b><input id="pS7" type="number"><b>Helm / pcs:</b><input id="pS8" type="number">
+<b>Hemat Bulanan:</b><input id="pL1" type="number"><b>Mahasiswa / Kontrakan:</b><input id="pL2" type="number"><b>Keluarga:</b><input id="pL3" type="number">
+<button class="btn btn-blue" onclick="simpanPaket()">✅ SIMPAN SEMUA HARGA</button><p style="color:#666;font-size:13px">Isi harga sesuai harga Bos! Kosongkan = pakai harga awal. Harga ini otomatis terpakai di Transaksi!</p></div>
+</div>
 
 <div id="belum" class="hidden"><div class="card"><h2>💰 Belum Lunas / Titipan</h2><div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center">Total Belum Lunas: <b id="totBelum">Rp 0</b></div><div id="listBelum"></div></div></div>
 
-<div id="laporan" class="hidden"><div class="card"><h2>📊 Laporan</h2><div>Total Transaksi: <b id="lapTrx">0</b></div><div>Total Omset: <b id="lapOmset">Rp 0</b></div><div>Sudah Lunas: <b id="lapLunas">Rp 0</b></div><div>Belum Lunas: <b id="lapBelum">Rp 0</b></div><br><button class="btn btn-green" onclick="unduhExcel()">📥 UNDUH EXCEL</button><button class="btn btn-blue" onclick="window.print()" style="margin-top:8px">🖨️ PRINT / PDF</button><button class="btn btn-red" onclick="hapusSemuaTransaksi()" style="margin-top:8px">🗑️ HAPUS SEMUA TRANSAKSI</button></div><div class="card"><h3>Riwayat</h3><div id="listLaporan"></div></div></div>
+<div id="laporan" class="hidden"><div class="card"><h2>📊 Laporan</h2><div>Total Transaksi: <b id="lapTrx">0</b></div><div>Total Omset: <b id="lapOmset">Rp 0</b></div><div>Sudah Lunas: <b id="lapLunas">Rp 0</b></div><div>Belum Lunas: <b id="lapBelum">Rp 0</b></div><br><button class="btn btn-green" onclick="unduhExcel()">📥 UNDUH EXCEL</button><button class="btn btn-blue" onclick="window.print()" style="margin-top:8px">🖨️ PRINT / PDF</button><button class="btn btn-blue" onclick="backupData()" style="margin-top:8px">💾 BACKUP DATA</button><button class="btn btn-green" onclick="document.getElementById('fileRestore2').click()" style="margin-top:8px">📂 RESTORE DATA</button><input type="file" id="fileRestore2" accept=".json" style="display:none" onchange="restoreData(event)"><button class="btn btn-red" onclick="hapusSemuaTransaksi()" style="margin-top:8px">🗑️ HAPUS SEMUA TRANSAKSI</button></div><div class="card"><h3>Riwayat</h3><div id="listLaporan"></div></div></div>
 
-<div id="pengeluaran" class="hidden"><div class="card"><h2>💸 Pengeluaran + Gaji</h2><b>Keterangan:</b><input id="eKet" placeholder="Contoh: Sabun / Gaji Mang Udin"><b>Nominal:</b><input id="eNom" type="number" placeholder="50000"><b>Tanggal:</b><input id="eTgl" type="date"><button class="btn btn-red" onclick="tambahPengeluaran()">+ TAMBAH PENGELUARAN</button></div><div class="card"><h3>Total Pengeluaran: <b id="totPengeluaran">Rp 0</b></h3><div id="listPengeluaran"></div><button class="btn btn-red" onclick="hapusSemuaPengeluaran()">🗑️ HAPUS SEMUA</button></div></div>
+<div id="pengeluaran" class="hidden"><div class="card"><h2>💸 Pengeluaran + Gaji</h2><b>Keterangan:</b><input id="eKet" placeholder="Contoh: Sabun / Gaji Karyawan"><b>Nominal:</b><input id="eNom" type="number" placeholder="50000"><b>Tanggal:</b><input id="eTgl" type="date"><button class="btn btn-red" onclick="tambahPengeluaran()">+ TAMBAH PENGELUARAN</button></div><div class="card"><h3>Total Pengeluaran: <b id="totPengeluaran">Rp 0</b></h3><div id="listPengeluaran"></div><button class="btn btn-red" onclick="hapusSemuaPengeluaran()">🗑️ HAPUS SEMUA</button></div></div>
 
-<div id="pengaturan" class="hidden"><div class="card"><h2>⚙️ Pengaturan PIN</h2><b>PIN Baru Bos:</b><input id="setPin" type="password" inputmode="numeric" placeholder="Isi PIN baru"><button class="btn btn-orange" onclick="gantiPin()">🔒 SIMPAN PIN BARU</button><button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="resetPin()">🔄 RESET PIN JADI 1234</button></div><div class="card"><h3>💾 Backup</h3><button class="btn btn-blue" onclick="backupData()">💾 BACKUP</button><br><br><button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE</button><input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)"></div></div>
+<div id="pengaturan" class="hidden"><div class="card"><h2>⚙️ Pengaturan PIN</h2><b>PIN Baru Bos:</b><input id="setPin" type="password" inputmode="numeric" placeholder="Isi PIN baru"><button class="btn btn-orange" onclick="gantiPin()">🔒 SIMPAN PIN BARU</button><button class="btn" style="background:#fff;border:1px solid #ddd;color:#000;margin-top:8px" onclick="resetPin()">🔄 RESET PIN JADI 1234</button></div>
+<div class="card" style="border:2px solid #1a73e8"><h3>💾 BACKUP & PINDAH HP - JANGAN LUPA!</h3><div id="infoBackup" style="color:#666;font-size:13px"></div><br><button class="btn btn-blue" onclick="backupData()">💾 BACKUP SEKARANG</button><br><br><button class="btn btn-green" onclick="document.getElementById('fileRestore').click()">📂 RESTORE</button><input type="file" id="fileRestore" accept=".json" style="display:none" onchange="restoreData(event)"><p style="color:#888;font-size:12px;margin-top:8px">Backup menyimpan: Semua Transaksi + Pelanggan + Harga Paket + Pengeluaran + PIN. Wajib backup tiap minggu!</p></div></div>
 </div>
 <script>
 let P='la_';let mode='BOS';let filterStatus='SEMUA';
+let HARGA_AWAL={K1:6000,K2:8000,K3:5000,K4:12000,K5:9000,S1:25000,S2:30000,S3:25000,S4:25000,S5:35000,S6:30000,S7:35000,S8:25000,L1:250000,L2:150000,L3:300000};
+let hargaPaket=JSON.parse(localStorage.getItem(P+'paket2')||'{}');Object.keys(HARGA_AWAL).forEach(k=>{if(!hargaPaket[k])hargaPaket[k]=HARGA_AWAL[k];});
+let DAFTAR_PAKET={KILOAN:[{id:'K1',nama:'Cuci Kering'},{id:'K2',nama:'Cuci Setrika'},{id:'K3',nama:'Setrika Saja'},{id:'K4',nama:'Cuci Kering Express (3-6 Jam)'},{id:'K5',nama:'Cuci Kering 1 Hari (24 Jam)'}],SATUAN:[{id:'S1',nama:'Bed Cover / Selimut Tebal'},{id:'S2',nama:'Boneka Besar'},{id:'S3',nama:'Jas / Blazer'},{id:'S4',nama:'Gaun / Gamis'},{id:'S5',nama:'Sepatu'},{id:'S6',nama:'Tas'},{id:'S7',nama:'Karpet Kecil'},{id:'S8',nama:'Helm'}],LANGGANAN:[{id:'L1',nama:'Paket Hemat Bulanan'},{id:'L2',nama:'Paket Mahasiswa / Kontrakan'},{id:'L3',nama:'Paket Keluarga'}]};
 function getPin(){return localStorage.getItem(P+'pin')||'1234';}
 function masukBos(){let pin=prompt('MASUKKAN PIN BOS:');if(pin===getPin()){masukLangsung('BOS');}else if(pin!==null){alert('PIN SALAH!');}}
 function masukLangsung(m){mode=m;localStorage.setItem('modeLaundry',m);bukaApp();}
@@ -81,32 +106,35 @@ function gantiPin(){let v=document.getElementById('setPin').value.trim();if(!v)r
 function resetPin(){if(confirm('Reset PIN jadi 1234?')){localStorage.setItem(P+'pin','1234');alert('PIN sudah direset jadi 1234!');}}
 let trx=JSON.parse(localStorage.getItem(P+'trx')||'[]');
 let peng=JSON.parse(localStorage.getItem(P+'peng')||'[]');
-let hargaPaket=JSON.parse(localStorage.getItem(P+'paket')||'{"REGULER":7000,"EXPRESS":12000,"SETrika":5000}');
 function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
-function save(){localStorage.setItem(P+'trx',JSON.stringify(trx));localStorage.setItem(P+'peng',JSON.stringify(peng));localStorage.setItem(P+'paket',JSON.stringify(hargaPaket));}
+function save(){localStorage.setItem(P+'trx',JSON.stringify(trx));localStorage.setItem(P+'peng',JSON.stringify(peng));localStorage.setItem(P+'paket2',JSON.stringify(hargaPaket));}
 function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o);document.getElementById('overlay').classList.toggle('show',o);}
 function show(id){if(mode=='KASIR'&&['laporan','pengeluaran','pengaturan'].includes(id)){alert('Hanya BOS yang bisa buka menu ini!');return;}['transaksi','pelanggan','status','nota','paket','belum','laporan','pengeluaran','pengaturan'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');toggleDrawer(false);renderAll();}
 function statusClass(s){if(s=='ANTRI')return 'st-antri';if(s=='DICUCI')return 'st-cuci';if(s=='DISETRIKA')return 'st-setrika';if(s=='SIAP DIAMBIL')return 'st-siap';return 'st-ambil';}
 function nextStatus(s){if(s=='ANTRI')return 'DICUCI';if(s=='DICUCI')return 'DISETRIKA';if(s=='DISETRIKA')return 'SIAP DIAMBIL';if(s=='SIAP DIAMBIL')return 'SUDAH DIAMBIL';return 'SUDAH DIAMBIL';}
-function hitungTotal(){let kg=Number(document.getElementById('tKg').value||0);let pk=document.getElementById('tPaket').value;let h=hargaPaket[pk]||7000;document.getElementById('tHarga').value=h;document.getElementById('tTotal').innerText=rp(kg*h);}
-function tambahTransaksi(){let nm=document.getElementById('tNama').value.trim();let hp=document.getElementById('tHp').value.trim();let pk=document.getElementById('tPaket').value;let kg=Number(document.getElementById('tKg').value||0);let h=Number(document.getElementById('tHarga').value||0);let byr=document.getElementById('tBayar').value;if(!nm||!kg||!h)return alert('Isi Nama, Kg & Harga!');let total=kg*h;trx.unshift({nama:nm,hp:hp,paket:pk,kg:kg,harga:h,total:total,bayar:byr,status:'ANTRI',tgl:new Date().toLocaleString('id-ID')});save();document.getElementById('tNama').value='';document.getElementById('tHp').value='';document.getElementById('tKg').value='';document.getElementById('tTotal').innerText=rp(0);renderAll();alert('Transaksi disimpan! Total '+rp(total));}
+function gantiPaket(){let kat=document.getElementById('tKategori').value;let sel=document.getElementById('tPaket');sel.innerHTML=DAFTAR_PAKET[kat].map(p=>`<option value="${p.id}">${p.nama}</option>`).join('');document.getElementById('labelQty').innerText=(kat=='KILOAN'?'Berat (Kg):':kat=='SATUAN'?'Jumlah (Pcs / Pasang / m2):':'Jumlah (Bulan / Paket):');hitungTotal();}
+function hitungTotal(){let qty=Number(document.getElementById('tKg').value||0);let pid=document.getElementById('tPaket').value;let h=hargaPaket[pid]||0;document.getElementById('tHarga').value=h;document.getElementById('tTotal').innerText=rp(qty*h);}
+function tambahTransaksi(){let nm=document.getElementById('tNama').value.trim();let hp=document.getElementById('tHp').value.trim();let kat=document.getElementById('tKategori').value;let pid=document.getElementById('tPaket').value;let namaPaket=DAFTAR_PAKET[kat].find(p=>p.id==pid)?.nama||pid;let qty=Number(document.getElementById('tKg').value||0);let h=Number(document.getElementById('tHarga').value||0);let byr=document.getElementById('tBayar').value;if(!nm||!qty||!h)return alert('Isi Nama, Jumlah & Harga!');let total=qty*h;let satuan=kat=='KILOAN'?'Kg':kat=='SATUAN'?'Pcs':'Bulan';trx.unshift({nama:nm,hp:hp,paket:namaPaket,kategori:kat,kg:qty,satuan:satuan,harga:h,total:total,bayar:byr,status:'ANTRI',tgl:new Date().toLocaleString('id-ID')});save();document.getElementById('tNama').value='';document.getElementById('tHp').value='';document.getElementById('tKg').value='';document.getElementById('tTotal').innerText=rp(0);renderAll();alert('Transaksi disimpan! Total '+rp(total));}
 function ubahStatus(i){let s=trx[i].status;let ns=nextStatus(s);if(confirm(trx[i].nama+' pindah dari '+s+' jadi '+ns+'?')){trx[i].status=ns;save();renderAll();if(ns=='SIAP DIAMBIL'){if(confirm('Kirim WA ke '+trx[i].nama+' sekarang?')){kirimWA(i);}}}}
-function kirimWA(i){let t=trx[i];let pesan='Halo '+t.nama+', cucian di LAUNDRY ALHAMDULILLAH SUDAH BERES! ✅\n\nPaket: '+t.paket+' - '+t.kg+' Kg\nTotal: '+rp(t.total)+' ('+t.bayar+')\nStatus: SIAP DIAMBIL 🧺\nSilakan ambil, terima kasih!';let no=(t.hp||'').replace(/\D/g,'');if(no.startsWith('0'))no='62'+no.slice(1);window.open('https://wa.me/'+no+'?text='+encodeURIComponent(pesan));}
+function kirimWA(i){let t=trx[i];let pesan='Halo '+t.nama+', cucian di LAUNDRY ALHAMDULILLAH SUDAH BERES! ✅\n\nPaket: '+t.paket+' - '+t.kg+' '+(t.satuan||'Kg')+'\nTotal: '+rp(t.total)+' ('+t.bayar+')\nStatus: SIAP DIAMBIL 🧺\nSilakan ambil, terima kasih!';let no=(t.hp||'').replace(/\D/g,'');if(no.startsWith('0'))no='62'+no.slice(1);window.open('https://wa.me/'+no+'?text='+encodeURIComponent(pesan));}
 function lunas(i){trx[i].bayar='LUNAS';save();renderAll();}
 function hapusTrx(i){if(confirm('Hapus transaksi '+trx[i].nama+'?')){trx.splice(i,1);save();renderAll();}}
 function hapusSemuaTransaksi(){if(!trx.length)return alert('Sudah kosong!');if(confirm('HAPUS SEMUA TRANSAKSI?')){trx=[];save();renderAll();}}
 function tambahPengeluaran(){let k=document.getElementById('eKet').value;let n=Number(document.getElementById('eNom').value);let t=document.getElementById('eTgl').value||new Date().toISOString().slice(0,10);if(!k||!n)return alert('Isi lengkap!');peng.unshift({ket:k,nom:n,tgl:t});save();document.getElementById('eKet').value='';document.getElementById('eNom').value='';renderAll();}
 function hapusSemuaPengeluaran(){if(confirm('Hapus semua pengeluaran?')){peng=[];save();renderAll();}}
-function simpanPaket(){hargaPaket={REGULER:Number(document.getElementById('pReg').value||7000),EXPRESS:Number(document.getElementById('pExp').value||12000),SETrika:Number(document.getElementById('pSet').value||5000)};save();renderAll();alert('Harga paket disimpan!');}
+function simpanPaket(){['K1','K2','K3','K4','K5','S1','S2','S3','S4','S5','S6','S7','S8','L1','L2','L3'].forEach(k=>{let el=document.getElementById('p'+k);if(el&&el.value)hargaPaket[k]=Number(el.value);});save();renderAll();alert('Harga paket disimpan!');}
 function keluar(){document.getElementById('app').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
-function unduhExcel(){let csv='No,Nama,HP,Paket,Kg,Harga,Total,Bayar,Status,Tanggal\n'+trx.map((t,i)=>(i+1)+','+t.nama+','+t.hp+','+t.paket+','+t.kg+','+t.harga+','+t.total+','+t.bayar+','+t.status+','+t.tgl).join('\n');let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='laporan-laundry.csv';a.click();}
-function backupData(){let d={trx,peng,hargaPaket,tgl:new Date().toISOString()};let b=new Blob([JSON.stringify(d)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-laundry.json';a.click();}
-function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{let d=JSON.parse(r.result);trx=d.trx||trx;peng=d.peng||peng;hargaPaket=d.hargaPaket||hargaPaket;save();renderAll();alert('Restore berhasil!');}catch(err){alert('File salah!');}};r.readAsText(f);}
+function unduhExcel(){let csv='No,Nama,HP,Paket,Jumlah,Harga,Total,Bayar,Status,Tanggal\n'+trx.map((t,i)=>(i+1)+','+t.nama+','+t.hp+','+t.paket+','+t.kg+','+t.harga+','+t.total+','+t.bayar+','+t.status+','+t.tgl).join('\n');let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='laporan-laundry.csv';a.click();}
+function backupData(){let d={trx,peng,hargaPaket,pin:localStorage.getItem(P+'pin')||'1234',tgl:new Date().toISOString()};let b=new Blob([JSON.stringify(d)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-laundry-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('Backup berhasil di-download! Simpan file-nya jangan sampai hilang!');}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){try{let d=JSON.parse(r.result);trx=d.trx||trx;peng=d.peng||peng;hargaPaket=d.hargaPaket||hargaPaket;if(d.pin)localStorage.setItem(P+'pin',d.pin);save();renderAll();alert('Restore berhasil!');}catch(err){alert('File salah!');}};r.readAsText(f);}
 function renderAll(){
-document.getElementById('pReg').value=hargaPaket.REGULER;document.getElementById('pExp').value=hargaPaket.EXPRESS;document.getElementById('pSet').value=hargaPaket.SETrika;
-document.getElementById('tampilReg').innerText=rp(hargaPaket.REGULER);document.getElementById('tampilExp').innerText=rp(hargaPaket.EXPRESS);document.getElementById('tampilSet').innerText=rp(hargaPaket.SETrika);
+gantiPaket();let pid=document.getElementById('tPaket').value;if(pid)document.getElementById('tHarga').value=hargaPaket[pid]||0;
+document.getElementById('hK1').innerText=rp(hargaPaket.K1);document.getElementById('hK2').innerText=rp(hargaPaket.K2);document.getElementById('hK3').innerText=rp(hargaPaket.K3);document.getElementById('hK4').innerText=rp(hargaPaket.K4);document.getElementById('hK5').innerText=rp(hargaPaket.K5);
+document.getElementById('hL1').innerText=rp(hargaPaket.L1);document.getElementById('hL2').innerText=rp(hargaPaket.L2);document.getElementById('hL3').innerText=rp(hargaPaket.L3);
+document.getElementById('listSatuan').innerHTML=DAFTAR_PAKET.SATUAN.map(p=>`<div>• <b>${p.nama}:</b> ${rp(hargaPaket[p.id])} / pcs</div>`).join('');
+['K1','K2','K3','K4','K5','S1','S2','S3','S4','S5','S6','S7','S8','L1','L2','L3'].forEach(k=>{let el=document.getElementById('p'+k);if(el)el.value=hargaPaket[k];});
 let datalist=document.getElementById('listNamaPelanggan');let uniq=[...new Set(trx.map(t=>t.nama))];datalist.innerHTML=uniq.map(n=>`<option value="${n}">`).join('');
-let htmlTrx=trx.slice(0,5).map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} Kg<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada transaksi';
+let htmlTrx=trx.slice(0,5).map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada transaksi';
 document.getElementById('listTransaksiTerakhir').innerHTML=htmlTrx;
 let pel={};trx.forEach(t=>{if(!pel[t.nama])pel[t.nama]={nama:t.nama,hp:t.hp,total:0,trx:0};pel[t.nama].total+=t.total;pel[t.nama].trx++;});
 document.getElementById('listPelanggan').innerHTML=Object.values(pel).map(p=>`<div class="item"><span><b>${p.nama}</b><br><small>${p.hp||'-'} | ${p.trx}x transaksi</small></span><b>${rp(p.total)}</b></div>`).join('')||'Belum ada pelanggan';
@@ -115,18 +143,19 @@ if(filterStatus=='ANTRI')filt=filt.filter(t=>t.status=='ANTRI');
 if(filterStatus=='DICUCI')filt=filt.filter(t=>t.status=='DICUCI');
 if(filterStatus=='SIAP')filt=filt.filter(t=>t.status=='SIAP DIAMBIL');
 if(filterStatus=='BELUM')filt=filt.filter(t=>t.bayar!='LUNAS');
-document.getElementById('listStatus').innerHTML=filt.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} Kg<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar} - ${rp(t.total)}<br><button class="btn btn-red" style="padding:5px;font-size:12px;width:auto;margin-top:4px" onclick="hapusTrx(${t.idx})">❌ Hapus</button></span><span style="display:flex;flex-direction:column;gap:4px"><button class="btn btn-blue" style="padding:8px;font-size:12px;width:auto" onclick="ubahStatus(${t.idx})">➡️ ${nextStatus(t.status)}</button>${t.bayar!='LUNAS'?`<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button>`:''}<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="kirimWA(${t.idx})">📲 WA</button></span></div>`).join('')||'Tidak ada data';
+document.getElementById('listStatus').innerHTML=filt.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar} - ${rp(t.total)}<br><button class="btn btn-red" style="padding:5px;font-size:12px;width:auto;margin-top:4px" onclick="hapusTrx(${t.idx})">❌ Hapus</button></span><span style="display:flex;flex-direction:column;gap:4px"><button class="btn btn-blue" style="padding:8px;font-size:12px;width:auto" onclick="ubahStatus(${t.idx})">➡️ ${nextStatus(t.status)}</button>${t.bayar!='LUNAS'?`<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button>`:''}<button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="kirimWA(${t.idx})">📲 WA</button></span></div>`).join('')||'Tidak ada data';
 let siap=trx.map((t,i)=>({...t,idx:i})).filter(t=>t.status=='SIAP DIAMBIL');
-document.getElementById('listNota').innerHTML=siap.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} Kg<br><small>${t.hp||''} | ${rp(t.total)} - ${t.bayar}</small><br><span class="st-siap">SIAP DIAMBIL</span></span><button class="btn btn-green" style="width:auto" onclick="kirimWA(${t.idx})">📲 KIRIM WA SUDAH BERES</button></div>`).join('')||'Belum ada yang Siap Diambil - Semua masih diproses!';
+document.getElementById('listNota').innerHTML=siap.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.hp||''} | ${rp(t.total)} - ${t.bayar}</small><br><span class="st-siap">SIAP DIAMBIL</span></span><button class="btn btn-green" style="width:auto" onclick="kirimWA(${t.idx})">📲 KIRIM WA SUDAH BERES</button></div>`).join('')||'Belum ada yang Siap Diambil - Semua masih diproses!';
 let belum=trx.map((t,i)=>({...t,idx:i})).filter(t=>t.bayar!='LUNAS');
 document.getElementById('totBelum').innerText=rp(belum.reduce((a,t)=>a+t.total,0));
-document.getElementById('listBelum').innerHTML=belum.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} Kg<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ⏳ BELUM LUNAS</span><span><b>${rp(t.total)}</b><br><button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button></span></div>`).join('')||'Semua sudah Lunas! Mantap!';
+document.getElementById('listBelum').innerHTML=belum.map(t=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl} | ${t.hp||''}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ⏳ BELUM LUNAS</span><span><b>${rp(t.total)}</b><br><button class="btn btn-green" style="padding:8px;font-size:12px;width:auto" onclick="lunas(${t.idx})">✅ Lunas</button></span></div>`).join('')||'Semua sudah Lunas! Mantap!';
 document.getElementById('lapTrx').innerText=trx.length;document.getElementById('lapOmset').innerText=rp(trx.reduce((a,t)=>a+t.total,0));document.getElementById('lapLunas').innerText=rp(trx.filter(t=>t.bayar=='LUNAS').reduce((a,t)=>a+t.total,0));document.getElementById('lapBelum').innerText=rp(belum.reduce((a,t)=>a+t.total,0));
-document.getElementById('listLaporan').innerHTML=trx.map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} Kg<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada';
+document.getElementById('listLaporan').innerHTML=trx.map((t,i)=>`<div class="item"><span><b>${t.nama}</b> - ${t.paket} ${t.kg} ${t.satuan||'Kg'}<br><small>${t.tgl}</small><br><span class="${statusClass(t.status)}">${t.status}</span> - ${t.bayar}</span><b>${rp(t.total)}</b></div>`).join('')||'Belum ada';
 document.getElementById('totPengeluaran').innerText=rp(peng.reduce((a,p)=>a+p.nom,0));
 document.getElementById('listPengeluaran').innerHTML=peng.map((p,i)=>`<div class="item"><span><b>${p.ket}</b><br><small>${p.tgl}</small></span><b style="color:#e53935">-${rp(p.nom)}</b></div>`).join('')||'Belum ada pengeluaran';
+let ib=document.getElementById('infoBackup');if(ib)ib.innerText='Transaksi: '+trx.length+' | Pengeluaran: '+peng.length+' | Harga Paket: 16 Paket';
 }
-renderAll();
+gantiPaket();renderAll();
 </script>
 </body>
 </html>
