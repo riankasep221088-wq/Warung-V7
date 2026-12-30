@@ -4,7 +4,10 @@
 <script>
 function pinAdd(n){var el=document.getElementById('inputPin');if(!el)return;if(el.value.length>=6)return;el.value=el.value+n;var info=document.getElementById('pinInfo');if(info)info.innerText='PIN: '+el.value.length+' angka...';var v=el.value;var pk=localStorage.getItem('pin_kasir')||'111';var pb=localStorage.getItem('pin_bos')||'1234';if(v==pk||v==pb){setTimeout(pinMasuk,300);}}
 function pinDel(){var el=document.getElementById('inputPin');if(!el)return;el.value=el.value.slice(0,-1);var info=document.getElementById('pinInfo');if(info)info.innerText='Pencet Angka di Bawah';}
-function pinMasuk(){var v=document.getElementById('inputPin').value;var pk=localStorage.getItem('pin_kasir')||'111';var pb=localStorage.getItem('pin_bos')||'1234';if(v==pk){sessionStorage.setItem('laundry_mode','KASIR');document.getElementById('pinBox').style.display='none';window.mode='KASIR';masukAwal();}else if(v==pb){sessionStorage.setItem('laundry_mode','BOS');document.getElementById('pinBox').style.display='none';window.mode='BOS';masukAwal();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN SALAH!</b>';document.getElementById('inputPin').value='';}}
+function pinMasuk(){var v=document.getElementById('inputPin').value;var pk=localStorage.getItem('pin_kasir')||'111';var pb=localStorage.getItem('pin_bos')||'1234';if(v==pk){sessionStorage.setItem('laundry_mode','KASIR');document.getElementById('pinBox').style.display='none';window.mode='KASIR';if(window.masukAwal)masukAwal();}else if(v==pb){sessionStorage.setItem('laundry_mode','BOS');document.getElementById('pinBox').style.display='none';window.mode='BOS';if(window.masukAwal)masukAwal();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN SALAH!</b>';document.getElementById('inputPin').value='';}}
+function bukaMenuFix(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function tutupMenuFix(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function pindahFix(p){var m=sessionStorage.getItem('laundry_mode')||window.mode||'';if(m=='KASIR'&&p=='Laporan'){alert('Maaf! Mode KASIR tidak bisa buka Laporan! Hanya BOS!');return;}document.getElementById('pageTransaksi').classList.add('hide');document.getElementById('pagePelanggan').classList.add('hide');document.getElementById('pageLaporan').classList.add('hide');document.getElementById('page'+p).classList.remove('hide');tutupMenuFix();window.scrollTo(0,0);if(window.tampil)tampil();}
 </script>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:30px}
@@ -51,23 +54,23 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 <div class="row" style="margin-top:10px"><button style="background:#2563eb;color:#fff" onclick="pinMasuk()">👈 KASIR</button><button style="background:#111;color:#fff" onclick="pinMasuk()">BOS 👉</button></div>
 </div></div>
 
-<button class="burger" onclick="bukaMenu()" id="btnBurger">☰</button>
-<div class="overlay" id="overlay" onclick="tutupMenu()"></div>
+<button class="burger" onclick="bukaMenuFix()" id="btnBurger">☰</button>
+<div class="overlay" id="overlay" onclick="tutupMenuFix()"></div>
 <div class="sidebar" id="sidebar">
 <h2>👕 LAUNDRY</h2><small>HARAPAN MAJU</small><br><span id="modeLabel" style="font-size:12px;background:#0f766e;color:#fff;padding:4px 8px;border-radius:20px">MODE: BOS</span><hr>
-<button id="s1" class="on" onclick="pindah('Transaksi')">🧺 Transaksi</button>
-<button id="s2" onclick="pindah('Pelanggan')">👥 Pelanggan</button>
-<button id="s3" onclick="pindah('Laporan')">📊 Laporan</button>
-<button id="s4" onclick="tutupMenu();pindah('Laporan');setTimeout(()=>window.scrollTo(0,1000),300)">💸 Pengeluaran + Gaji</button>
-<button id="s5" onclick="tutupMenu();pindah('Laporan');setTimeout(()=>document.getElementById('pengaturanPin').scrollIntoView({behavior:'smooth'}),300)" style="background:#fef3c7">🔐 Pengaturan PIN</button>
-<button onclick="logout()" style="background:#111;color:#fff;text-align:center">🚪 Keluar / Ganti Mode</button>
-<button onclick="tutupMenu()" style="background:#ef4444;color:#fff;text-align:center">✕ Tutup Menu</button>
+<button id="s1" class="on" onclick="pindahFix('Transaksi')">🧺 Transaksi</button>
+<button id="s2" onclick="pindahFix('Pelanggan')">👥 Pelanggan</button>
+<button id="s3" onclick="pindahFix('Laporan')">📊 Laporan</button>
+<button id="s4" onclick="pindahFix('Laporan');setTimeout(()=>window.scrollTo(0,1000),300)">💸 Pengeluaran + Gaji</button>
+<button id="s5" onclick="pindahFix('Laporan');setTimeout(()=>document.getElementById('pengaturanPin').scrollIntoView({behavior:'smooth'}),300)" style="background:#fef3c7">🔐 Pengaturan PIN</button>
+<button onclick="sessionStorage.removeItem('laundry_mode');window.mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';tutupMenuFix()" style="background:#111;color:#fff;text-align:center">🚪 Keluar / Ganti Mode</button>
+<button onclick="tutupMenuFix()" style="background:#ef4444;color:#fff;text-align:center">✕ Tutup Menu</button>
 <div style="margin-top:16px;background:#eef2f7;padding:10px;border-radius:10px;text-align:center"><small>Omset Hari Ini</small><div id="omsetSide" style="font-weight:bold;font-size:18px">Rp 0</div></div>
 </div>
 
 <div class="top"><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small>
 <div class="jam"><div id="omsetHari" style="font-size:18px;font-weight:bold">Rp 0</div><small>Omset Hari Ini • <span id="jmlAktif">0</span> Aktif • <span id="jmlSiap">0</span> Siap Diambil • <span id="modeTop" style="background:#fff;color:#0f766e;padding:2px 6px;border-radius:10px;font-weight:bold">BOS</span></small></div></div>
-<button class="btn-menu-bawah" onclick="bukaMenu()">☰ BUKA MENU - Pelanggan / Laporan</button>
+<button class="btn-menu-bawah" onclick="bukaMenuFix()">☰ BUKA MENU - Pelanggan / Laporan</button>
 
 <div id="pageTransaksi">
 <div class="card"><h3>➕ Order Baru <span id="noOrder" style="font-size:13px;background:#0f766e;color:#fff;padding:4px 8px;border-radius:20px">LM-001</span></h3>
@@ -111,12 +114,10 @@ let mode=sessionStorage.getItem('laundry_mode')||window.mode||'';
 let pinKasir=localStorage.getItem('pin_kasir')||'111';
 let pinBos=localStorage.getItem('pin_bos')||'1234';
 function masukAwal(){mode=sessionStorage.getItem('laundry_mode')||window.mode||'';document.getElementById('pinBox').style.display='none';document.getElementById('modeLabel').innerText='MODE: '+mode;document.getElementById('modeTop').innerText=mode;if(mode=='KASIR'){document.getElementById('s3').style.display='none';document.getElementById('s4').style.display='none';document.getElementById('s5').style.display='none';document.getElementById('pengaturanPin').style.display='none';document.getElementById('hapusCard').style.display='none';}else{document.getElementById('s3').style.display='block';document.getElementById('s4').style.display='block';document.getElementById('s5').style.display='block';document.getElementById('pengaturanPin').style.display='block';document.getElementById('hapusCard').style.display='block';}tampil();}
-function logout(){sessionStorage.removeItem('laundry_mode');window.mode='';mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pencet Angka di Bawah';tutupMenu();pindah('Transaksi');}
+window.masukAwal=masukAwal;window.tampil=tampil;
+function logout(){sessionStorage.removeItem('laundry_mode');window.mode='';mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pencet Angka di Bawah';tutupMenuFix();pindahFix('Transaksi');}
 function gantiPin(jenis){if(mode!='BOS')return alert('Hanya BOS yang bisa ganti PIN!');if(jenis=='kasir'){let v=document.getElementById('pinKasirBaru').value.trim();if(!v||v.length<3)return alert('PIN Kasir minimal 3 angka!');localStorage.setItem('pin_kasir',v);pinKasir=v;document.getElementById('pinStatus').innerText='✅ PIN Kasir berhasil diganti!';document.getElementById('pinKasirBaru').value='';}else{let v=document.getElementById('pinBosBaru').value.trim();if(!v||v.length<3)return alert('PIN Bos minimal 3 angka!');localStorage.setItem('pin_bos',v);pinBos=v;document.getElementById('pinStatus').innerText='✅ PIN Bos berhasil diganti!';document.getElementById('pinBosBaru').value='';}}
 function resetPin(){if(mode!='BOS')return alert('Hanya BOS!');if(!confirm('Reset PIN ke Default? Kasir=111, Bos=1234'))return;localStorage.setItem('pin_kasir','111');localStorage.setItem('pin_bos','1234');pinKasir='111';pinBos='1234';document.getElementById('pinStatus').innerText='✅ PIN direset!';}
-function bukaMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function tutupMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-document.getElementById('btnBurger').addEventListener('click',bukaMenu);
 function lapWaktuUpdate(){let d=new Date();let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];let el=document.getElementById('lapWaktu');if(el)el.innerText=hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear()+' • '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' WIB';}
 setInterval(lapWaktuUpdate,1000);lapWaktuUpdate();
 function cekQris(){try{let b=document.getElementById('bayar').value||'';let q=document.getElementById('qrisBox');let t=document.getElementById('transferBox');if(q)q.style.display=b.indexOf('QRIS')>-1?'block':'none';if(t)t.style.display=b.indexOf('Transfer')>-1?'block':'none';let tot=document.getElementById('totalTxt').innerText;let qt=document.getElementById('qrisTotal');if(qt)qt.innerText=tot;let tt=document.getElementById('transferTotal');if(tt)tt.innerText=tot;}catch(e){}}
@@ -134,7 +135,6 @@ let pel={};data.forEach(d=>{pel[d.nama]=(pel[d.nama]||0)+1});document.getElement
 document.getElementById('listHutang').innerHTML=data.filter(d=>d.bayar.includes('Hutang')||d.bayar.includes('DP')).length?data.filter(d=>d.bayar.includes('Hutang')||d.bayar.includes('DP')).map(d=>`<div class="item"><b>${d.no} - ${d.nama}</b><br><b style="color:#ef4444">Rp ${d.total.toLocaleString('id-ID')} - ${d.bayar}</b></div>`).join(''):'<center>Teu aya hutang ✅</center>';
 document.getElementById('listKeluar').innerHTML=keluar.map(k=>`<div class="item">${k.ket} - <b>Rp ${k.jml.toLocaleString('id-ID')}</b> <small>${k.tgl}</small></div>`).join('');
 document.getElementById('lapHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('lapTotal').innerText='Rp '+data.reduce((a,b)=>a+b.total,0).toLocaleString('id-ID');document.getElementById('lapKilo').innerText=data.reduce((a,b)=>a+b.berat,0);document.getElementById('lapTrans').innerText=data.length;document.getElementById('lapKeluar').innerText='Rp '+totalKeluar.toLocaleString('id-ID');document.getElementById('lapBersih').innerText='Rp '+(data.reduce((a,b)=>a+b.total,0)-totalKeluar).toLocaleString('id-ID');}catch(e){console.log(e)}}
-function pindah(p){if(mode=='KASIR'&&p=='Laporan')return alert('Maaf! Mode KASIR tidak bisa buka Laporan! Hanya BOS!');document.getElementById('pageTransaksi').classList.add('hide');document.getElementById('pagePelanggan').classList.add('hide');document.getElementById('pageLaporan').classList.add('hide');document.getElementById('page'+p).classList.remove('hide');document.getElementById('s1').classList.remove('on');document.getElementById('s2').classList.remove('on');document.getElementById('s3').classList.remove('on');if(p=='Transaksi')document.getElementById('s1').classList.add('on');if(p=='Pelanggan')document.getElementById('s2').classList.add('on');if(p=='Laporan')document.getElementById('s3').classList.add('on');tutupMenu();window.scrollTo(0,0);tampil();}
 function exportWA(){if(mode!='BOS')return alert('Hanya BOS!');let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);window.open('https://wa.me/628xxxxxxxxx?text='+encodeURIComponent('📊 LAPORAN LAUNDRY '+hari+'\nOmset: Rp '+omset.toLocaleString('id-ID')))}
 function hapusSemua(){if(mode!='BOS')return alert('Hanya BOS yang bisa hapus semua!');if(confirm('Yakin hapus SEMUA?')){data=[];keluar=[];localStorage.setItem('laundry_hm',JSON.stringify(data));localStorage.setItem('laundry_keluar',JSON.stringify(keluar));tampil()}}
 if(mode=='BOS'||mode=='KASIR'){masukAwal();}else{document.getElementById('pinBox').style.display='flex';}
