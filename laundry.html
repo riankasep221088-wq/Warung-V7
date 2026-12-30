@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAUNDRY HARAPAN MAJU</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:90px}
+.top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center}
+.top b{font-size:22px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
+h3{margin:0 0 10px}input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:16px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;font-size:15px}
+.btn-green{background:#16a34a;color:#fff;width:100%}.btn-dark{background:#111;color:#fff;width:100%}
+.btn-red{background:#ef4444;color:#fff}.btn-blue{background:#2563eb;color:#fff}
+.item{background:#f8fafc;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:8px}
+.badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;color:#fff}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
+.menu button{flex:1;background:none;padding:14px;font-size:13px}
+.menu button.on{color:#0f766e;font-weight:bold}
+.hide{display:none}
+</style></head>
+<body>
+<div class="top"><b>👕 LAUNDRY HARAPAN MAJU</b><br><small>Cuci • Setrika • Antar Jemput</small><br><br>
+<div style="background:#fff;color:#111;border-radius:12px;padding:10px"><div id="omsetHari" style="font-size:22px;font-weight:bold">Rp 0</div><small>Omset Hari Ini • <span id="jmlAktif">0</span> Aktif • <span id="jmlSiap">0</span> Siap Diambil</small></div></div>
+<div id="pageTransaksi">
+<div class="card"><h3>➕ Order Baru</h3>
+<input id="nama" placeholder="Nama Pelanggan - contoh: Rina">
+<input id="wa" placeholder="No WA - contoh: 0812xxxx">
+<select id="layanan" onchange="hitung()">
+<option value="7000">Cuci + Setrika - Rp 7.000 / Kg</option>
+<option value="5000">Cuci Saja - Rp 5.000 / Kg</option>
+<option value="5000">Setrika Saja - Rp 5.000 / Kg</option>
+<option value="15000">Selimut / Bed Cover - Rp 15.000 / pcs</option>
+<option value="25000">Sepatu / Tas - Rp 25.000 / pcs</option>
+</select>
+<div class="row"><input id="berat" type="number" placeholder="Berat (Kg/Pcs)" oninput="hitung()">
+<select id="parfum"><option>Parfum: Original</option><option>Parfum: Lavender</option><option>Parfum: Sakura</option><option>Parfum: Baby</option></select></div>
+<div class="row"><select id="antar"><option value="0">Diambil di Toko</option><option value="5000">Antar Jemput (+Rp 5.000)</option><option value="0">Antar Jemput GRATIS</option></select>
+<select id="bayar"><option>LUNAS - Tunai</option><option>LUNAS - QRIS</option><option>LUNAS - Transfer</option><option>DP / Belum Lunas</option></select></div>
+<div style="background:#fef9c3;padding:12px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold">Total: <span id="totalTxt">Rp 0</span></div>
+<button class="btn-green" onclick="simpan()">💾 SIMPAN</button></div>
+<div class="card"><h3>📦 Pesanan Aktif</h3><input id="cari" placeholder="🔍 Cari nama..." oninput="tampil()"><div id="list"></div></div>
+</div>
+<div id="pagePelanggan" class="hide"><div class="card"><h3>👥 Pelanggan</h3><div id="listPelanggan"></div></div></div>
+<div id="pageLaporan" class="hide"><div class="card"><h3>📊 Laporan</h3>
+<div style="font-size:18px">Hari Ini: <b id="lapHari">Rp 0</b><br>Total Semua: <b id="lapTotal">Rp 0</b><br>Total Kilo: <b id="lapKilo">0</b> Kg<br>Total Transaksi: <b id="lapTrans">0</b></div><br>
+<button class="btn-dark" onclick="exportWA()">📤 Kirim Laporan ke WA Bos</button><br><br>
+<button class="btn-red" onclick="hapusSemua()" style="width:100%">🗑 Hapus Semua Data</button></div></div>
+<div class="menu"><button id="m1" class="on" onclick="pindah('Transaksi')">🧺<br>Transaksi</button><button id="m2" onclick="pindah('Pelanggan')">👥<br>Pelanggan</button><button id="m3" onclick="pindah('Laporan')">📊<br>Laporan</button></div>
+<script>
+let data=JSON.parse(localStorage.getItem('laundry_hm')||'[]');
+function hitung(){let h=+document.getElementById('layanan').value||0,b=+document.getElementById('berat').value||0,a=+document.getElementById('antar').value||0;let t=h*b+a;document.getElementById('totalTxt').innerText='Rp '+t.toLocaleString('id-ID');return t}
+function simpan(){let n=document.getElementById('nama').value.trim(),w=document.getElementById('wa').value.trim(),b=+document.getElementById('berat').value;if(!n||!b)return alert('Isi Nama + Berat heula Bos!');let lay=document.getElementById('layanan').options[document.getElementById('layanan').selectedIndex].text;let total=hitung();let o={id:Date.now(),nama:n,wa:w,layanan:lay,berat:b,parfum:document.getElementById('parfum').value,antar:document.getElementById('antar').options[document.getElementById('antar').selectedIndex].text,bayar:document.getElementById('bayar').value,total:total,status:'DITERIMA',tgl:new Date().toLocaleDateString('id-ID')};data.unshift(o);localStorage.setItem('laundry_hm',JSON.stringify(data));document.getElementById('nama').value='';document.getElementById('berat').value='';tampil();alert('✅ BERES! Total: Rp '+total.toLocaleString('id-ID'));}
+function ubahStatus(id,st){data=data.map(d=>d.id==id?{...d,status:st}:d);localStorage.setItem('laundry_hm',JSON.stringify(data));tampil();if(st=='SIAP DIAMBIL'){let d=data.find(x=>x.id==id);if(d&&d.wa)window.open('https://wa.me/'+d.wa.replace(/^0/,'62')+'?text='+encodeURIComponent('Halo '+d.nama+', baju Laundry na TOS BERES 👕✅ Total: Rp '+d.total.toLocaleString('id-ID')+'. Mangga dicandak di LAUNDRY HARAPAN MAJU. Hatur Nuhun!'))}}
+function hapus(id){if(confirm('Hapus pesanan ieu?')){data=data.filter(d=>d.id!=id);localStorage.setItem('laundry_hm',JSON.stringify(data));tampil()}}
+function tampil(){let cari=(document.getElementById('cari').value||'').toLowerCase();let list=data.filter(d=>d.nama.toLowerCase().includes(cari));let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);let aktif=data.filter(d=>d.status!='SELESAI').length;let siap=data.filter(d=>d.status=='SIAP DIAMBIL').length;document.getElementById('omsetHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('jmlAktif').innerText=aktif;document.getElementById('jmlSiap').innerText=siap;
+document.getElementById('list').innerHTML=list.length?list.map(d=>{let warna=d.status=='DITERIMA'?'#f59e0b':d.status=='DICUCI'?'#2563eb':d.status=='DISETRIKA'?'#9333ea':d.status=='SIAP DIAMBIL'?'#16a34a':'#111';return `<div class="item"><b>${d.nama}</b> - ${d.berat} Kg • ${d.layanan}<br><small>${d.tgl} • ${d.parfum} • ${d.bayar}</small><br><b>Rp ${d.total.toLocaleString('id-ID')}</b> <span class="badge" style="background:${warna}">${d.status}</span><br><br><div class="row"><button class="btn-blue" onclick="ubahStatus(${d.id},'DICUCI')">Dicuci</button><button style="background:#9333ea;color:#fff" onclick="ubahStatus(${d.id},'DISETRIKA')">Setrika</button></div><div class="row" style="margin-top:6px"><button class="btn-green" onclick="ubahStatus(${d.id},'SIAP DIAMBIL')">✅ Siap + WA</button><button style="background:#111;color:#fff" onclick="ubahStatus(${d.id},'SELESAI')">Selesai</button><button class="btn-red" onclick="hapus(${d.id})">✕</button></div></div>`}).join(''):'<center>Belum aya pesanan</center>';
+let pel={};data.forEach(d=>{pel[d.nama]=(pel[d.nama]||0)+1});document.getElementById('listPelanggan').innerHTML=Object.keys(pel).length?Object.keys(pel).map(k=>`<div class="item"><b>${k}</b><br><small>${pel[k]}x nyuci • ${pel[k]>=10?'⭐ MEMBER - Gratis 1x!':'Belum Member'}</small></div>`).join(''):'Belum aya pelanggan';
+document.getElementById('lapHari').innerText='Rp '+omset.toLocaleString('id-ID');document.getElementById('lapTotal').innerText='Rp '+data.reduce((a,b)=>a+b.total,0).toLocaleString('id-ID');document.getElementById('lapKilo').innerText=data.reduce((a,b)=>a+b.berat,0);document.getElementById('lapTrans').innerText=data.length;}
+function pindah(p){['Transaksi','Pelanggan','Laporan'].forEach(x=>document.getElementById('page'+x).classList.add('hide'));document.getElementById('page'+p).classList.remove('hide');['m1','m2','m3'].forEach(m=>document.getElementById(m).classList.remove('on'));if(p=='Transaksi')document.getElementById('m1').classList.add('on');if(p=='Pelanggan')document.getElementById('m2').classList.add('on');if(p=='Laporan')document.getElementById('m3').classList.add('on');tampil()}
+function exportWA(){let hari=new Date().toLocaleDateString('id-ID');let omset=data.filter(d=>d.tgl==hari).reduce((a,b)=>a+b.total,0);window.open('https://wa.me/628xxxxxxxxx?text='+encodeURIComponent('📊 LAPORAN LAUNDRY '+hari+'\nOmset: Rp '+omset.toLocaleString('id-ID')))}
+function hapusSemua(){if(confirm('Yakin hapus SEMUA?')){data=[];localStorage.setItem('laundry_hm',JSON.stringify(data));tampil()}}
+if(localStorage.getItem('kunci_laundry')=='1'){document.body.innerHTML='<center style="padding:40px"><h1>🔒 LAUNDRY TERKUNCI</h1><p>Hubungi BOS</p></center>'}
+tampil();
+</script></body></html>
