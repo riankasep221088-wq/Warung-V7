@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAUNDRY HARAPAN MAJU - PIN KASIR & BOS</title>
+<title>LAUNDRY HARAPAN MAJU - PIN PISAH</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef2f7;padding:12px;padding-bottom:30px}
 .top{background:#0f766e;color:#fff;padding:16px;border-radius:16px;text-align:center;padding-left:60px}
@@ -32,10 +32,12 @@ button{border:0;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer;
 <div class="pin-box" id="pinBox">
 <div class="pin-card">
 <div style="font-size:50px">👕</div><h2 style="margin:6px 0;color:#0f766e">LAUNDRY<br>HARAPAN MAJU</h2><small>Masukkan PIN Untuk Masuk</small><br><br>
-<input id="inputPin" type="password" inputmode="numeric" placeholder="••••" maxlength="6" onkeydown="if(event.key=='Enter')cekPin()">
-<button class="btn-green" onclick="cekPin()">🔓 MASUK</button>
-<div id="pinInfo" style="margin-top:12px;font-size:13px;color:#666">Kasir: PIN Kasir<br>Bos: PIN Bos</div>
-<div style="margin-top:10px;font-size:12px;background:#fef9c3;padding:8px;border-radius:8px">Default:<br>Kasir = <b>111</b> • Bos = <b>1234</b></div>
+<input id="inputPin" type="password" inputmode="numeric" placeholder="••••" maxlength="6" onkeydown="if(event.key=='Enter')cekPin('KASIR')">
+<div id="pinInfo" style="margin-top:8px;font-size:13px;color:#666;min-height:18px">Pilih Mode di Bawah</div><br>
+<div class="row">
+<button style="background:#2563eb;color:#fff;font-size:16px;padding:16px" onclick="cekPin('KASIR')">👈<br>KASIR</button>
+<button style="background:#111;color:#fff;font-size:16px;padding:16px" onclick="cekPin('BOS')">BOS<br>👉</button>
+</div>
 </div></div>
 
 <button class="burger" onclick="bukaMenu()" id="btnBurger">☰</button>
@@ -97,11 +99,11 @@ let keluar=JSON.parse(localStorage.getItem('laundry_keluar')||'[]');
 let mode=sessionStorage.getItem('laundry_mode')||'';
 let pinKasir=localStorage.getItem('pin_kasir')||'111';
 let pinBos=localStorage.getItem('pin_bos')||'1234';
-function cekPin(){let v=document.getElementById('inputPin').value.trim();if(v==pinBos){mode='BOS';sessionStorage.setItem('laundry_mode','BOS');masuk();}else if(v==pinKasir){mode='KASIR';sessionStorage.setItem('laundry_mode','KASIR');masuk();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN SALAH! Coba lagi!</b>';document.getElementById('inputPin').value='';}}
+function cekPin(pilih){let v=document.getElementById('inputPin').value.trim();if(pilih=='BOS'&&v==pinBos){mode='BOS';sessionStorage.setItem('laundry_mode','BOS');masuk();}else if(pilih=='KASIR'&&v==pinKasir){mode='KASIR';sessionStorage.setItem('laundry_mode','KASIR');masuk();}else{document.getElementById('pinInfo').innerHTML='<b style="color:#ef4444">❌ PIN '+pilih+' SALAH!</b>';document.getElementById('inputPin').value='';}}
 function masuk(){document.getElementById('pinBox').style.display='none';document.getElementById('modeLabel').innerText='MODE: '+mode;document.getElementById('modeTop').innerText=mode;if(mode=='KASIR'){document.getElementById('s3').style.display='none';document.getElementById('s4').style.display='none';document.getElementById('s5').style.display='none';document.getElementById('pengaturanPin').style.display='none';document.getElementById('hapusCard').style.display='none';}else{document.getElementById('s3').style.display='block';document.getElementById('s4').style.display='block';document.getElementById('s5').style.display='block';document.getElementById('pengaturanPin').style.display='block';document.getElementById('hapusCard').style.display='block';}tampil();}
-function logout(){sessionStorage.removeItem('laundry_mode');mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';tutupMenu();pindah('Transaksi');}
-function gantiPin(jenis){if(mode!='BOS')return alert('Hanya BOS yang bisa ganti PIN!');if(jenis=='kasir'){let v=document.getElementById('pinKasirBaru').value.trim();if(!v||v.length<3)return alert('PIN Kasir minimal 3 angka!');localStorage.setItem('pin_kasir',v);pinKasir=v;document.getElementById('pinStatus').innerText='✅ PIN Kasir berhasil diganti jadi: '+v;document.getElementById('pinKasirBaru').value='';}else{let v=document.getElementById('pinBosBaru').value.trim();if(!v||v.length<3)return alert('PIN Bos minimal 3 angka!');localStorage.setItem('pin_bos',v);pinBos=v;document.getElementById('pinStatus').innerText='✅ PIN Bos berhasil diganti jadi: '+v;document.getElementById('pinBosBaru').value='';}}
-function resetPin(){if(mode!='BOS')return alert('Hanya BOS!');if(!confirm('Reset PIN ke Default? Kasir=111, Bos=1234'))return;localStorage.setItem('pin_kasir','111');localStorage.setItem('pin_bos','1234');pinKasir='111';pinBos='1234';document.getElementById('pinStatus').innerText='✅ PIN direset! Kasir=111, Bos=1234';}
+function logout(){sessionStorage.removeItem('laundry_mode');mode='';document.getElementById('pinBox').style.display='flex';document.getElementById('inputPin').value='';document.getElementById('pinInfo').innerText='Pilih Mode di Bawah';tutupMenu();pindah('Transaksi');}
+function gantiPin(jenis){if(mode!='BOS')return alert('Hanya BOS yang bisa ganti PIN!');if(jenis=='kasir'){let v=document.getElementById('pinKasirBaru').value.trim();if(!v||v.length<3)return alert('PIN Kasir minimal 3 angka!');localStorage.setItem('pin_kasir',v);pinKasir=v;document.getElementById('pinStatus').innerText='✅ PIN Kasir berhasil diganti!';document.getElementById('pinKasirBaru').value='';}else{let v=document.getElementById('pinBosBaru').value.trim();if(!v||v.length<3)return alert('PIN Bos minimal 3 angka!');localStorage.setItem('pin_bos',v);pinBos=v;document.getElementById('pinStatus').innerText='✅ PIN Bos berhasil diganti!';document.getElementById('pinBosBaru').value='';}}
+function resetPin(){if(mode!='BOS')return alert('Hanya BOS!');if(!confirm('Reset PIN ke Default? Kasir=111, Bos=1234'))return;localStorage.setItem('pin_kasir','111');localStorage.setItem('pin_bos','1234');pinKasir='111';pinBos='1234';document.getElementById('pinStatus').innerText='✅ PIN direset!';}
 function bukaMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
 function tutupMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
 document.getElementById('btnBurger').addEventListener('click',bukaMenu);
