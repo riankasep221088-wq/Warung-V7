@@ -2,14 +2,13 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasar Online Harapan Maju</title>
+<title>Pasar Online Harapan Maju - Jawa Barat</title>
 <style>
 body{font-family:sans-serif;margin:0;background:#f5f5f5}
 .header{background:#ff6b00;color:white;padding:15px;text-align:center;position:sticky;top:0;z-index:9}
 .header input{width:92%;padding:10px;border-radius:10px;border:none;margin-top:10px}
 .menu-bar{display:flex;gap:8px;padding:10px}
 .menu-bar select{flex:1;padding:12px;border:none;border-radius:10px;background:white;font-weight:bold}
-/* PETA PASAR */
 .peta{background:white;margin:10px;padding:12px;border-radius:15px;text-align:center}
 .peta h3{margin:0 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -24,10 +23,11 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5}
 .btn{background:#25D366;color:white;padding:11px;display:block;text-align:center;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:bold}
 .btn-off{background:#999;color:white;padding:11px;display:block;text-align:center;border-radius:10px;margin-top:10px;font-weight:bold}
 .btn-sewa{background:#ff6b00;color:white;padding:13px;display:block;text-align:center;border-radius:10px;text-decoration:none;margin:15px;font-weight:bold}
+input,select{box-sizing:border-box}
 </style>
 </head>
 <body>
-<div class="header"><h2 style="margin:0">🛒 Pasar Online Harapan Maju</h2><p style="margin:5px 0 0;font-size:13px">Jawa Barat - Peta Pasar Online</p>
+<div class="header"><h2 style="margin:0">🛒 Pasar Online Harapan Maju</h2><p style="margin:5px 0 0;font-size:13px">Jawa Barat - Sukabumi | Bogor | Depok | Cianjur | Bekasi</p>
 <input id="cari" oninput="filter()" placeholder="Cari beras, kontrakan, HP..."></div>
 
 <div class="menu-bar">
@@ -43,7 +43,6 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5}
 </select>
 </div>
 
-<!-- PETA PASAR -->
 <div class="peta"><h3>🗺️ PETA PASAR - Pencet Blok Na!</h3>
 <div class="grid">
 <div class="blok a" onclick="pilih('sembako')">BLOK A<small>SEMBAKO<br>🟢 ON</small></div>
@@ -52,20 +51,20 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5}
 <div class="blok d" onclick="pilih('sayur')">BLOK D<small>SAYUR<br>🟢 ON</small></div>
 <div class="blok e" onclick="pilih('herbal')">BLOK E<small>HERBAL<br>🟢 ON</small></div>
 <div class="blok f" onclick="pilih('hp')">BLOK F<small>HP & PULSA<br>🟢 ON</small></div>
-<div class="blok g off" onclick="pilih('elektronik')">BLOK G<small>ELEKTRONIK<br>⚫ OFF - Tutup</small></div>
+<div class="blok g off" onclick="pilih('elektronik')">BLOK G<small>ELEKTRONIK<br>⚫ OFF</small></div>
 <div class="blok h" onclick="pilih('jasa')">BLOK H<small>JASA<br>🟢 ON</small></div>
-<div class="blok i off" onclick="pilih('terapi')">BLOK I<small>TERAPI<br>⚫ OFF - Tutup</small></div>
+<div class="blok i off" onclick="pilih('terapi')">BLOK I<small>TERAPI<br>⚫ OFF</small></div>
 <div class="blok j" onclick="pilih('bangunan')">BLOK J<small>BANGUNAN<br>🟢 ON</small></div>
 <div class="blok k" onclick="pilih('kontrakan')">BLOK K<small>KONTRAKAN<br>🟢 ON</small></div>
 <div class="blok l" onclick="pilih('bebas')">BLOK L<small>BEBAS<br>🟢 ON</small></div>
 </div>
-<p style="font-size:12px;color:#666">🟢 ON = Buka, bisa chat | ⚫ OFF = Tutup, buka besok</p>
+<p style="font-size:12px;color:#666">🟢 ON = Buka, bisa chat | ⚫ OFF = Tutup</p>
 <button onclick="pilih('semua')" style="padding:10px 20px;border:none;background:#222;color:white;border-radius:20px">Tampilkeun Kabeh Blok</button>
 </div>
 
 <div id="list">
 <div class="lapak" data-kat="sembako" data-lokasi="bekasi"><div class="judul-blok">BLOK A - SEMBAKO</div>
-<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Warung Barokah</h3><p>📍 Bekasi | Beras, Minyak, Gula | ⭐ 4.9 | Buka 07.00-21.00</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA - Buka</a></div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Warung Barokah</h3><p>📍 Bekasi | Beras, Minyak, Gula | ⭐ 4.9 | Buka 07.00-21.00</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div>
 <div class="card"><span class="badge-off">⚫ OFF - TUTUP</span><h3>Warung Sembako Sari</h3><p>📍 Kab. Sukabumi | Buka Besok 07.00</p><div class="btn-off">😴 Tutup - Chat Besok</div></div></div>
 
 <div class="lapak" data-kat="fashion" data-lokasi="depok"><div class="judul-blok">BLOK B - FASHION</div>
@@ -74,17 +73,57 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5}
 <div class="lapak" data-kat="kue" data-lokasi="cianjur"><div class="judul-blok">BLOK C - KUE & MAKANAN</div>
 <div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Bu Ijah Kue Basah</h3><p>📍 Cianjur | Klepon, Seblak | ⭐ 5.0</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
 
+<div class="lapak" data-kat="sayur" data-lokasi="bogor-kab"><div class="judul-blok">BLOK D - SAYURAN</div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Sayur Bogor Segar</h3><p>📍 Kab. Bogor - Cibinong | Cabai, Bawang | ⭐ 4.9</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+
+<div class="lapak" data-kat="herbal" data-lokasi="cianjur"><div class="judul-blok">BLOK E - OBAT HERBAL</div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Herbal Cianjur Asli</h3><p>📍 Cianjur | Madu, Jamu | Konsultasi dulu, bukan pengganti dokter</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+
+<div class="lapak" data-kat="hp" data-lokasi="sukabumi-kota"><div class="judul-blok">BLOK F - HP, PULSA, KUOTA</div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>HP Sukabumi Cell</h3><p>📍 Kota Sukabumi | Jual Beli HP, Pulsa, Kuota</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+
+<div class="lapak" data-kat="elektronik" data-lokasi="bekasi"><div class="judul-blok">BLOK G - ALAT ELEKTRONIK</div>
+<div class="card"><span class="badge-off">⚫ OFF - TUTUP</span><h3>Elektronik Bekasi</h3><p>📍 Bekasi | TV, Kulkas, Kipas | Buka Besok</p><div class="btn-off">😴 Tutup</div></div></div>
+
+<div class="lapak" data-kat="jasa" data-lokasi="depok"><div class="judul-blok">BLOK H - JASA SERVIS</div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Servis HP Depok</h3><p>📍 Depok | Servis HP, AC, Laundry</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+
+<div class="lapak" data-kat="terapi" data-lokasi="bogor-kab"><div class="judul-blok">BLOK I - PENGOBATAN ALTERNATIF / TERAPI</div>
+<div class="card"><span class="badge-off">⚫ OFF - TUTUP</span><h3>Pijat Terapi Bogor</h3><p>📍 Kab. Bogor | Pijat, Bekam | Buka Besok 08.00</p><div class="btn-off">😴 Tutup</div></div></div>
+
+<div class="lapak" data-kat="bangunan" data-lokasi="sukabumi-kab"><div class="judul-blok">BLOK J - TOKO BANGUNAN</div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Toko Bangunan Sukabumi</h3><p>📍 Kab. Sukabumi | Semen, Pasir, Cat</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+
 <div class="lapak" data-kat="kontrakan" data-lokasi="sukabumi-kab"><div class="judul-blok">BLOK K - BOS KONTRAKAN</div>
-<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Kontrakan Cibadak</h3><p>📍 Kab. Sukabumi - Cibadak | 800rb/bln</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Kontrakan Cibadak</h3><p>📍 Kab. Sukabumi - Cibadak | 800rb/bln</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Kost Depok Margonda</h3><p>📍 Depok - Margonda | 1jt/bln, Free WiFi</p><a class="btn" href="https://wa.me/6281234567890">💬 Chat WA</a></div></div>
 
 <div class="lapak" data-kat="bebas" data-lokasi="cibinong"><div class="judul-blok">BLOK L - JUAL BELI APA SAJA</div>
-<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Lapak Bebas Cibinong</h3><p>📍 Cibinong | Tulis Jualan Apa Saja!</p><a class="btn" style="background:#ff6b00" href="https://wa.me/6281234567890">➕ Buka Lapak L</a></div></div>
+<div class="card"><span class="badge-on">🟢 ON - BUKA</span><h3>Lapak Bebas - Tulis Jualan Apa Saja!</h3><p>📍 Cibinong | Barang Bekas, Motor, Hewan, Apa saja boleh!</p><button onclick="bukaFormL()" style="width:100%;padding:11px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">➕ Buka Lapak L - Gratis!</button></div>
+</div>
 </div>
 
-<a class="btn-sewa" href="https://wa.me/6281234567890">+ DAFTAR PEDAGANG / SEWA LAPAK</a>
+<a class="btn-sewa" href="https://wa.me/6281234567890?text=Mau%20daftar%20pedagang">+ DAFTAR JADI PEDAGANG / SEWA LAPAK</a>
+
+<div id="formLapak" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px;overflow:auto">
+<div style="background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto">
+<h3 style="margin:0">📝 Buka Lapak Blok L</h3>
+<input id="fNama" placeholder="Nama Lapak - Cth: Lapak Bos Rian" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<input id="fJualan" placeholder="Jualan Naon? - Cth: Jual Motor Bekas" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<input id="fHarga" placeholder="Harga - Cth: 5 Juta / Nego" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<select id="fLokasi" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<option value="Kab. Sukabumi">📍 Kab. Sukabumi</option><option value="Kota Sukabumi">📍 Kota Sukabumi</option><option value="Kab. Bogor">📍 Kab. Bogor</option><option value="Cibinong">📍 Cibinong</option><option value="Depok">📍 Depok</option><option value="Cianjur">📍 Cianjur</option><option value="Bekasi">📍 Bekasi</option>
+</select>
+<input id="fWA" placeholder="No WA - Cth: 081234567890" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<select id="fStatus" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><option>🟢 ON - BUKA</option><option>⚫ OFF - TUTUP</option></select>
+<button onclick="bukaLapak()" style="width:100%;padding:13px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">✅ BUKA LAPAK SAYA</button>
+<button onclick="tutupForm()" style="width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px">Batal</button>
+</div>
+</div>
+
 <script>
 let katAktif='semua'; let lokAktif='semua';
-function pilih(kat){katAktif=kat; terapkan(); window.scrollTo({top:600,behavior:'smooth'});}
+function pilih(kat){katAktif=kat; terapkan(); window.scrollTo({top:550,behavior:'smooth'});}
 function filterLokasi(){lokAktif=document.getElementById('lokasi').value; terapkan();}
 function terapkan(){
 document.querySelectorAll('.lapak').forEach(l=>{
@@ -96,6 +135,19 @@ l.style.display=(ck&&cl)?'block':'none';
 function filter(){
 let q=document.getElementById('cari').value.toLowerCase();
 document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});
+}
+function bukaFormL(){document.getElementById('formLapak').style.display='block';}
+function tutupForm(){document.getElementById('formLapak').style.display='none';}
+function bukaLapak(){
+let nama=document.getElementById('fNama').value||'Lapak Baru';
+let jualan=document.getElementById('fJualan').value||'Jualan Apa Saja';
+let harga=document.getElementById('fHarga').value||'Tanya WA';
+let lok=document.getElementById('fLokasi').value;
+let wa=document.getElementById('fWA').value||'6281234567890';
+let st=document.getElementById('fStatus').value;
+let html=`<div class="card"><span class="badge-on">${st}</span><h3>${nama}</h3><p>📍 ${lok} | ${jualan} | 💰 ${harga}</p><a class="btn" href="https://wa.me/${wa}">💬 Chat WA Pedagang</a></div>`;
+document.querySelector('[data-kat="bebas"] .judul-blok').insertAdjacentHTML('afterend',html);
+tutupForm(); alert('SELAMAT! Lapak Bos tos BUKA di Blok L! 🎉');
 }
 </script>
 </body>
