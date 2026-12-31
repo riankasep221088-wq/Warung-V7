@@ -9,7 +9,6 @@
 .top small{display:block;font-size:12px;opacity:.9}
 .search{display:flex;gap:8px;padding:10px;background:#ff6b00}
 .search input{flex:1;padding:12px;border-radius:25px;border:none}
-.search button{background:white;border:none;border-radius:50%;width:42px}
 .banner{margin:10px;border-radius:15px;overflow:hidden;position:relative}
 .banner img{width:100%;height:170px;object-fit:cover;display:block}
 .banner-text{position:absolute;left:15px;bottom:15px;color:white;text-shadow:0 2px 5px #000}
@@ -18,21 +17,20 @@
 .banner-text button{background:white;color:#ff6b00;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:8px}
 .sect{background:white;margin:10px;padding:12px;border-radius:15px}
 .sect-head{display:flex;justify-content:space-between;align-items:center}
-.sect-head a{color:#ff6b00;text-decoration:none;font-weight:bold;font-size:13px}
 .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px}
 .blok{padding:12px 5px;border-radius:10px;color:white;text-align:center;cursor:pointer;font-weight:bold;font-size:13px}
 .blok span{font-size:24px;display:block}
 .blok small{font-weight:normal;font-size:11px}
 .a{background:#22c55e}.b{background:#ec4899}.c{background:#ff7a00}.d{background:#22c55e}.e{background:#0d9488}.f{background:#2563eb}.g{background:#7c3aed}.h{background:#ef4444}.i{background:#38bdf8}.j{background:#d97706}.k{background:#64748b}.l{background:#facc15;color:#222;border:2px solid #222}
-.blok-off{opacity:.35;filter:grayscale(1)}
 .rekom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #ddd}
-.card img{width:100%;height:110px;object-fit:cover}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #ddd;margin-top:10px}
+.card img{width:100%;height:130px;object-fit:cover}
 .card-body{padding:10px}
 .badge-on{background:#22c55e;color:white;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold;position:absolute;margin:8px}
 .harga{color:#ff4400;font-weight:bold;font-size:16px}
 .btn-wa{background:#22c55e;color:white;border:none;padding:7px 10px;border-radius:8px;font-weight:bold;float:right}
 .lokasi{font-size:12px;color:#666}
+.deskripsi{font-size:13px;color:#333;margin:6px 0;background:#fff7ed;padding:8px;border-radius:8px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #ddd;z-index:99}
 .bottom div{text-align:center;font-size:11px;color:#666}
 .bottom .aktif{color:#ff6b00;font-weight:bold}
@@ -40,11 +38,9 @@ select{width:100%;padding:11px;border:none;border-radius:10px;background:white;f
 </style>
 </head>
 <body>
-<div class="top"><div>📍 <b>Pasar Harapan Maju ▼</b><small>Jl. Raya Harapan Maju, Jakarta Timur</small></div><div>🔔<sup>3</sup> 👤</div></div>
+<div class="top"><div>📍 <b>Pasar Harapan Maju ▼</b><small>Jl. Raya Harapan Maju, Jawa Barat</small></div><div>🔔<sup>3</sup> 👤</div></div>
 <div class="search"><input id="cari" oninput="filter()" placeholder="Cari sembako, fashion, kue..."><button>⚙️</button></div>
-
 <div class="banner"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80"><div class="banner-text"><h2>Pasar Tradisional<br><i>Harapan Maju</i></h2><p style="margin:5px 0;font-size:12px">Belanja Mudah, Harga Bersahabat!</p><button onclick="bukaBlok('semua')">Belanja Sekarang ></button></div></div>
-
 <div style="padding:0 10px"><select id="lokasi" onchange="filterLokasi()"><option value="semua">📍 Semua Jawa Barat</option><option value="sukabumi-kab">📍 Kab. Sukabumi</option><option value="sukabumi-kota">📍 Kota Sukabumi</option><option value="bogor-kab">📍 Kab. Bogor</option><option value="cibinong">📍 Cibinong</option><option value="depok">📍 Depok</option><option value="cianjur">📍 Cianjur</option><option value="bekasi">📍 Bekasi</option></select></div>
 
 <div class="sect"><div class="sect-head"><b>Peta Blok Pasar</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
@@ -55,49 +51,68 @@ select{width:100%;padding:11px;border:none;border-radius:10px;background:white;f
 <div class="blok d" onclick="bukaBlok('sayur')">BLOK D<span>🥕</span><small>Sayur</small></div>
 <div class="blok e" onclick="bukaBlok('herbal')">BLOK E<span>🍵</span><small>Herbal</small></div>
 <div class="blok f" onclick="bukaBlok('hp')">BLOK F<span>📱</span><small>HP</small></div>
-<div class="blok g" id="blok-elektronik" onclick="bukaBlok('elektronik')">BLOK G<span>🔌</span><small>Elektronik</small></div>
+<div class="blok g" onclick="bukaBlok('elektronik')">BLOK G<span>🔌</span><small>Elektronik</small></div>
 <div class="blok h" onclick="bukaBlok('jasa')">BLOK H<span>🔧</span><small>Jasa</small></div>
 <div class="blok i" onclick="bukaBlok('terapi')">BLOK I<span>🪷</span><small>Terapi</small></div>
 <div class="blok j" onclick="bukaBlok('bangunan')">BLOK J<span>🏢</span><small>Bangunan</small></div>
 <div class="blok k" onclick="bukaBlok('kontrakan')">BLOK K<span>🏠</span><small>Kontrakan</small></div>
 <div class="blok l" onclick="bukaBlok('bebas')">BLOK L 👑<span>🎁</span><small>Bebas</small></div>
-</div>
-<p style="font-size:11px;color:#666;text-align:right">📍 Anda di sini • Jalan dalam pasar</p>
-</div>
+</div></div>
 
 <div class="sect"><div class="sect-head"><b>Rekomendasi Hari Ini</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
 <div id="list">
 <div class="lapak" data-kat="sembako" data-lokasi="bekasi"><div class="rekom">
-<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"></div><div class="card-body"><b>Beras Pulen 5kg</b><br><span class="lokasi">Toko Berkah Jaya<br>🏪 BLOK A • No.12</span><br><span class="harga">Rp58.000</span><small>/5kg</small><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
-<div class="card" data-kat2="fashion"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80"></div><div class="card-body"><b>Dress Batik Wanita</b><br><span class="lokasi">Butik Sari Ayu<br>🏪 BLOK B • No.08</span><br><span class="harga">Rp129.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
+<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"></div><div class="card-body"><b>Beras Pulen 5kg</b><div class="deskripsi">Beras pulen baru panen, wangi, cocok buat nasi liwet!</div><span class="lokasi">Toko Berkah Jaya • BLOK A</span><br><span class="harga">Rp58.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
+<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80"></div><div class="card-body"><b>Dress Batik Wanita</b><div class="deskripsi">Bahan adem, motif batik asli Sukabumi, ready size M-XL</div><span class="lokasi">Butik Sari Ayu • BLOK B</span><br><span class="harga">Rp129.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
 </div></div>
 
-<div class="lapak" data-kat="kue" data-lokasi="cianjur"><div class="rekom">
-<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"></div><div class="card-body"><b>Kue Basah Campur (10pcs)</b><br><span class="lokasi">Dapur Bu Tini<br>🏪 BLOK C • No.05</span><br><span class="harga">Rp25.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
-<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80"></div><div class="card-body"><b>Paket Sayur Segar 1kg</b><br><span class="lokasi">Sayur Segar Pak Haji<br>🏪 BLOK D • No.03</span><br><span class="harga">Rp18.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
+<div class="lapak" data-kat="bebas" data-lokasi="cibinong"><div style="background:#fff7ed;padding:12px;border-radius:12px;margin-top:10px;border:2px dashed #ff6b00"><b>BLOK L 👑 - NU BOS - SELALU ON</b><p style="font-size:13px">Jual Apa Saja! Motor, Kambing, Tutut, Tanah!</p><button onclick="bukaFormL()" style="width:100%;padding:12px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold">➕ Buka Lapak L - Gratis!</button></div>
+<div id="hasilL"></div>
+</div>
+
+<div class="lapak" data-kat="kue" data-lokasi="cianjur"><div class="card"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"><div class="card-body"><b>Kue Basah Campur</b><div class="deskripsi">Kue basah fresh tiap pagi, klepon lumer, onde-onde renyah!</div><span class="lokasi">Dapur Bu Tini • BLOK C</span><br><span class="harga">Rp25.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div></div>
+<div class="lapak" data-kat="sayur" data-lokasi="bogor-kab"><div class="card"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80"><div class="card-body"><b>Paket Sayur Segar 1kg</b><div class="deskripsi">Sayur baru petik dari kebun Bogor, masih seger pisan!</div><span class="lokasi">Sayur Pak Haji • BLOK D</span><br><span class="harga">Rp18.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div></div>
 </div></div>
-
-<div class="lapak" data-kat="bebas" data-lokasi="cibinong"><div style="background:#fff7ed;padding:12px;border-radius:12px;margin-top:10px;border:2px dashed #ff6b00"><b>BLOK L 👑 - NU BOS - SELALU ON</b><p style="font-size:13px">Jual Apa Saja! Motor, Kambing, Tanah, Barang Bekas!</p><button onclick="bukaFormL()" style="width:100%;padding:12px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold">➕ Buka Lapak L - Gratis!</button></div></div>
-
-<div class="lapak" data-kat="herbal" data-lokasi="cianjur"><div class="card" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600&q=80" style="height:120px"><div class="card-body"><b>Madu Herbal Asli</b><br><span class="lokasi">Herbal Cianjur • BLOK E</span><br><span class="harga">Rp85.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div></div>
-<div class="lapak" data-kat="hp" data-lokasi="sukabumi-kota"><div class="card" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80" style="height:120px"><div class="card-body"><b>HP Bekas + Pulsa</b><br><span class="lokasi">HP Sukabumi Cell • BLOK F</span><br><span class="harga">Rp950.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div></div>
-<div class="lapak" data-kat="kontrakan" data-lokasi="sukabumi-kab"><div class="card" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80" style="height:120px"><div class="card-body"><b>Kontrakan Cibadak</b><br><span class="lokasi">Kab. Sukabumi • BLOK K</span><br><span class="harga">Rp800.000</span><small>/bln</small><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div></div>
-</div>
-</div>
 
 <div class="bottom"><div class="aktif" onclick="bukaBlok('semua')">🏠<br>Beranda</div><div onclick="bukaBlok('semua')">🧺<br>Blok</div><div onclick="bukaFormL()">🏪<br>Toko</div><div>💬<sup>2</sup><br>Chat</div><div>👤<br>Akun</div></div>
 
-<div id="formLapak" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px;overflow:auto"><div style="background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto"><h3 style="margin:0">📝 Buka Lapak Blok L 👑</h3><input id="fNama" placeholder="Nama Lapak - Lapak Bos Rian" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px"><input id="fJualan" placeholder="Jualan Naon?" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><input id="fHarga" placeholder="Harga" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><input id="fWA" placeholder="No WA" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><button onclick="bukaLapak()" style="width:100%;padding:13px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">✅ BUKA LAPAK SAYA</button><button onclick="tutupForm()" style="width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px">Batal</button></div></div>
+<!-- FORM BARU: GAMBAR + DESKRIPSI -->
+<div id="formLapak" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px;overflow:auto"><div style="background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto">
+<h3 style="margin:0">📝 Buka Lapak Blok L 👑</h3>
+<input id="fNama" placeholder="Nama Lapak - Cth: Lapak Bos Rian" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
+<input id="fJualan" placeholder="Jualan Naon? - Cth: Tutut Mentah" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<input id="fHarga" placeholder="Harga - Cth: 15000/kg" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<textarea id="fDeskripsi" placeholder="Deskripsi Barang - Cth: Tutut mentah fresh, baru panen, siap antar area Sukabumi, minimal order 2kg..." style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;height:80px"></textarea>
+<label style="font-weight:bold;font-size:13px">📸 Gambar Barang:</label>
+<input type="file" id="fFoto" accept="image/*" onchange="previewFoto(event)" style="width:100%;padding:10px;margin:5px 0;border:1px dashed #ff6b00;border-radius:8px;background:#fff7ed">
+<img id="previewImg" style="width:100%;height:150px;object-fit:cover;border-radius:10px;display:none;margin:5px 0">
+<select id="fLokasi" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><option>Kab. Sukabumi</option><option>Kota Sukabumi</option><option>Kab. Bogor</option><option>Cibinong</option><option>Depok</option><option>Cianjur</option><option>Bekasi</option></select>
+<input id="fWA" placeholder="No WA - Cth: 081234567890" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
+<button onclick="bukaLapak()" style="width:100%;padding:13px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">✅ BUKA LAPAK SAYA</button>
+<button onclick="tutupForm()" style="width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px">Batal</button>
+</div></div>
 
 <script>
-let katAktif='semua'; let lokAktif='semua';
+let katAktif='semua'; let lokAktif='semua'; let fotoBaru='';
 function bukaBlok(kat){katAktif=kat; terapkan(); document.getElementById('list').scrollIntoView({behavior:'smooth'});}
 function filterLokasi(){lokAktif=document.getElementById('lokasi').value; terapkan();}
 function terapkan(){document.querySelectorAll('.lapak').forEach(l=>{let ck=(katAktif==='semua'||l.dataset.kat===katAktif); let cl=(lokAktif==='semua'||l.dataset.lokasi===lokAktif); l.style.display=(ck&&cl)?'block':'none';});}
 function filter(){let q=document.getElementById('cari').value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';});}
 function bukaFormL(){document.getElementById('formLapak').style.display='block';}
 function tutupForm(){document.getElementById('formLapak').style.display='none';}
-function bukaLapak(){let nama=document.getElementById('fNama').value||'Lapak Baru'; let jualan=document.getElementById('fJualan').value||'Jualan'; let harga=document.getElementById('fHarga').value||'Tanya WA'; let wa=document.getElementById('fWA').value||'6281234567890'; let html=`<div class="card" style="margin-top:10px"><div class="card-body"><b>${nama} - ${jualan}</b><br><span class="lokasi">BLOK L 👑 - NU BOS</span><br><span class="harga">Rp${harga}</span><button class="btn-wa" onclick="window.open('https://wa.me/${wa}')">💬 Chat WA</button></div></div>`; document.querySelector('[data-kat="bebas"]').insertAdjacentHTML('beforeend',html); tutupForm(); alert('SELAMAT! Lapak Bos tos BUKA di Blok L! 👑');}
+function previewFoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){fotoBaru=ev.target.result; let img=document.getElementById('previewImg'); img.src=fotoBaru; img.style.display='block';}; r.readAsDataURL(f);}
+function bukaLapak(){
+let nama=document.getElementById('fNama').value||'Lapak Baru';
+let jualan=document.getElementById('fJualan').value||'Jualan';
+let harga=document.getElementById('fHarga').value||'Tanya WA';
+let desk=document.getElementById('fDeskripsi').value||'Barang fresh, siap order! Chat WA ya!';
+let lok=document.getElementById('fLokasi').value;
+let wa=document.getElementById('fWA').value||'6281234567890';
+let foto=fotoBaru||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80';
+let html=`<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="${foto}"></div><div class="card-body"><b>${nama} - ${jualan}</b><div class="deskripsi">${desk}</div><span class="lokasi">BLOK L 👑 - NU BOS • ${lok}</span><br><span class="harga">Rp${harga}</span><button class="btn-wa" onclick="window.open('https://wa.me/${wa}')">💬 Chat WA</button></div></div>`;
+document.getElementById('hasilL').insertAdjacentHTML('beforeend',html);
+tutupForm(); alert('SELAMAT! Lapak Bos tos BUKA! Aya Gambar + Deskripsi na! 👑'); bukaBlok('bebas');
+}
 </script>
 </body>
 </html>
