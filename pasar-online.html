@@ -1,118 +1,111 @@
-<!-- ===== NGACIRRR - OJEG ONLINE TOKO HARAPAN MAJU ===== -->
-<div id="ngacirrr" style="font-family:sans-serif;max-width:480px;margin:20px auto;padding:15px;border:2px solid #000;border-radius:15px;background:#fff200">
-<h2 style="text-align:center;margin:0">🛵 NGACIRRR - OJEG ONLINE</h2>
-<p style="text-align:center;font-size:13px;margin:5px 0">TOKO HARAPAN MAJU • Bayar Tunai / QRIS • Cash!</p>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOKO HARAPAN MAJU - Pasar Online + Ngacirrr</title>
+<style>
+*{box-sizing:border-box} body{font-family:sans-serif;margin:0;background:#f5f5f5}
+.header{background:#000;color:#fff;padding:15px;text-align:center}
+.header h1{margin:0;font-size:22px}.header p{margin:5px 0 0;font-size:13px;color:#ffe600}
+.menu{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:0;z-index:99}
+.menu button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-pasar{background:#000;color:#fff}.btn-ngacir{background:#fff200;border:2px solid #000}
+.wrap{max-width:480px;margin:auto;padding:12px}
+.card{background:#fff;padding:13px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.kategori{display:flex;gap:8px;flex-wrap:wrap}.kategori span{background:#eee;padding:8px 12px;border-radius:20px;font-size:13px}
+.produk{display:flex;gap:10px;align-items:center}.produk img{width:70px;height:70px;object-fit:cover;border-radius:10px;background:#ddd}
+.produk b{font-size:15px}.harga{color:#d50000;font-weight:bold}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-hitam{background:#000;color:#fff}.btn-kuning{background:#fff200}.btn-hijau{background:#00c853;color:#fff}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
+.ngacir-box{background:#fff200;padding:14px;border-radius:14px}
+.harga-box{background:#000;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold;font-size:18px;margin:8px 0}
+.master{background:#111;color:#fff;padding:12px;border-radius:12px}
+.akun{background:#e8f5e9;padding:10px;border-radius:9px;font-size:14px;margin-top:8px}
+</style></head>
+<body>
 
-<!-- TOMBOL UTAMA -->
-<div style="display:flex;gap:10px">
-<button onclick="showNgacir('penumpang')" style="flex:1;padding:12px;border-radius:10px;background:#000;color:#fff;font-weight:bold">👤 PESEN NGACIRRR</button>
-<button onclick="showNgacir('ojek')" style="flex:1;padding:12px;border-radius:10px;background:#fff;border:2px solid #000;font-weight:bold">🛵 JADI OJEK</button>
+<div class="header"><h1>🏪 TOKO HARAPAN MAJU</h1><p>Sukabumi • Bogor • Cianjur • Bandung • Depok • Bekasi • COD • Bayar Di Tempat</p></div>
+
+<!-- MENU UTAMA -->
+<div class="menu"><button class="btn-pasar" onclick="pindah('pasar')">🏪 PASAR ONLINE</button><button class="btn-ngacir" onclick="pindah('ngacir')">🛵 NGACIRRR</button></div>
+
+<div class="wrap">
+
+<!-- ================= PASAR ONLINE ================= -->
+<div id="pasar-online">
+<div class="card"><b>🔍 Cari Barang...</b><input placeholder="Cari: Beras, Kue, Sayur, HP..."><div class="kategori"><span>🍚 Sembako</span><span>🍰 Kue</span><span>🥬 Sayur</span><span>👕 Fashion</span><span>📱 HP</span><span>🏠 Kontrakan</span><span>🧹 Jasa</span></div></div>
+
+<div class="card"><div class="produk"><img src="https://via.placeholder.com/70"><div><b>Beras Premium 5 Kg - Mang Udin</b><br><span class="harga">Rp 65.000</span><br><small>📍 Cicurug • COD • ⭐ 4.9</small></div></div><button class="btn btn-hitam" style="margin-top:10px" onclick="alert('Orderan Beras Masuk! Mang Udin siap anter COD!')">🛒 BELI - COD</button></div>
+
+<div class="card"><div class="produk"><img src="https://via.placeholder.com/70"><div><b>Kue Brownies - Teh Ani</b><br><span class="harga">Rp 25.000</span><br><small>📍 Cibadak • COD • ⭐ 5.0</small></div></div><button class="btn btn-hitam" style="margin-top:10px" onclick="alert('Orderan Kue Masuk! Teh Ani siap anter!')">🛒 BELI - COD</button></div>
+
+<div class="card"><div class="produk"><img src="https://via.placeholder.com/70"><div><b>Sayur Segar 1 Ikat - Kang Asep</b><br><span class="harga">Rp 10.000</span><br><small>📍 Parungkuda • COD • ⭐ 4.8</small></div></div><button class="btn btn-hitam" style="margin-top:10px" onclick="alert('Orderan Sayur Masuk!')">🛒 BELI - COD</button></div>
+
+<div class="card" style="text-align:center"><b>🏪 Hayang Buka Lapak GRATIS 3 Bulan?</b><p style="font-size:13px">Daftar jadi Pedagang, jualan di TOKO HARAPAN MAJU!</p><button class="btn btn-kuning" onclick="alert('Daftar Pedagang: Chat WA Bos Rian!')">📲 BUKA LAPAK GRATIS</button></div>
+
+<div class="card" style="text-align:center;background:#000;color:#fff"><b>💰 SISTEM POINT + AJAK BATUR</b><p style="font-size:13px">Ajak batur belanja, meunang komisi! Kumpul point, tuker jadi diskon / barang gratis!</p></div>
 </div>
 
-<!-- ===== PENUMPANG ===== -->
-<div id="ngacir-penumpang" style="margin-top:15px;background:#fff;padding:12px;border-radius:10px">
-<h3>👤 Pesen Ojeg</h3>
-<label>Jemput Di Mana?</label>
-<select id="jemput" onchange="hitungNgacir()" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<option value="Cicurug">Cicurug</option>
-<option value="Cibadak">Cibadak</option>
-<option value="Parungkuda">Parungkuda</option>
-<option value="Sukabumi Kota">Sukabumi Kota</option>
-<option value="Palabuhanratu">Palabuhanratu</option>
-</select>
-<label>Anter Ka Mana?</label>
-<select id="tujuan" onchange="hitungNgacir()" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<option value="Cibadak">Cibadak</option>
-<option value="Cicurug">Cicurug</option>
-<option value="Parungkuda">Parungkuda</option>
-<option value="Sukabumi Kota">Sukabumi Kota</option>
-<option value="Palabuhanratu">Palabuhanratu</option>
-</select>
-<label>Patokan / Alamat Lengkap:</label>
-<input id="patokan" placeholder="Conto: Mesjid Al-Hidayah, gigireun Alfamart" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<label>Jenis Layanan:</label>
-<select id="layanan" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<option>Anter Jalma</option><option>Anter Barang / COD</option><option>Anter Makanan</option>
-</select>
-<label>Metode Pembayaran:</label>
-<div style="display:flex;gap:10px;margin:5px 0">
-<label><input type="radio" name="bayar" value="TUNAI" checked> 💵 TUNAI</label>
-<label><input type="radio" name="bayar" value="QRIS"> 📱 QRIS</label>
-</div>
-<div id="hargaNgacir" style="background:#000;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold;font-size:18px">Harga: Rp 15.000 • Zona 2</div>
-<div id="mapNgacir" style="margin:10px 0;text-align:center">
-<a id="linkMap" href="https://maps.google.com/?q=Cicurug+Sukabumi" target="_blank" style="font-size:13px">📍 Buka di Google Map</a>
-</div>
-<button onclick="pesanNgacir()" style="width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px">🚀 PESEN AYEUNA!</button>
+<!-- ================= NGACIRRR ================= -->
+<div id="ngacirrr" style="display:none">
+<div class="ngacir-box"><h2 style="text-align:center;margin:0">🛵 NGACIRRR - OJEG ONLINE</h2><p style="text-align:center;font-size:13px;margin:5px 0">TOKO HARAPAN MAJU • Bayar Tunai / QRIS • Cash!</p>
+<div style="display:flex;gap:8px"><button class="btn btn-hitam" onclick="showNgacir('penumpang')">👤 PESEN NGACIRRR</button><button class="btn" style="background:#fff;border:2px solid #000" onclick="showNgacir('ojek')">🛵 JADI OJEK</button></div></div>
+
+<!-- PENUMPANG -->
+<div id="ngacir-penumpang" class="card">
+<h3 style="margin:0">👤 Pesen Ojeg</h3>
+<label>Jemput Di Mana?</label><select id="jemput" onchange="hitungNgacir()"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select>
+<label>Anter Ka Mana?</label><select id="tujuan" onchange="hitungNgacir()"><option>Cibadak</option><option>Cicurug</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select>
+<label>Patokan / Alamat Lengkap:</label><input id="patokan" placeholder="Conto: Mesjid Al-Hidayah, gigireun Alfamart">
+<label>Jenis Layanan:</label><select id="layanan"><option>Anter Jalma</option><option>Anter Barang / COD</option><option>Anter Makanan</option></select>
+<label>Metode Pembayaran:</label><div><label><input type="radio" name="bayar" value="TUNAI" checked> 💵 TUNAI</label> &nbsp; <label><input type="radio" name="bayar" value="QRIS"> 📱 QRIS</label></div>
+<div class="harga-box" id="hargaNgacir">Harga: Rp 15.000 • Zona 2 - Sedeng</div>
+<div style="text-align:center"><a id="linkMap" href="https://maps.google.com/?q=Cicurug+Sukabumi" target="_blank">📍 Buka di Google Map</a></div>
+<button class="btn btn-hijau" onclick="pesanNgacir()">🚀 PESEN AYEUNA!</button>
 <div id="statusPenumpang" style="margin-top:10px;font-size:14px"></div>
 </div>
 
-<!-- ===== OJEK ===== -->
-<div id="ngacir-ojek" style="display:none;margin-top:15px;background:#fff;padding:12px;border-radius:10px">
-<h3>🛵 Daftar Ojek Ngacirrr</h3>
-<input id="namaOjek" placeholder="Nama Lengkap" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<input id="waOjek" placeholder="No WA - 08..." style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<input id="motorOjek" placeholder="Jenis Motor - Conto: Vario / Beat / Supra" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<input id="platOjek" placeholder="Plat Nomor - F 1234 XY" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<select id="wilayahOjek" style="width:100%;padding:10px;margin:5px 0;border-radius:8px"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Sukabumi Kota</option></select>
-<button onclick="daftarOjek()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold">DAFTAR JADI OJEK</button>
-
-<div style="margin-top:15px;border-top:2px dashed #000;padding-top:10px">
+<!-- OJEK -->
+<div id="ngacir-ojek" class="card" style="display:none">
+<h3 style="margin:0">🛵 Daftar Ojek Ngacirrr</h3>
+<input id="namaOjek" placeholder="Nama Lengkap">
+<input id="waOjek" placeholder="No WA - 08...">
+<input id="motorOjek" placeholder="Jenis Motor - Vario / Beat / Supra">
+<input id="platOjek" placeholder="Plat Nomor - F 1234 XY">
+<select id="wilayahOjek"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Sukabumi Kota</option></select>
+<button class="btn btn-hitam" onclick="daftarOjek()">DAFTAR JADI OJEK</button>
+<hr>
 <h4>Mode Ojek</h4>
-<button id="btnOnOff" onclick="toggleOjek()" style="width:100%;padding:14px;background:#ff1744;color:#fff;border:none;border-radius:10px;font-weight:bold">🔴 OFF - Keur Istirahat (Klik kanggo ON)</button>
-<div id="orderMasuk" style="margin-top:10px"></div>
-<div id="akunOjek" style="margin-top:10px;background:#e8f5e9;padding:10px;border-radius:8px;font-size:14px">💰 Pendapatan Hari Ini: Rp 0<br>Komisi Ka Bos Rian (10%): Rp 0<br>Hutang Can Setor: Rp 0</div>
-</div>
+<button id="btnOnOff" class="btn" style="background:#ff1744;color:#fff" onclick="toggleOjek()">🔴 OFF - Keur Istirahat (Klik kanggo ON)</button>
+<div id="orderMasuk" style="margin-top:10px;font-size:14px"></div>
+<div class="akun" id="akunOjek">💰 Pendapatan Hari Ini: Rp 0<br>Komisi Ka Bos Rian (10%): Rp 0<br>Hutang Can Setor: Rp 0</div>
 </div>
 
-<!-- ===== MASTER BOS RIAN ===== -->
-<div style="margin-top:15px;background:#000;color:#fff;padding:12px;border-radius:10px">
-<h3 style="margin:0">👑 MASTER - BOS RIAN</h3>
-<label>Setting Komisi Ka Urang (%):</label>
-<input id="settingKomisi" type="number" value="10" style="width:100%;padding:10px;margin:5px 0;border-radius:8px"> 
-<label>Batas Setor (Hari):</label>
-<input id="settingBatas" type="number" value="7" style="width:100%;padding:10px;margin:5px 0;border-radius:8px">
-<label>Setting Pembayaran:</label>
-<div><label><input type="checkbox" id="setTunai" checked> Tunai ON</label> <label><input type="checkbox" id="setQris" checked> QRIS ON</label></div>
-<button onclick="simpanSetting()" style="margin-top:8px;width:100%;padding:10px;background:#fff200;color:#000;border:none;border-radius:8px;font-weight:bold">SIMPAN SETTING</button>
+<!-- MASTER -->
+<div class="master"><h3 style="margin:0">👑 MASTER - BOS RIAN</h3>
+<label>Setting Komisi Ka Urang (%):</label><input id="settingKomisi" type="number" value="10">
+<label>Batas Setor (Hari):</label><input id="settingBatas" type="number" value="7">
+<label><input type="checkbox" id="setTunai" checked> Tunai ON</label> &nbsp; <label><input type="checkbox" id="setQris" checked> QRIS ON</label>
+<button class="btn btn-kuning" style="margin-top:8px" onclick="simpanSetting()">SIMPAN SETTING</button>
 <div id="laporanMaster" style="margin-top:10px;font-size:13px;background:#222;padding:10px;border-radius:8px">📊 Total Orderan: 0<br>Komisi Masuk: Rp 0<br>Can Setor: Rp 0<br>Blacklist: 0 Jalma</div>
 <div id="daftarBlacklist" style="margin-top:8px;font-size:13px;color:#ff8a80"></div>
 </div>
 </div>
 
-<script>
-// ===== LOGIC NGACIRRR =====
-let komisiPersen = 10, batasSetor = 7, ojekOn = false, totalOrder = 0, totalKomisi = 0, hutangTotal = 0;
-let zonaHarga = {"Cicurug-Cibadak":15000,"Cibadak-Cicurug":15000,"Cicurug-Parungkuda":15000,"Parungkuda-Cicurug":15000,"Cicurug-Sukabumi Kota":35000,"Sukabumi Kota-Cicurug":35000,"Cicurug-Palabuhanratu":50000,"Palabuhanratu-Cicurug":50000};
+</div>
 
+<script>
+function pindah(ke){document.getElementById('pasar-online').style.display=ke=='pasar'?'block':'none';document.getElementById('ngacirrr').style.display=ke=='ngacir'?'block':'none';window.scrollTo(0,0);}
+let komisiPersen=10,batasSetor=7,ojekOn=false,totalOrder=0,totalKomisi=0,hutangTotal=0;
+let zonaHarga={"Cicurug-Cibadak":15000,"Cibadak-Cicurug":15000,"Cicurug-Parungkuda":15000,"Parungkuda-Cicurug":15000,"Cicurug-Sukabumi Kota":35000,"Sukabumi Kota-Cicurug":35000,"Cicurug-Palabuhanratu":50000,"Palabuhanratu-Cicurug":50000};
 function showNgacir(t){document.getElementById('ngacir-penumpang').style.display=t=='penumpang'?'block':'none';document.getElementById('ngacir-ojek').style.display=t=='ojek'?'block':'none';}
-function hitungNgacir(){
-let j=document.getElementById('jemput').value, t=document.getElementById('tujuan').value;
-let key=j+"-"+t; let h=zonaHarga[key]||10000;
-let zona=h<=10000?"Zona 1 - Deket":h<=15000?"Zona 2 - Sedeng":h<=25000?"Zona 3 - Jauh":"Zona 4 - Jauh Pisan";
-document.getElementById('hargaNgacir').innerText="Harga: Rp "+h.toLocaleString('id-ID')+" • "+zona;
-document.getElementById('linkMap').href="https://maps.google.com/?q="+encodeURIComponent(j+" "+t+" Sukabumi");
-}
-function pesanNgacir(){
-let bayar=document.querySelector('input[name="bayar"]:checked').value;
-let h=document.getElementById('hargaNgacir').innerText;
-totalOrder++;
-document.getElementById('statusPenumpang').innerHTML="📩 <b>ORDERAN MASUK!</b><br>"+h+" • Bayar: "+bayar+"<br>⏳ Nungguan ojek nerima...<br><button onclick=\"terimaOrder()\" style=\"padding:8px;margin-top:5px;background:#00c853;color:#fff;border:none;border-radius:8px\">Ojek: TERIMA</button>";
-}
-function terimaOrder(){document.getElementById('statusPenumpang').innerHTML="🛵 <b>SEDANG DALAM PERJALANAN!</b><br>Mang Udin keur di jalan! 5 menit deui nepi!<br><a href='https://wa.me/628000000000'>💬 Chat WA Ojek</a><br><button onclick=\"selesaiOrder()\" style=\"padding:8px;margin-top:5px;background:#000;color:#fff;border:none;border-radius:8px\">✅ SELESAI ORDERAN</button>"; document.getElementById('orderMasuk').innerHTML="📩 ORDERAN MASUK! Budi - Cicurug-Cibadak - Rp 15.000 - <b>DITERIMA!</b>";}
-function selesaiOrder(){
-let h=15000; let komisi=Math.round(h*komisiPersen/100); let bersih=h-komisi; let bayar=document.querySelector('input[name="bayar"]:checked').value;
-let statusBayar=bayar=="QRIS"?"LUNAS OTOMATIS - Komisi Langsung Ka Bos Rian":"BELUM SETOR - Kudu setor max "+batasSetor+" hari, mun teu setor BLACKLIST!";
-if(bayar=="TUNAI") hutangTotal+=komisi; else totalKomisi+=komisi;
-document.getElementById('statusPenumpang').innerHTML="✅ <b>SELESAI ORDERAN!</b><br>Bayar: "+bayar+" Rp "+h.toLocaleString('id-ID')+"<br>Ojek Meunang: Rp "+bersih.toLocaleString('id-ID')+"<br>Komisi Bos Rian ("+komisiPersen+"%): Rp "+komisi.toLocaleString('id-ID')+" - "+statusBayar+"<br>⭐ Kasih Bintang: ⭐⭐⭐⭐⭐";
-document.getElementById('akunOjek').innerHTML="💰 Pendapatan Hari Ini: Rp "+h.toLocaleString('id-ID')+"<br>Komisi Ka Bos Rian ("+komisiPersen+"%): Rp "+komisi.toLocaleString('id-ID')+"<br>Hutang Can Setor: Rp "+hutangTotal.toLocaleString('id-ID');
-updateMaster();
-if(bayar=="TUNAI" && hutangTotal>=10000){document.getElementById('daftarBlacklist').innerHTML="⚠️ PERINGATAN: Mang Udin can setor Rp "+hutangTotal.toLocaleString('id-ID')+"! "+batasSetor+" hari teu setor = OTOMATIS BLACKLIST & DIHAPUS TI DAFTAR NGACIRRR!";}
-}
-function daftarOjek(){let n=document.getElementById('namaOjek').value||"Mang Ojek"; alert("Alhamdulillah "+n+" tos daftar jadi Ojek Ngacirrr!\\nMotor: "+document.getElementById('motorOjek').value+"\\nWilayah: "+document.getElementById('wilayahOjek').value+"\\nTinggal klik ON kanggo narik!"); }
-function toggleOjek(){ojekOn=!ojekOn; let b=document.getElementById('btnOnOff'); if(ojekOn){b.innerText="🟢 ON - Siap Narik! (Klik kanggo OFF)"; b.style.background="#00c853"; document.getElementById('orderMasuk').innerHTML="✅ Ojek ON! Siap nerima orderan di Cicurug!";} else {b.innerText="🔴 OFF - Keur Istirahat (Klik kanggo ON)"; b.style.background="#ff1744"; document.getElementById('orderMasuk').innerHTML="";}}
-function simpanSetting(){komisiPersen=parseInt(document.getElementById('settingKomisi').value)||10; batasSetor=parseInt(document.getElementById('settingBatas').value)||7; alert("Setting Disimpan! Komisi: "+komisiPersen+"% • Batas Setor: "+batasSetor+" hari • Tunai: "+(document.getElementById('setTunai').checked?"ON":"OFF")+" • QRIS: "+(document.getElementById('setQris').checked?"ON":"OFF")); updateMaster();}
-function updateMaster(){document.getElementById('laporanMaster').innerHTML="📊 Total Orderan: "+totalOrder+"<br>Komisi Masuk (QRIS): Rp "+totalKomisi.toLocaleString('id-ID')+"<br>Can Setor (Tunai): Rp "+hutangTotal.toLocaleString('id-ID')+"<br>Blacklist: 0 Jalma - Mun 7 hari teu setor, otomatis dihapus!";}
+function hitungNgacir(){let j=document.getElementById('jemput').value,t=document.getElementById('tujuan').value;let h=zonaHarga[j+"-"+t]||10000;let z=h<=10000?"Zona 1 - Deket":h<=15000?"Zona 2 - Sedeng":h<=25000?"Zona 3 - Jauh":"Zona 4 - Jauh Pisan";document.getElementById('hargaNgacir').innerText="Harga: Rp "+h.toLocaleString('id-ID')+" • "+z;document.getElementById('linkMap').href="https://maps.google.com/?q="+encodeURIComponent(j+" "+t+" Sukabumi");}
+function pesanNgacir(){let b=document.querySelector('input[name="bayar"]:checked').value;let h=document.getElementById('hargaNgacir').innerText;totalOrder++;document.getElementById('statusPenumpang').innerHTML="📩 <b>ORDERAN MASUK!</b><br>"+h+" • Bayar: "+b+"<br>⏳ Nungguan ojek nerima...<br><button class='btn btn-hijau' style='margin-top:6px' onclick='terimaOrder()'>Ojek: TERIMA</button>";}
+function terimaOrder(){document.getElementById('statusPenumpang').innerHTML="🛵 <b>SEDANG DALAM PERJALANAN!</b><br>Mang Udin keur di jalan! 5 menit deui nepi!<br><a href='https://wa.me/628000000000'>💬 Chat WA Ojek</a><br><button class='btn btn-hitam' style='margin-top:6px' onclick='selesaiOrder()'>✅ SELESAI ORDERAN</button>";document.getElementById('orderMasuk').innerHTML="📩 ORDERAN MASUK! Budi - Cicurug-Cibadak - Rp 15.000 - <b>DITERIMA!</b>";}
+function selesaiOrder(){let h=15000;let k=Math.round(h*komisiPersen/100);let bersih=h-k;let b=document.querySelector('input[name="bayar"]:checked').value;let s=b=="QRIS"?"LUNAS OTOMATIS - Komisi Langsung Ka Bos Rian":"BELUM SETOR - Kudu setor max "+batasSetor+" hari, mun teu setor BLACKLIST!";if(b=="TUNAI")hutangTotal+=k;else totalKomisi+=k;document.getElementById('statusPenumpang').innerHTML="✅ <b>SELESAI ORDERAN!</b><br>Bayar: "+b+" Rp "+h.toLocaleString('id-ID')+"<br>Ojek Meunang: Rp "+bersih.toLocaleString('id-ID')+"<br>Komisi Bos Rian ("+komisiPersen+"%): Rp "+k.toLocaleString('id-ID')+" - "+s+"<br>⭐ Kasih Bintang: ⭐⭐⭐⭐⭐";document.getElementById('akunOjek').innerHTML="💰 Pendapatan Hari Ini: Rp "+h.toLocaleString('id-ID')+"<br>Komisi Ka Bos Rian ("+komisiPersen+"%): Rp "+k.toLocaleString('id-ID')+"<br>Hutang Can Setor: Rp "+hutangTotal.toLocaleString('id-ID');updateMaster();if(b=="TUNAI"&&hutangTotal>=10000){document.getElementById('daftarBlacklist').innerHTML="⚠️ PERINGATAN: Mang Udin can setor Rp "+hutangTotal.toLocaleString('id-ID')+"! "+batasSetor+" hari teu setor = OTOMATIS BLACKLIST & DIHAPUS TI DAFTAR NGACIRRR!";}}
+function daftarOjek(){let n=document.getElementById('namaOjek').value||"Mang Ojek";alert("Alhamdulillah "+n+" tos daftar jadi Ojek Ngacirrr!\nMotor: "+document.getElementById('motorOjek').value+"\nWilayah: "+document.getElementById('wilayahOjek').value+"\nTinggal klik ON kanggo narik!");}
+function toggleOjek(){ojekOn=!ojekOn;let b=document.getElementById('btnOnOff');if(ojekOn){b.innerText="🟢 ON - Siap Narik! (Klik kanggo OFF)";b.style.background="#00c853";document.getElementById('orderMasuk').innerHTML="✅ Ojek ON! Siap nerima orderan!";}else{b.innerText="🔴 OFF - Keur Istirahat (Klik kanggo ON)";b.style.background="#ff1744";document.getElementById('orderMasuk').innerHTML="";}}
+function simpanSetting(){komisiPersen=parseInt(document.getElementById('settingKomisi').value)||10;batasSetor=parseInt(document.getElementById('settingBatas').value)||7;alert("Setting Disimpan! Komisi: "+komisiPersen+"% • Batas Setor: "+batasSetor+" hari");updateMaster();}
+function updateMaster(){document.getElementById('laporanMaster').innerHTML="📊 Total Orderan: "+totalOrder+"<br>Komisi Masuk (QRIS): Rp "+totalKomisi.toLocaleString('id-ID')+"<br>Can Setor (Tunai): Rp "+hutangTotal.toLocaleString('id-ID')+"<br>Blacklist: 0 Jalma - Mun "+batasSetor+" hari teu setor, otomatis dihapus!";}
 hitungNgacir();
 </script>
-<!-- ===== END NGACIRRR ===== -->
+</body></html>
