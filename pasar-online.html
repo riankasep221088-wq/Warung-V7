@@ -40,56 +40,27 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:75px}
 .lok-box{background:white;margin:10px;padding:10px;border-radius:12px}
 .lok-box select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:4px 0;font-weight:bold}
 .btn-muat{width:100%;padding:12px;background:white;border:1px solid #ddd;border-radius:10px;font-weight:bold;margin:10px 0;cursor:pointer}
+/* PILIH BLOK DI FORM */
+.pilih-blok{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
+.pilih-blok button{padding:10px 5px;border:2px solid #ddd;border-radius:10px;background:white;font-weight:bold;font-size:12px;cursor:pointer}
+.pilih-blok button.pilih{border-color:#ff6b00;background:#fff7ed;color:#ff6b00}
 </style>
 </head>
 <body>
 
-<div class="top">
-<div>📍 <b>Pasar Harapan Maju ▼</b><small>Jl. Raya Harapan Maju, Jawa Barat</small></div>
-<div>🔔<sup>3</sup> 👤</div>
-</div>
+<div class="top"><div>📍 <b>Pasar Harapan Maju ▼</b><small>Jl. Raya Harapan Maju, Jawa Barat</small></div><div>🔔<sup>3</sup> 👤</div></div>
+<div class="search"><input id="cari" oninput="filter()" placeholder="Cari sembako, fashion, kue..."><button>⚙️</button></div>
 
-<div class="search">
-<input id="cari" oninput="filter()" placeholder="Cari sembako, fashion, kue...">
-<button>⚙️</button>
-</div>
+<div class="promo">🎉 GRATIS LAPAK 3 BULAN! 🎉<br><span style="font-size:13px;font-weight:normal">100 Pedagang Pertama - Sampai 31 Maret 2026!</span><br><button onclick="bukaFormL()">🔥 AMBIL LAPAK GRATIS SEKARANG!</button><p style="font-size:11px;margin:5px 0;font-weight:normal">Sisa kuota: <span id="sisaKuota">87</span> Lapak Gratis! Buruan!</p></div>
 
-<div class="promo">
-🎉 GRATIS LAPAK 3 BULAN! 🎉<br>
-<span style="font-size:13px;font-weight:normal">100 Pedagang Pertama - Sampai 31 Maret 2026!</span><br>
-<button onclick="bukaFormL()">🔥 AMBIL LAPAK GRATIS SEKARANG!</button>
-<p style="font-size:11px;margin:5px 0;font-weight:normal">Sisa kuota: <span id="sisaKuota">87</span> Lapak Gratis! Buruan!</p>
-</div>
+<div class="banner"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80"><div class="banner-text"><h2>Pasar Tradisional<br><i>Harapan Maju</i></h2><p style="margin:5px 0;font-size:12px">Belanja Mudah, Harga Bersahabat!</p><button onclick="bukaBlok('semua')">Belanja Sekarang ></button></div></div>
 
-<div class="banner">
-<img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80">
-<div class="banner-text">
-<h2>Pasar Tradisional<br><i>Harapan Maju</i></h2>
-<p style="margin:5px 0;font-size:12px">Belanja Mudah, Harga Bersahabat!</p>
-<button onclick="bukaBlok('semua')">Belanja Sekarang ></button>
-</div>
-</div>
+<div class="lok-box"><b>📍 Pilih Lokasi Tepat:</b>
+<select id="kab" onchange="gantiKec()"><option value="semua">📍 Semua Jawa Barat</option><option value="sukabumi">Kabupaten Sukabumi</option><option value="sukabumi-kota">Kota Sukabumi</option><option value="bogor">Kabupaten Bogor</option><option value="bogor-kota">Kota Bogor</option><option value="depok">Kota Depok</option><option value="cianjur">Kabupaten Cianjur</option><option value="bekasi">Kabupaten Bekasi</option></select>
+<select id="kec" onchange="filterLokasi()"><option value="semua">Pilih Kecamatan - Semua</option></select>
+<p id="lokasiInfo" style="font-size:12px;color:#666;margin:5px 0">Menampilkan: Semua Jawa Barat</p></div>
 
-<div class="lok-box">
-<b>📍 Pilih Lokasi Tepat:</b>
-<select id="kab" onchange="gantiKec()">
-<option value="semua">📍 Semua Jawa Barat</option>
-<option value="sukabumi">Kabupaten Sukabumi</option>
-<option value="sukabumi-kota">Kota Sukabumi</option>
-<option value="bogor">Kabupaten Bogor</option>
-<option value="bogor-kota">Kota Bogor</option>
-<option value="depok">Kota Depok</option>
-<option value="cianjur">Kabupaten Cianjur</option>
-<option value="bekasi">Kabupaten Bekasi</option>
-</select>
-<select id="kec" onchange="filterLokasi()">
-<option value="semua">Pilih Kecamatan - Semua</option>
-</select>
-<p id="lokasiInfo" style="font-size:12px;color:#666;margin:5px 0">Menampilkan: Semua Jawa Barat</p>
-</div>
-
-<div class="sect" id="petaBlok">
-<div class="sect-head"><b>Peta Blok Pasar - 1 Blok = 100 Lapak!</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
+<div class="sect" id="petaBlok"><div class="sect-head"><b>Peta Blok Pasar - 1 Blok = 100 Lapak!</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
 <div class="grid4">
 <div class="blok a" onclick="bukaBlok('sembako')">BLOK A<span>🍚</span><small>Sembako</small></div>
 <div class="blok b" onclick="bukaBlok('fashion')">BLOK B<span>👕</span><small>Fashion</small></div>
@@ -103,43 +74,28 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:75px}
 <div class="blok j" onclick="bukaBlok('bangunan')">BLOK J<span>🏢</span><small>Bangunan</small></div>
 <div class="blok k" onclick="bukaBlok('kontrakan')">BLOK K<span>🏠</span><small>Kontrakan</small></div>
 <div class="blok l" onclick="bukaBlok('bebas')">BLOK L 👑<span>🎁</span><small>Bebas</small></div>
-</div>
-</div>
+</div></div>
 
-<div class="sect">
-<div class="sect-head"><b>Rekomendasi Hari Ini</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
+<div class="sect"><div class="sect-head"><b>Rekomendasi Hari Ini</b><a href="#" onclick="bukaBlok('semua')">Lihat Semua ></a></div>
 <div id="list">
+<div class="lapak" data-kat="sembako" data-kab="bekasi" data-kec="Cikarang"><div class="rekom">
+<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"></div><div class="card-body"><b>Beras Pulen 5kg</b><div class="deskripsi">Beras pulen baru panen, wangi!</div><span class="lokasi">Toko Berkah • BLOK A • Bekasi</span><br><span class="harga">Rp58.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
+<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80"></div><div class="card-body"><b>Dress Batik Wanita</b><div class="deskripsi">Bahan adem, motif batik asli Sukabumi</div><span class="lokasi">Butik Sari Ayu • BLOK B • Depok</span><br><span class="harga">Rp129.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
+</div><div id="lapakTambahan"></div><button class="btn-muat" onclick="muatLagi()">📦 Muat 10 Lapak Lagi... (<span id="infoMuat">Menampilkan 2 dari 100 Lapak</span>)</button></div>
 
-<div class="lapak" data-kat="sembako" data-kab="bekasi" data-kec="Cikarang">
-<div class="rekom">
-<div class="card">
-<div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"></div>
-<div class="card-body"><b>Beras Pulen 5kg</b><div class="deskripsi">Beras pulen baru panen, wangi!</div><span class="lokasi">Toko Berkah • BLOK A • Bekasi</span><br><span class="harga">Rp58.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div>
-</div>
-<div class="card">
-<div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80"></div>
-<div class="card-body"><b>Dress Batik Wanita</b><div class="deskripsi">Bahan adem, motif batik asli Sukabumi</div><span class="lokasi">Butik Sari Ayu • BLOK B • Depok</span><br><span class="harga">Rp129.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div>
-</div>
-</div>
-<div id="lapakTambahan"></div>
-<button class="btn-muat" onclick="muatLagi()">📦 Muat 10 Lapak Lagi... (<span id="infoMuat">Menampilkan 2 dari 100 Lapak</span>)</button>
-</div>
+<div class="lapak" data-kat="bebas" data-kab="sukabumi" data-kec="Cibadak"><div style="background:#fff7ed;padding:12px;border-radius:12px;margin-top:10px;border:2px dashed #ff6b00"><b>BLOK L 👑 - NU BOS - SELALU ON - BISA 100+ LAPAK!</b><p style="font-size:13px">Jual Apa Saja! Motor, Kambing, Tutut, Tanah! Gratis 3 Bulan!</p><button onclick="bukaFormL()">➕ Buka Lapak - Pilih Blok!</button></div><div id="hasilL"></div></div>
+<div class="lapak" data-kat="fashion" data-kab="depok" data-kec="Sawangan"><div id="hasilFashion"></div></div>
+<div class="lapak" data-kat="kue" data-kab="cianjur" data-kec="Cianjur"><div class="card"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"><div class="card-body"><b>Kue Basah Campur</b><div class="deskripsi">Kue basah fresh tiap pagi!</div><span class="lokasi">Dapur Bu Tini • BLOK C • Cianjur</span><br><span class="harga">Rp25.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div><div id="hasilKue"></div></div>
+<div class="lapak" data-kat="sayur" data-kab="bogor" data-kec="Cibinong"><div id="hasilSayur"></div></div>
+<div class="lapak" data-kat="herbal" data-kab="cianjur" data-kec="Cianjur"><div id="hasilHerbal"></div></div>
+<div class="lapak" data-kat="hp" data-kab="sukabumi" data-kec="Cicurug"><div id="hasilHP"></div></div>
+<div class="lapak" data-kat="elektronik" data-kab="bekasi" data-kec="Cikarang"><div id="hasilElektronik"></div></div>
+<div class="lapak" data-kat="jasa" data-kab="depok" data-kec="Sawangan"><div id="hasilJasa"></div></div>
+<div class="lapak" data-kat="terapi" data-kab="bogor" data-kec="Cibinong"><div id="hasilTerapi"></div></div>
+<div class="lapak" data-kat="bangunan" data-kab="sukabumi" data-kec="Cibadak"><div id="hasilBangunan"></div></div>
+<div class="lapak" data-kat="kontrakan" data-kab="sukabumi" data-kec="Cicurug"><div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80"><div class="card-body"><b>Kontrakan Cicurug</b><div class="deskripsi">Kontrakan 1 petak, deket pasar Cicurug!</div><span class="lokasi">BLOK K • Cicurug - Kab. Sukabumi</span><br><span class="harga">Rp700.000</span><small>/bln</small><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div><div id="hasilKontrakan"></div></div>
 
-<div class="lapak" data-kat="bebas" data-kab="sukabumi" data-kec="Cibadak">
-<div style="background:#fff7ed;padding:12px;border-radius:12px;margin-top:10px;border:2px dashed #ff6b00">
-<b>BLOK L 👑 - NU BOS - SELALU ON - BISA 100+ LAPAK!</b>
-<p style="font-size:13px">Jual Apa Saja! Motor, Kambing, Tutut, Tanah! Gratis 3 Bulan!</p>
-<button onclick="bukaFormL()" style="width:100%;padding:12px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold">➕ Buka Lapak L - Gratis 3 Bulan!</button>
-</div>
-<div id="hasilL"></div>
-</div>
-
-<div class="lapak" data-kat="kue" data-kab="cianjur" data-kec="Cianjur">
-<div class="card"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"><div class="card-body"><b>Kue Basah Campur</b><div class="deskripsi">Kue basah fresh tiap pagi!</div><span class="lokasi">Dapur Bu Tini • BLOK C • Cianjur</span><br><span class="harga">Rp25.000</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>
-</div>
-
-</div>
-</div>
+</div></div>
 
 <div class="bottom">
 <div class="aktif" id="nav-beranda" onclick="navKlik('beranda')">🏠<br>Beranda</div>
@@ -149,19 +105,31 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:75px}
 <div id="nav-akun" onclick="navKlik('akun')">👤<br>Akun</div>
 </div>
 
-<div id="popupAkun" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px">
-<div style="background:white;padding:20px;border-radius:15px;max-width:350px;margin:80px auto;text-align:center">
-<h3>👤 Akun Saya</h3>
-<p><b>Bos Rian - Pemilik Pasar</b><br>📍 Kab. Sukabumi<br>🏪 Blok L - Pemilik<br>🎉 Gratis 3 Bulan Aktif!</p>
-<button onclick="bukaFormL()" style="width:100%;padding:12px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold">➕ Buka Lapak Saya</button>
-<button onclick="document.getElementById('popupAkun').style.display='none'" style="width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px">Tutup</button>
-</div>
-</div>
+<div id="popupAkun" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px"><div style="background:white;padding:20px;border-radius:15px;max-width:350px;margin:80px auto;text-align:center"><h3>👤 Akun Saya</h3><p><b>Bos Rian - Pemilik Pasar</b><br>📍 Kab. Sukabumi<br>🏪 Blok L - Pemilik<br>🎉 Gratis 3 Bulan Aktif!</p><button onclick="bukaFormL()" style="width:100%;padding:12px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold">➕ Buka Lapak Saya</button><button onclick="document.getElementById('popupAkun').style.display='none'" style="width:100%;padding:10px;background:#ddd;border:none;border-radius:10px;margin-top:8px">Tutup</button></div></div>
 
+<!-- FORM + PILIH BLOK BARU -->
 <div id="formLapak" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:99;padding:20px;overflow:auto">
 <div style="background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto">
 <h3 style="margin:0">📝 Buka Lapak - GRATIS 3 Bulan! 🎉</h3>
 <p style="font-size:12px;color:#666">Isi formulir, langsung buka lapak! Gratis sampai 31 Maret 2026!</p>
+
+<label style="font-weight:bold;font-size:13px">🧺 PILIH BLOK - Pencet Blok Na:</label>
+<div class="pilih-blok" id="pilihBlokBtn">
+<button onclick="pilihBlokForm('sembako','BLOK A - Sembako',this)">🍚<br>A Sembako</button>
+<button onclick="pilihBlokForm('fashion','BLOK B - Fashion',this)">👕<br>B Fashion</button>
+<button onclick="pilihBlokForm('kue','BLOK C - Kue',this)">🍰<br>C Kue</button>
+<button onclick="pilihBlokForm('sayur','BLOK D - Sayur',this)">🥕<br>D Sayur</button>
+<button onclick="pilihBlokForm('herbal','BLOK E - Herbal',this)">🍵<br>E Herbal</button>
+<button onclick="pilihBlokForm('hp','BLOK F - HP',this)">📱<br>F HP</button>
+<button onclick="pilihBlokForm('elektronik','BLOK G - Elektronik',this)">🔌<br>G Elektronik</button>
+<button onclick="pilihBlokForm('jasa','BLOK H - Jasa',this)">🔧<br>H Jasa</button>
+<button onclick="pilihBlokForm('terapi','BLOK I - Terapi',this)">🪷<br>I Terapi</button>
+<button onclick="pilihBlokForm('bangunan','BLOK J - Bangunan',this)">🏢<br>J Bangunan</button>
+<button onclick="pilihBlokForm('kontrakan','BLOK K - Kontrakan',this)">🏠<br>K Kontrakan</button>
+<button onclick="pilihBlokForm('bebas','BLOK L - Bebas 👑',this)" class="pilih">🎁<br>L Bebas 👑</button>
+</div>
+<p id="blokDipilih" style="font-size:13px;font-weight:bold;color:#ff6b00;margin:0">Dipilih: BLOK L - Bebas 👑</p>
+
 <input id="fNama" placeholder="Nama Lapak" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px">
 <input id="fJualan" placeholder="Jualan Naon?" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
 <input id="fHarga" placeholder="Harga" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
@@ -169,13 +137,7 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:75px}
 <label style="font-weight:bold;font-size:13px">📸 Gambar Barang:</label>
 <input type="file" id="fFoto" accept="image/*" onchange="previewFoto(event)" style="width:100%;padding:10px;margin:5px 0;border:1px dashed #ff6b00;border-radius:8px;background:#fff7ed">
 <img id="previewImg" style="width:100%;height:150px;object-fit:cover;border-radius:10px;display:none;margin:5px 0">
-<select id="fKab" onchange="gantiKecForm()" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
-<option value="sukabumi">Kabupaten Sukabumi</option>
-<option value="bogor">Kabupaten Bogor</option>
-<option value="depok">Depok</option>
-<option value="cianjur">Cianjur</option>
-<option value="bekasi">Bekasi</option>
-</select>
+<select id="fKab" onchange="gantiKecForm()" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"><option value="sukabumi">Kabupaten Sukabumi</option><option value="bogor">Kabupaten Bogor</option><option value="depok">Depok</option><option value="cianjur">Cianjur</option><option value="bekasi">Bekasi</option></select>
 <select id="fKec" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px"></select>
 <input id="fWA" placeholder="No WA" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px">
 <button onclick="bukaLapak()" style="width:100%;padding:13px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;margin-top:10px">✅ BUKA LAPAK GRATIS!</button>
@@ -186,6 +148,8 @@ body{font-family:sans-serif;margin:0;background:#f5f5f5;padding-bottom:75px}
 <script>
 let kecData={sukabumi:["Cicurug","Cibadak","Parungkuda","Nagrak","Ciambar","Cisaat","Kadudampit","Sukabumi","Sukaraja","Sukalarang","Kebonpedes","Cireunghas","Gunungguruh","Bojonggenteng","Parakansalak","Cidahu","Kalapanunggal","Kabandungan","Caringin","Cicantayan","Cikembar","Cikidang","Cisolok","Cikakak","Bantargadung","Warungkiara","Simpenan","Palabuhanratu","Lengkong","Jampang Tengah","Purabaya","Nyalindung","Gegerbitung","Sagaranten","Jampang Kulon","Kalibunder","Cimanggu","Tegalbuleud","Cidolog","Cidadap","Curugkembar","Ciemas","Ciracap","Surade","Cibitung","Waluran","Pabuaran"],bogor:["Cigombong","Cijeruk","Caringin","Ciawi","Megamendung","Cisarua","Tamansari","Ciomas","Ciampea","Cibungbulang","Pamijahan","Leuwiliang","Leuwisadeng","Nanggung","Tenjolaya","Dramaga","Rumpin","Ciseeng","Parung","Cibinong","Bojonggede","Gunung Putri","Cileungsi","Citeureup"],cianjur:["Cianjur","Cilaku","Cibeber","Cipanas","Pacet"],depok:["Sawangan","Bojongsari","Pancoran Mas","Sukmajaya","Cilodong","Cimanggis","Tapos","Beji","Limo","Cinere","Cipayung"],bekasi:["Cikarang Pusat","Cikarang Barat","Cikarang Timur","Tambun Selatan","Cibitung","Setu"],"sukabumi-kota":["Cikole","Citamiang","Gunungpuyuh","Baros","Lembursitu","Warudoyong","Cibeureum"],"bogor-kota":["Bogor Selatan","Bogor Timur","Bogor Tengah","Bogor Barat","Bogor Utara","Tanah Sareal"]};
 let katAktif='semua'; let kabAktif='semua'; let kecAktif='semua'; let fotoBaru=''; let jumlahTampil=2; let totalLapak=100;
+let blokPilih='bebas'; let blokPilihNama='BLOK L - Bebas 👑';
+function pilihBlokForm(kat,nama,btn){blokPilih=kat; blokPilihNama=nama; document.querySelectorAll('#pilihBlokBtn button').forEach(b=>b.classList.remove('pilih')); btn.classList.add('pilih'); document.getElementById('blokDipilih').innerText='Dipilih: '+nama;}
 function gantiKec(){let kab=document.getElementById('kab').value; kabAktif=kab; let sel=document.getElementById('kec'); sel.innerHTML='<option value="semua">Semua Kecamatan</option>'; if(kecData[kab]){kecData[kab].forEach(k=>{let o=document.createElement('option'); o.value=k; o.text=k; sel.appendChild(o);});} filterLokasi();}
 function gantiKecForm(){let kab=document.getElementById('fKab').value; let sel=document.getElementById('fKec'); sel.innerHTML=''; let list=kecData[kab]||kecData['sukabumi']; list.forEach(k=>{let o=document.createElement('option'); o.value=k; o.text=k; sel.appendChild(o);});} gantiKecForm();
 function bukaBlok(kat){katAktif=kat; terapkan(); document.getElementById('list').scrollIntoView({behavior:'smooth'});}
@@ -196,7 +160,22 @@ function navKlik(menu){document.querySelectorAll('.bottom div').forEach(d=>d.cla
 function bukaFormL(){document.getElementById('formLapak').style.display='block';}
 function tutupForm(){document.getElementById('formLapak').style.display='none';}
 function previewFoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){fotoBaru=ev.target.result; let img=document.getElementById('previewImg'); img.src=fotoBaru; img.style.display='block';}; r.readAsDataURL(f);}
-function bukaLapak(){let nama=document.getElementById('fNama').value||'Lapak Baru'; let jualan=document.getElementById('fJualan').value||'Jualan'; let harga=document.getElementById('fHarga').value||'Tanya WA'; let desk=document.getElementById('fDeskripsi').value||'Barang fresh!'; let kab=document.getElementById('fKab').value; let kec=document.getElementById('fKec').value; let wa=document.getElementById('fWA').value||'6281234567890'; let foto=fotoBaru||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80'; let html=`<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA - GRATIS 3 BLN</span><img src="${foto}"></div><div class="card-body"><b>${nama} - ${jualan}</b><div class="deskripsi">${desk}</div><span class="lokasi">BLOK L 👑 - ${kec}, ${kab}</span><br><span class="harga">Rp${harga}</span><button class="btn-wa" onclick="window.open('https://wa.me/${wa}')">💬 Chat WA</button></div></div>`; document.getElementById('hasilL').insertAdjacentHTML('beforeend',html); let sisa=document.getElementById('sisaKuota'); sisa.innerText=parseInt(sisa.innerText)-1; tutupForm(); alert('SELAMAT! Lapak Gratis 3 Bulan Tos Aktif! 👑'); bukaBlok('bebas');}
+function bukaLapak(){
+let nama=document.getElementById('fNama').value||'Lapak Baru';
+let jualan=document.getElementById('fJualan').value||'Jualan';
+let harga=document.getElementById('fHarga').value||'Tanya WA';
+let desk=document.getElementById('fDeskripsi').value||'Barang fresh!';
+let kab=document.getElementById('fKab').value;
+let kec=document.getElementById('fKec').value;
+let wa=document.getElementById('fWA').value||'6281234567890';
+let foto=fotoBaru||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80';
+let html=`<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA - GRATIS 3 BLN</span><img src="${foto}"></div><div class="card-body"><b>${nama} - ${jualan}</b><div class="deskripsi">${desk}</div><span class="lokasi">${blokPilihNama} • ${kec}, ${kab}</span><br><span class="harga">Rp${harga}</span><button class="btn-wa" onclick="window.open('https://wa.me/${wa}')">💬 Chat WA</button></div></div>`;
+let targetMap={sembako:'lapakTambahan',bebas:'hasilL',fashion:'hasilFashion',kue:'hasilKue',sayur:'hasilSayur',herbal:'hasilHerbal',hp:'hasilHP',elektronik:'hasilElektronik',jasa:'hasilJasa',terapi:'hasilTerapi',bangunan:'hasilBangunan',kontrakan:'hasilKontrakan'};
+let target=document.getElementById(targetMap[blokPilih]||'hasilL');
+if(target){target.insertAdjacentHTML('beforeend',html);}
+let sisa=document.getElementById('sisaKuota'); sisa.innerText=parseInt(sisa.innerText)-1;
+tutupForm(); alert('SELAMAT! Lapak Bos tos BUKA di '+blokPilihNama+'! 👑'); bukaBlok(blokPilih);
+}
 function muatLagi(){let wadah=document.getElementById('lapakTambahan'); for(let i=0;i<10;i++){jumlahTampil++; if(jumlahTampil>totalLapak) break; let no=jumlahTampil; let html=`<div class="card"><div style="position:relative"><span class="badge-on">● ON BUKA</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"></div><div class="card-body"><b>Lapak Sembako A${no} - Warung ${no}</b><div class="deskripsi">Beras, Minyak, Gula fresh - Lapak ke-${no} di Blok A!</div><span class="lokasi">BLOK A • No.${no} • Kab. Sukabumi</span><br><span class="harga">Rp${50000+no*1000}</span><button class="btn-wa" onclick="window.open('https://wa.me/6281234567890')">💬 Chat WA</button></div></div>`; wadah.insertAdjacentHTML('beforeend',html);} document.getElementById('infoMuat').innerText='Menampilkan '+jumlahTampil+' dari '+totalLapak+' Lapak'; if(jumlahTampil>=totalLapak){alert('Tos 100 Lapak! Blok A tos pinuh! 🎉');}}
 </script>
 </body>
