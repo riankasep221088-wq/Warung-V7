@@ -1,125 +1,484 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasar Harapan Maju</title>
 <style>
-*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#f6f6f6;padding-bottom:70px}
-.header{background:#ff6a00;color:#fff;padding:12px}.header h1{margin:0;font-size:21px}
-.topmenu{display:flex;gap:8px;margin-top:10px}.topmenu button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold}
-.search{background:#fff;display:flex;align-items:center;border-radius:10px;padding:9px 10px;margin:10px 0}.search input{border:none;outline:none;width:100%}
-.banner{background:#fff200;border:1px dashed #ff6a00;border-radius:12px;padding:12px;text-align:center}.banner button{background:#ff6a00;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px}
-.hero{margin:12px;border-radius:14px;overflow:hidden;position:relative;background:#ddd;height:140px}.hero img{width:100%;height:100%;object-fit:cover}.hero div{position:absolute;bottom:10px;left:10px;color:#fff}
-.section{padding:2px 12px}.blok{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.blok div{border-radius:12px;padding:10px;text-align:center;color:#fff;font-weight:bold;font-size:13px;cursor:pointer}
-.bawah{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:6px 0;z-index:99}.bawah button{flex:1;background:none;border:none;font-size:11px;cursor:pointer}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
-#login{position:fixed;inset:0;background:#ff6a00;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:18px;text-align:center}.login-box button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin:6px 0}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:none;align-items:flex-end;justify-content:center}.popup-box{background:#fff;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
-.barang{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center}
-.barang img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#eee}
-.foto-profil{width:80px;height:80px;border-radius:50%;object-fit:cover;background:#eee;border:2px solid #ff6a00;display:block;margin:0 auto}
-.box-produk{background:#f0fff4;border:1px dashed #00c853;border-radius:12px;padding:12px;margin:10px 0}
-.box-lokasi{background:#fff7ed;border:1px dashed #ff6a00;border-radius:12px;padding:12px;margin:10px 0}
-</style></head>
+  *{box-sizing:border-box}
+  body{font-family:sans-serif;margin:0;background:#f6f6f6;padding-bottom:70px}
+  .header{background:#ff6a00;color:#fff;padding:12px}
+  .header h1{margin:0;font-size:21px}
+  .topmenu{display:flex;gap:8px;margin-top:10px}
+  .topmenu button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold}
+  .search{background:#fff;display:flex;align-items:center;border-radius:10px;padding:9px 10px;margin:10px 0}
+  .search input{border:none;outline:none;width:100%}
+  .banner{background:#fff200;border:1px dashed #ff6a00;border-radius:12px;padding:12px;text-align:center}
+  .banner button{background:#ff6a00;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px}
+  .hero{margin:12px;border-radius:14px;overflow:hidden;position:relative;background:#ddd;height:140px}
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .hero div{position:absolute;bottom:10px;left:10px;color:#fff}
+  .section{padding:2px 12px}
+  .blok{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .blok div{border-radius:12px;padding:10px;text-align:center;color:#fff;font-weight:bold;font-size:13px;cursor:pointer}
+  .bawah{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:6px 0;z-index:99}
+  .bawah button{flex:1;background:none;border:none;font-size:11px;cursor:pointer}
+  input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
+  #login{position:fixed;inset:0;background:#ff6a00;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:18px;text-align:center}
+  .login-box button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin:6px 0}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:none;align-items:flex-end;justify-content:center}
+  .popup-box{background:#fff;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+  .barang{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center}
+  .barang img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#eee}
+  .foto-profil{width:80px;height:80px;border-radius:50%;object-fit:cover;background:#eee;border:2px solid #ff6a00;display:block;margin:0 auto}
+  .box-produk{background:#f0fff4;border:1px dashed #00c853;border-radius:12px;padding:12px;margin:10px 0}
+  .box-lokasi{background:#fff7ed;border:1px dashed #ff6a00;border-radius:12px;padding:12px;margin:10px 0}
+</style>
+</head>
 <body>
 
-<div id="login"><div class="login-box"><h2 style="margin:0">🏪 Pasar Harapan Maju</h2><p style="font-size:13px">Pilih Peran Anjeun:</p>
-<button style="background:#000;color:#fff" onclick="pilihPeran('bos')">👑 BOS PENGELOLA</button>
-<button style="background:#fff200" onclick="pilihPeran('penjual')">🏬 PENJUAL / PEDAGANG</button>
-<button style="background:#e8f5e9" onclick="pilihPeran('pembeli')">🛒 PEMBELI</button>
-<div id="boxBos" style="display:none;margin-top:10px;text-align:left"><b>Password Bos:</b><input id="passBos" type="password" placeholder="Password Bos..."><button style="background:#ff6a00;color:#fff" onclick="cekBos()">MASUK SEBAGAI BOS</button><br><a href="#" onclick="lupaPass();return false" style="font-size:13px">Poho Password? Klik di dieu!</a><div id="boxLupa" style="display:none;margin-top:8px;background:#fff3e0;padding:10px;border-radius:8px;font-size:13px"><b>Lupa Password?</b><br>Jawab: <i>Ngaran Toko Pertama?</i><input id="jawabLupa" placeholder="Jawaban: Harapan Maju"><button onclick="resetPass()" style="background:#000;color:#fff">RESET PASSWORD</button></div></div>
-<div id="infoPeran" style="font-size:13px;margin-top:8px;color:#666"></div></div></div>
+<!-- ===== LOGIN ===== -->
+<div id="login">
+  <div class="login-box">
+    <h2 style="margin:0">🏪 Pasar Harapan Maju</h2>
+    <p style="font-size:13px">Pilih Peran Anjeun:</p>
+    <button style="background:#000;color:#fff" onclick="pilihPeran('bos')">👑 BOS PENGELOLA</button>
+    <button style="background:#fff200" onclick="pilihPeran('penjual')">🏬 PENJUAL / PEDAGANG</button>
+    <button style="background:#e8f5e9" onclick="pilihPeran('pembeli')">🛒 PEMBELI</button>
+    <div id="boxBos" style="display:none;margin-top:10px;text-align:left">
+      <b>Password Bos:</b>
+      <input id="passBos" type="password" placeholder="Password Bos...">
+      <button style="background:#ff6a00;color:#fff" onclick="cekBos()">MASUK SEBAGAI BOS</button>
+      <br><a href="#" onclick="lupaPass();return false" style="font-size:13px">Poho Password? Klik di dieu!</a>
+      <div id="boxLupa" style="display:none;margin-top:8px;background:#fff3e0;padding:10px;border-radius:8px;font-size:13px">
+        <b>Lupa Password?</b><br>Jawab: <i>Ngaran Toko Pertama?</i>
+        <input id="jawabLupa" placeholder="Jawaban: Harapan Maju">
+        <button onclick="resetPass()" style="background:#000;color:#fff">RESET PASSWORD</button>
+      </div>
+    </div>
+    <div id="infoPeran" style="font-size:13px;margin-top:8px;color:#666"></div>
+  </div>
+</div>
 
-<div class="header"><div style="display:flex;justify-content:space-between;align-items:center"><h1>📍 Pasar Harapan Maju ▼</h1><span id="haloUser" style="background:#fff;color:#000;padding:5px 10px;border-radius:15px;font-size:12px;font-weight:bold">🛒 Pembeli - Rina</span></div>
-<img id="fotoHeader" style="display:none;width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-top:6px">
-<div class="search">🔍 <input id="cariInput" placeholder="Cari beras, fashion, kue..." oninput="cariBarang()"> <span>⚙️</span></div>
-<div class="topmenu"><button style="background:#fff200" onclick="bukaNgacir()">🛵 NGACIRRR - OJEG ONLINE</button><button style="background:#000;color:#fff" onclick="tutupNgacir()">🏪 PASAR ONLINE</button></div></div>
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1>📍 Pasar Harapan Maju ▼</h1>
+    <span id="haloUser" style="background:#fff;color:#000;padding:5px 10px;border-radius:15px;font-size:12px;font-weight:bold">🛒 Pembeli - Rina</span>
+  </div>
+  <img id="fotoHeader" style="display:none;width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-top:6px">
+  <div class="search">🔍 <input id="cariInput" placeholder="Cari beras, fashion, kue..." oninput="cariBarang()"> <span>⚙️</span></div>
+  <div class="topmenu">
+    <button style="background:#fff200" onclick="bukaNgacir()">🛵 NGACIRRR - OJEG ONLINE</button>
+    <button style="background:#000;color:#fff" onclick="tutupNgacir()">🏪 PASAR ONLINE</button>
+  </div>
+</div>
 
+<!-- ===== PASAR ===== -->
 <div id="pasar-asal">
-<div class="banner"><b>🎉 GRATIS LAPAK 3 BULAN! 🎉</b><br>100 Pedagang Pertama - Sampai 31 Maret 2026!<br><button onclick="ambilLapak()">🔥 AMBIL LAPAK GRATIS!</button><br><small id="kuotaText">Sisa kuota: 100 Lapak Gratis!</small></div>
-<div class="hero"><img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800"><div><b style="font-size:22px">Pasar Tradisional</b><br><b style="font-size:26px;color:#ffe600">Harapan Maju</b><br><button onclick="belanjaSekarang()" style="background:#fff;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;margin-top:5px">Belanja Sekarang ></button></div></div>
-<div class="section"><b>📍 Pilih Lokasi:</b><select><option>📍 Semua Jawa Barat</option><option>Sukabumi</option><option>Bogor</option></select><select><option>Pilih Kecamatan - Semua</option><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option></select></div>
-<div class="section" id="areaBlok"><h3>Peta Blok A-O - Kabeh Bisa Diklik!</h3><div class="blok">
-<div style="background:#00c853" onclick="bukaBlok('A','Sembako','Mang Udin','Cicurug')">BLOK A<br>🍚<br>Sembako<br>1 / 50</div>
-<div style="background:#ec407a" onclick="bukaBlok('B','Fashion','Teh Ani','Cibadak')">BLOK B<br>👕<br>Fashion<br>1 / 50</div>
-<div style="background:#ff6a00" onclick="bukaBlok('C','Kue','Kang Asep','Parungkuda')">BLOK C<br>🍰<br>Kue<br>1 / 50</div>
-<div style="background:#43a047" onclick="bukaBlok('D','Sayur','Bu Ijah','Cicurug')">BLOK D<br>🥕<br>Sayur<br>1 / 50</div>
-<div style="background:#1e88e5" onclick="bukaBlok('E','HP & Elektronik','Toko Harapan Maju','Sukabumi')">BLOK E<br>📱<br>HP<br>0 / 50</div>
-<div style="background:#5e35b1" onclick="bukaBlok('F','Jasa & Laundry','Mitra Lokal','Cicurug')">BLOK F<br>🧹<br>Jasa<br>0 / 50</div>
-<div style="background:#00897b" onclick="bukaBlok('G','Kontrakan','Bos Rian','Sukabumi')">BLOK G<br>🏠<br>Kontrakan<br>0 / 50</div>
-<div style="background:#e53935" onclick="bukaBlok('H','Obat & Herbal','Apotek Maju','Cibadak')">BLOK H<br>💊<br>Obat<br>0 / 50</div>
-</div></div>
-<div class="section"><h3>🔥 Barang Hari Ini <button onclick="tambahProduk()" style="background:#00c853;color:#fff;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;float:right">+ TAMBAH PRODUK</button></h3><div id="listBarang"></div></div>
+
+  <div class="banner">
+    <b>🎉 GRATIS LAPAK 3 BULAN! 🎉</b><br>
+    100 Pedagang Pertama - Sampai 31 Maret 2026!<br>
+    <button onclick="ambilLapak()">🔥 AMBIL LAPAK GRATIS!</button><br>
+    <small id="kuotaText">Sisa kuota: 100 Lapak Gratis!</small>
+  </div>
+
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800">
+    <div>
+      <b style="font-size:22px">Pasar Tradisional</b><br>
+      <b style="font-size:26px;color:#ffe600">Harapan Maju</b><br>
+      <button onclick="belanjaSekarang()" style="background:#fff;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;margin-top:5px">Belanja Sekarang ></button>
+    </div>
+  </div>
+
+  <!-- ===== PILIH LOKASI - TOS LENGKAP + RAPIH ===== -->
+  <div class="section">
+    <b>📍 Pilih Lokasi:</b>
+
+    <!-- Kabupaten -->
+    <select id="kabUtama" onchange="gantiKabUtama()">
+      <option value="Sukabumi">📍 Kabupaten Sukabumi - 47 Kecamatan</option>
+      <option value="Bogor">📍 Kabupaten Bogor - 40 Kecamatan</option>
+      <option value="Cianjur">📍 Kabupaten Cianjur - 32 Kecamatan</option>
+      <option value="Bandung">📍 Kabupaten Bandung - 31 Kecamatan</option>
+    </select>
+
+    <!-- Kecamatan - Otomatis robah mun Kabupaten di ganti -->
+    <select id="kecUtama" onchange="gantiKecUtama(this.value)">
+      <option>Pilih Kecamatan - Semua</option>
+    </select>
+
+    <div id="infoLokasiUtama" style="background:#fff;padding:10px;border-radius:10px;font-size:13px;margin-top:6px">
+      📍 Lokasi: Kabupaten Sukabumi - Semua Kecamatan
+    </div>
+  </div>
+
+  <!-- ===== BLOK ===== -->
+  <div class="section" id="areaBlok">
+    <h3>Peta Blok A-O - Kabeh Bisa Diklik!</h3>
+    <div class="blok">
+      <div style="background:#00c853" onclick="bukaBlok('A','Sembako','Mang Udin','Cicurug')">BLOK A<br>🍚<br>Sembako<br>1 / 50</div>
+      <div style="background:#ec407a" onclick="bukaBlok('B','Fashion','Teh Ani','Cibadak')">BLOK B<br>👕<br>Fashion<br>1 / 50</div>
+      <div style="background:#ff6a00" onclick="bukaBlok('C','Kue','Kang Asep','Parungkuda')">BLOK C<br>🍰<br>Kue<br>1 / 50</div>
+      <div style="background:#43a047" onclick="bukaBlok('D','Sayur','Bu Ijah','Cicurug')">BLOK D<br>🥕<br>Sayur<br>1 / 50</div>
+      <div style="background:#1e88e5" onclick="bukaBlok('E','HP & Elektronik','Toko Harapan Maju','Sukabumi')">BLOK E<br>📱<br>HP<br>0 / 50</div>
+      <div style="background:#5e35b1" onclick="bukaBlok('F','Jasa & Laundry','Mitra Lokal','Cicurug')">BLOK F<br>🧹<br>Jasa<br>0 / 50</div>
+      <div style="background:#00897b" onclick="bukaBlok('G','Kontrakan','Bos Rian','Sukabumi')">BLOK G<br>🏠<br>Kontrakan<br>0 / 50</div>
+      <div style="background:#e53935" onclick="bukaBlok('H','Obat & Herbal','Apotek Maju','Cibadak')">BLOK H<br>💊<br>Obat<br>0 / 50</div>
+    </div>
+  </div>
+
+  <!-- ===== BARANG ===== -->
+  <div class="section">
+    <h3>🔥 Barang Hari Ini
+      <button onclick="tambahProduk()" style="background:#00c853;color:#fff;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;float:right">+ TAMBAH PRODUK</button>
+    </h3>
+    <div id="listBarang"></div>
+  </div>
+
 </div>
 
+<!-- ===== NGACIRRR ===== -->
 <div id="halaman-ngacir" style="display:none;max-width:480px;margin:0 auto;padding:12px">
-<div style="background:#fff200;padding:14px;border-radius:14px;text-align:center"><h2 style="margin:0">🛵 NGACIRRR - OJEG ONLINE</h2><p style="font-size:13px">TOKO HARAPAN MAJU • Tunai / QRIS</p><button onclick="tutupNgacir()" style="padding:9px 15px;background:#000;color:#fff;border:none;border-radius:8px;font-weight:bold">⬅️ BALIK KA PASAR</button></div>
-<div style="display:flex;gap:8px;margin:12px 0"><button onclick="showNgacir('penumpang')" style="flex:1;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold">👤 PESEN NGACIRRR</button><button onclick="showNgacir('ojek')" style="flex:1;padding:12px;background:#fff;border:2px solid #000;border-radius:10px;font-weight:bold">🛵 JADI OJEK</button></div>
-<div id="ngacir-penumpang" style="background:#fff;padding:12px;border-radius:12px"><b>👤 Pesen Ojeg</b><br>Jemput: <select id="jemput" onchange="hitungNgacir()"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select>Anter: <select id="tujuan" onchange="hitungNgacir()"><option>Cibadak</option><option>Cicurug</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select><input placeholder="Patokan: Mesjid / Alfamart"><select><option>Anter Jalma</option><option>Anter Barang / COD</option><option>Anter Makanan</option></select><label><input type="radio" name="bayar" value="TUNAI" checked> 💵 TUNAI</label> <label><input type="radio" name="bayar" value="QRIS"> 📱 QRIS</label><div id="hargaNgacir" style="background:#000;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin:8px 0">Harga: Rp 15.000 • Zona 2</div><div style="text-align:center"><a id="linkMap" href="https://maps.google.com/?q=Cicurug+Sukabumi" target="_blank">📍 Buka di Google Map</a></div><button onclick="pesanNgacir()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px">🚀 PESEN AYEUNA!</button><div id="statusPenumpang" style="margin-top:10px;font-size:14px"></div></div>
-<div id="ngacir-ojek" style="display:none;background:#fff;padding:12px;border-radius:12px;margin-top:10px"><b>🛵 Daftar Ojek</b><br><input id="namaOjek" placeholder="Nama Lengkap"><input placeholder="No WA - 08..."><input id="motorOjek" placeholder="Jenis Motor"><input placeholder="Plat Nomor - F 1234 XY"><select><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option></select><button onclick="daftarOjek()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold">DAFTAR JADI OJEK</button><hr><button id="btnOnOff" onclick="toggleOjek()" style="width:100%;padding:13px;background:#ff1744;color:#fff;border:none;border-radius:10px;font-weight:bold">🔴 OFF - Keur Istirahat</button><div id="orderMasuk" style="margin-top:8px"></div><div id="akunOjek" style="background:#e8f5e9;padding:10px;border-radius:8px;font-size:14px;margin-top:8px">💰 Pendapatan: Rp 0<br>Komisi Bos Rian: Rp 0<br>Hutang: Rp 0</div></div>
-<div style="background:#111;color:#fff;padding:12px;border-radius:12px;margin-top:12px"><b>👑 MASTER - BOS RIAN</b><br>Komisi (%): <input id="settingKomisi" type="number" value="10"> Batas Setor (Hari): <input id="settingBatas" type="number" value="7"><button onclick="simpanSetting()" style="width:100%;padding:10px;background:#fff200;border:none;border-radius:8px;font-weight:bold">SIMPAN SETTING</button><div id="laporanMaster" style="background:#222;padding:10px;border-radius:8px;font-size:13px;margin-top:8px">📊 Total Orderan: 0<br>Komisi Masuk: Rp 0<br>Can Setor: Rp 0</div></div>
+  <div style="background:#fff200;padding:14px;border-radius:14px;text-align:center">
+    <h2 style="margin:0">🛵 NGACIRRR - OJEG ONLINE</h2>
+    <p style="font-size:13px">TOKO HARAPAN MAJU • Tunai / QRIS</p>
+    <button onclick="tutupNgacir()" style="padding:9px 15px;background:#000;color:#fff;border:none;border-radius:8px;font-weight:bold">⬅️ BALIK KA PASAR</button>
+  </div>
+  <div style="display:flex;gap:8px;margin:12px 0">
+    <button onclick="showNgacir('penumpang')" style="flex:1;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold">👤 PESEN NGACIRRR</button>
+    <button onclick="showNgacir('ojek')" style="flex:1;padding:12px;background:#fff;border:2px solid #000;border-radius:10px;font-weight:bold">🛵 JADI OJEK</button>
+  </div>
+  <div id="ngacir-penumpang" style="background:#fff;padding:12px;border-radius:12px">
+    <b>👤 Pesen Ojeg</b><br>
+    Jemput:
+    <select id="jemput" onchange="hitungNgacir()"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select>
+    Anter:
+    <select id="tujuan" onchange="hitungNgacir()"><option>Cibadak</option><option>Cicurug</option><option>Parungkuda</option><option>Sukabumi Kota</option><option>Palabuhanratu</option></select>
+    <input placeholder="Patokan: Mesjid / Alfamart">
+    <select><option>Anter Jalma</option><option>Anter Barang / COD</option><option>Anter Makanan</option></select>
+    <label><input type="radio" name="bayar" value="TUNAI" checked> 💵 TUNAI</label>
+    <label><input type="radio" name="bayar" value="QRIS"> 📱 QRIS</label>
+    <div id="hargaNgacir" style="background:#000;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin:8px 0">Harga: Rp 15.000 • Zona 2</div>
+    <div style="text-align:center"><a id="linkMap" href="https://maps.google.com/?q=Cicurug+Sukabumi" target="_blank">📍 Buka di Google Map</a></div>
+    <button onclick="pesanNgacir()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px">🚀 PESEN AYEUNA!</button>
+    <div id="statusPenumpang" style="margin-top:10px;font-size:14px"></div>
+  </div>
+  <div id="ngacir-ojek" style="display:none;background:#fff;padding:12px;border-radius:12px;margin-top:10px">
+    <b>🛵 Daftar Ojek</b><br>
+    <input id="namaOjek" placeholder="Nama Lengkap">
+    <input placeholder="No WA - 08...">
+    <input id="motorOjek" placeholder="Jenis Motor">
+    <input placeholder="Plat Nomor - F 1234 XY">
+    <select><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option></select>
+    <button onclick="daftarOjek()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold">DAFTAR JADI OJEK</button>
+    <hr>
+    <button id="btnOnOff" onclick="toggleOjek()" style="width:100%;padding:13px;background:#ff1744;color:#fff;border:none;border-radius:10px;font-weight:bold">🔴 OFF - Keur Istirahat</button>
+    <div id="orderMasuk" style="margin-top:8px"></div>
+    <div id="akunOjek" style="background:#e8f5e9;padding:10px;border-radius:8px;font-size:14px;margin-top:8px">💰 Pendapatan: Rp 0<br>Komisi Bos Rian: Rp 0<br>Hutang: Rp 0</div>
+  </div>
+  <div style="background:#111;color:#fff;padding:12px;border-radius:12px;margin-top:12px">
+    <b>👑 MASTER - BOS RIAN</b><br>
+    Komisi (%): <input id="settingKomisi" type="number" value="10">
+    Batas Setor (Hari): <input id="settingBatas" type="number" value="7">
+    <button onclick="simpanSetting()" style="width:100%;padding:10px;background:#fff200;border:none;border-radius:8px;font-weight:bold">SIMPAN SETTING</button>
+    <div id="laporanMaster" style="background:#222;padding:10px;border-radius:8px;font-size:13px;margin-top:8px">📊 Total Orderan: 0<br>Komisi Masuk: Rp 0<br>Can Setor: Rp 0</div>
+  </div>
 </div>
 
-<div class="bawah"><button onclick="menuBawah('beranda')">🏠<br>Beranda</button><button onclick="menuBawah('blok')">🏪<br>Blok</button><button onclick="menuBawah('toko')">🏬<br>Toko</button><button onclick="menuBawah('chat')">💬<br>Chat</button><button onclick="menuBawah('akun')">👤<br>Akun</button></div>
+<!-- ===== MENU BAWAH ===== -->
+<div class="bawah">
+  <button onclick="menuBawah('beranda')">🏠<br>Beranda</button>
+  <button onclick="menuBawah('blok')">🏪<br>Blok</button>
+  <button onclick="menuBawah('toko')">🏬<br>Toko</button>
+  <button onclick="menuBawah('chat')">💬<br>Chat</button>
+  <button onclick="menuBawah('akun')">👤<br>Akun</button>
+</div>
 
-<div class="popup" id="popup"><div class="popup-box"><div id="popupIsi"></div><button onclick="tutupPopup()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">TUTUP</button></div></div>
+<!-- ===== POPUP ===== -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <div id="popupIsi"></div>
+    <button onclick="tutupPopup()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">TUTUP</button>
+  </div>
+</div>
 
 <script>
-// ===== DATA LOKASI PEDAGANG - LENGKAP TI CATATAN LUR! =====
-let dataLokasi={
-"Sukabumi":["Cicurug","Cibadak","Parungkuda","Nagrak","Ciambar","Cisaat","Kadudampit","Sukabumi","Sukaraja","Sukalarang","Kebonpedes","Cireunghas","Gunungguruh","Bojonggenteng","Parakansalak","Cidahu","Kalapanunggal","Kabandungan","Caringin","Cicantayan","Cikembar","Cikidang","Cisolok","Cikakak","Bantargadung","Warungkiara","Simpenan","Palabuhanratu","Lengkong","Jampang Tengah","Purabaya","Nyalindung","Gegerbitung","Sagaranten","Jampang Kulon","Kalibunder","Cimanggu","Tegalbuleud","Cidolog","Cidadap","Curugkembar","Ciemas","Ciracap","Surade","Cibitung","Waluran","Pabuaran"],
-"Bogor":["Cigombong","Cijeruk","Caringin","Ciawi","Megamendung","Cisarua","Tamansari","Ciomas","Ciampea","Cibungbulang","Pamijahan","Leuwiliang","Leuwisadeng","Nanggung","Tenjolaya","Dramaga","Rumpin","Jasinga","Cigudeg","Sukajaya","Parungpanjang","Tenjo","Cibinong","Bojonggede","Tajurhalang","Kemang","Rancabungur","Parung","Gunung Sindur","Ciseeng","Sukaraja","Babakan Madang","Citeureup","Cileungsi","Klapanunggal","Gunung Putri","Jonggol","Cariu","Tanjungsari","Sukamakmur"],
-"Cianjur":["Agrabinta","Bojongpicung","Campaka","Campakamulya","Cianjur","Cibinong","Cibeber","Cidaun","Cijati","Cikalongkulon","Cikadu","Cilaku","Cipanas","Ciranjang","Cugenang","Gekbrong","Haurwangi","Kadupandak","Karangtengah","Leles","Mande","Naringgul","Pacet","Pagelaran","Pasirkuda","Sindangbarang","Sukaluyu","Sukanagara","Sukaresmi","Takokak","Tanggeung","Warungkondang"],
-"Bandung":["Arjasari","Baleendah","Banjaran","Bojongsoang","Cangkuang","Cicalengka","Cikancung","Cilengkrang","Cileunyi","Cimaung","Cimenyan","Ciparay","Ciwidey","Dayeuhkolot","Ibun","Katapang","Kertasari","Kutawaringin","Majalaya","Margaasih","Margahayu","Nagreg","Pacet","Pameungpeuk","Pangalengan","Paseh","Pasirjambu","Rancabali","Rancaekek","Solokanjeruk","Soreang"]
+/* ================= DATA LOKASI - LENGKAP TI CATATAN LUR ================= */
+let dataLokasi = {
+  "Sukabumi": ["Cicurug","Cibadak","Parungkuda","Nagrak","Ciambar","Cisaat","Kadudampit","Sukabumi","Sukaraja","Sukalarang","Kebonpedes","Cireunghas","Gunungguruh","Bojonggenteng","Parakansalak","Cidahu","Kalapanunggal","Kabandungan","Caringin","Cicantayan","Cikembar","Cikidang","Cisolok","Cikakak","Bantargadung","Warungkiara","Simpenan","Palabuhanratu","Lengkong","Jampang Tengah","Purabaya","Nyalindung","Gegerbitung","Sagaranten","Jampang Kulon","Kalibunder","Cimanggu","Tegalbuleud","Cidolog","Cidadap","Curugkembar","Ciemas","Ciracap","Surade","Cibitung","Waluran","Pabuaran"],
+  "Bogor": ["Cigombong","Cijeruk","Caringin","Ciawi","Megamendung","Cisarua","Tamansari","Ciomas","Ciampea","Cibungbulang","Pamijahan","Leuwiliang","Leuwisadeng","Nanggung","Tenjolaya","Dramaga","Rumpin","Jasinga","Cigudeg","Sukajaya","Parungpanjang","Tenjo","Cibinong","Bojonggede","Tajurhalang","Kemang","Rancabungur","Parung","Gunung Sindur","Ciseeng","Sukaraja","Babakan Madang","Citeureup","Cileungsi","Klapanunggal","Gunung Putri","Jonggol","Cariu","Tanjungsari","Sukamakmur"],
+  "Cianjur": ["Agrabinta","Bojongpicung","Campaka","Campakamulya","Cianjur","Cibinong","Cibeber","Cidaun","Cijati","Cikalongkulon","Cikadu","Cilaku","Cipanas","Ciranjang","Cugenang","Gekbrong","Haurwangi","Kadupandak","Karangtengah","Leles","Mande","Naringgul","Pacet","Pagelaran","Pasirkuda","Sindangbarang","Sukaluyu","Sukanagara","Sukaresmi","Takokak","Tanggeung","Warungkondang"],
+  "Bandung": ["Arjasari","Baleendah","Banjaran","Bojongsoang","Cangkuang","Cicalengka","Cikancung","Cilengkrang","Cileunyi","Cimaung","Cimenyan","Ciparay","Ciwidey","Dayeuhkolot","Ibun","Katapang","Kertasari","Kutawaringin","Majalaya","Margaasih","Margahayu","Nagreg","Pacet","Pameungpeuk","Pangalengan","Paseh","Pasirjambu","Rancabali","Rancaekek","Solokanjeruk","Soreang"]
 };
-function gantiKabPedagang(){let kab=document.getElementById('kabPedagang').value;let k=document.getElementById('kecPedagang');k.innerHTML="";dataLokasi[kab].forEach(x=>{k.innerHTML+=`<option>${x}</option>`});}
-let passBos="harapan123";let kuota=100;let keranjang=[];let fotoProfil="";let fotoProduk="";
-let dataBarang=[
-{nama:"Beras Premium 5kg",harga:65000,toko:"Mang Udin - Blok A",kat:"Sembako",foto:"https://via.placeholder.com/150"},
-{nama:"Kue Bolu Pisang",harga:15000,toko:"Teh Ani - Blok C",kat:"Kue",foto:"https://via.placeholder.com/150"},
-{nama:"Sayur Segar 1 Iket",harga:10000,toko:"Bu Ijah - Blok D",kat:"Sayur",foto:"https://via.placeholder.com/150"},
-{nama:"Kaos Distro",harga:45000,toko:"Teh Ani - Blok B",kat:"Fashion",foto:"https://via.placeholder.com/150"}];
-function tampilBarang(filter=""){let html="";dataBarang.forEach((b,i)=>{if(b.nama.toLowerCase().includes(filter.toLowerCase())||b.kat.toLowerCase().includes(filter.toLowerCase())){html+=`<div class="barang"><img src="${b.foto}"><div style="flex:1"><b>${b.nama}</b><br><small>${b.toko}</small><br><b style="color:#d50000">Rp ${b.harga.toLocaleString('id-ID')}</b></div><button onclick="beliBarang(${i})" style="background:#00c853;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:bold">+ BELI</button></div>`}});document.getElementById('listBarang').innerHTML=html||"Barang teu kapanggih!";}
-function cariBarang(){tampilBarang(document.getElementById('cariInput').value);}
-function beliBarang(i){keranjang.push(dataBarang[i]);alert("✅ "+dataBarang[i].nama+" masuk keranjang! Total: "+keranjang.length);}
-function pilihPeran(p){if(p=='bos'){document.getElementById('boxBos').style.display='block';document.getElementById('infoPeran').innerText="Bos wajib password! Penjual + Pembeli teu pake password!";}if(p=='penjual'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🏬 Penjual - Mang Udin";}if(p=='pembeli'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🛒 Pembeli - Rina";}}
-function cekBos(){if(document.getElementById('passBos').value==passBos){alert("Wilujeng Sumping Bos Rian!");document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="👑 Bos - Rian";}else{alert("Password Salah!");}}
-function lupaPass(){document.getElementById('boxLupa').style.display='block';}
-function resetPass(){if(document.getElementById('jawabLupa').value.toLowerCase().includes("harapan")){passBos="harapan123";alert("Password di-reset jadi: harapan123");document.getElementById('boxLupa').style.display='none';}else{alert("Jawaban Salah!");}}
-function bukaPopup(html){document.getElementById('popupIsi').innerHTML=html;document.getElementById('popup').style.display='flex';}
-function tutupPopup(){document.getElementById('popup').style.display='none';}
-function previewProfil(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{fotoProfil=e.target.result;document.getElementById('prevProfil').src=fotoProfil;document.getElementById('fotoHeader').src=fotoProfil;document.getElementById('fotoHeader').style.display='block';};r.readAsDataURL(f);}
-function previewProduk(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{fotoProduk=e.target.result;document.getElementById('prevProduk').src=fotoProduk;};r.readAsDataURL(f);}
-// ===== AMBIL LAPAK - TOS AYA LOKASI PEDAGANG + PRODUK + HARGA! =====
-function ambilLapak(){fotoProduk="";bukaPopup(`<h3>🔥 AMBIL LAPAK GRATIS!</h3><p>Sisa kuota: <b>${kuota} Lapak</b> • Gratis 3 Bulan!</p>
-<div style="text-align:center"><img id="prevProfil" class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><br><b>📸 FOTO PROFIL / FOTO TOKO</b><br><input type="file" accept="image/*" onchange="previewProfil(this)" style="border:1px dashed #ff6a00;background:#fff7ed"></div>
-Nama Toko:<input id="namaTokoBaru" placeholder="Ngaran Toko Anjeun">Nama Pamilik:<input id="namaPamilik" placeholder="Ngaran Anjeun">No WA:<input placeholder="08...">
-<div class="box-lokasi"><h3 style="margin:0">📍 LOKASI LAPAK / TOKO ANJEUN - KHUSUS PEDAGANG</h3><p style="font-size:13px;margin:4px 0">Pilih Kabupaten, terus Kecamatan na otomatis robah!</p>
-<b style="font-size:13px">Kabupaten:</b><select id="kabPedagang" onchange="gantiKabPedagang()"><option value="Sukabumi">📍 Kabupaten Sukabumi - 47 Kecamatan</option><option value="Bogor">📍 Kabupaten Bogor - 40 Kecamatan</option><option value="Cianjur">📍 Kabupaten Cianjur - 32 Kecamatan</option><option value="Bandung">📍 Kabupaten Bandung - 31 Kecamatan</option></select>
-<b style="font-size:13px">Kecamatan:</b><select id="kecPedagang"><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option></select>
-<input id="alamatLengkap" placeholder="Alamat Lengkap: Kp. / Jl. / RT RW...">
-</div>
-Pilih Blok:<select id="blokBaru"><option>Blok A - Sembako</option><option>Blok B - Fashion</option><option>Blok C - Kue</option><option>Blok D - Sayur</option><option>Blok E - HP</option><option>Blok F - Jasa</option></select>
-<div class="box-produk"><h3 style="margin:0">📦 TAMBAH PRODUK PERTAMA!</h3><div style="text-align:center"><img id="prevProduk" style="width:100%;height:150px;object-fit:cover;border-radius:10px;background:#eee" src="https://via.placeholder.com/400x200"><br><b>📸 UPLOAD FOTO PRODUK</b><br><input type="file" accept="image/*" onchange="previewProduk(this)" style="border:1px dashed #00c853;background:#fff"></div>Nama Produk:<input id="namaProdukLapak" placeholder="Conto: Beras Premium 5kg"><b>💰 HARGA BARANG (Rp):</b><input id="hargaProdukLapak" type="number" placeholder="65000" style="border:2px solid #00c853;font-weight:bold;font-size:16px">Kategori:<select id="katProdukLapak"><option>Sembako</option><option>Fashion</option><option>Kue</option><option>Sayur</option><option>HP</option><option>Jasa</option></select><button onclick="tambahProdukLagi()" style="width:100%;padding:11px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px">➕ + TAMBAH PRODUK LAGI</button><div id="listProdukLapak" style="font-size:13px;margin-top:6px"></div></div>
-<button onclick="konfirmasiLapak()" style="width:100%;padding:13px;background:#ff6a00;color:#fff;border:none;border-radius:10px;font-weight:bold">✅ DAFTAR LAPAK GRATIS + SIMPAN PRODUK!</button>`);gantiKabPedagang();}
-function tambahProdukLagi(){let n=document.getElementById('namaProdukLapak').value;let h=parseInt(document.getElementById('hargaProdukLapak').value)||0;let blok=document.getElementById('blokBaru').value;let kab=document.getElementById('kabPedagang').value;let kec=document.getElementById('kecPedagang').value;if(!n||!h){alert("Isi heula Nama Produk + Harga!");return;}dataBarang.unshift({nama:n,harga:h,toko:(document.getElementById('namaTokoBaru').value||"Toko Baru")+" - "+blok+" • "+kec+", "+kab,kat:document.getElementById('katProdukLapak').value,foto:fotoProduk||"https://via.placeholder.com/150"});document.getElementById('listProdukLapak').innerHTML+="✅ "+n+" - Rp "+h.toLocaleString('id-ID')+" - "+kec+", "+kab+"<br>";document.getElementById('namaProdukLapak').value="";document.getElementById('hargaProdukLapak').value="";fotoProduk="";document.getElementById('prevProduk').src="https://via.placeholder.com/400x200";tampilBarang();}
-function konfirmasiLapak(){let n=document.getElementById('namaTokoBaru').value||"Toko Baru";let np=document.getElementById('namaProdukLapak').value;let hp=parseInt(document.getElementById('hargaProdukLapak').value)||0;let blok=document.getElementById('blokBaru').value;let kab=document.getElementById('kabPedagang')?document.getElementById('kabPedagang').value:"Sukabumi";let kec=document.getElementById('kecPedagang')?document.getElementById('kecPedagang').value:"Cicurug";let alamat=document.getElementById('alamatLengkap')?document.getElementById('alamatLengkap').value:"";if(np&&hp){dataBarang.unshift({nama:np,harga:hp,toko:n+" - "+blok+" • "+kec+", "+kab,kat:document.getElementById('katProdukLapak').value,foto:fotoProduk||"https://via.placeholder.com/150"});}kuota--;document.getElementById('kuotaText').innerText="Sisa kuota: "+kuota+" Lapak Gratis!";tampilBarang();tutupPopup();alert("🎉 Toko '"+n+"' tos daftar!\n📍 Lokasi Lapak: "+kec+", Kabupaten "+kab+"\n"+alamat+"\nProduk + Harga tos kasimpen, langsung muncul di Barang Hari Ini!");}
-function tambahProduk(){fotoProduk="";bukaPopup(`<h3>📦 TAMBAH PRODUK BARU</h3><div style="text-align:center"><img id="prevProduk" style="width:100%;height:160px;object-fit:cover;border-radius:10px;background:#eee" src="https://via.placeholder.com/400x200"><br><b>📸 FOTO PRODUK</b><br><input type="file" accept="image/*" onchange="previewProduk(this)" style="border:1px dashed #00c853;background:#f0fff4"></div>Nama Produk:<input id="namaProdukBaru" placeholder="Conto: Beras Premium 5kg"><b>💰 HARGA BARANG (Rp):</b><input id="hargaProdukBaru" type="number" placeholder="65000" style="border:2px solid #00c853;font-weight:bold;font-size:16px">Kategori:<select id="katProdukBaru"><option>Sembako</option><option>Fashion</option><option>Kue</option><option>Sayur</option><option>HP</option><option>Jasa</option></select>Blok:<select id="blokProdukBaru"><option>Blok A</option><option>Blok B</option><option>Blok C</option><option>Blok D</option><option>Blok E</option><option>Blok F</option></select><button onclick="simpanProduk()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">✅ SIMPAN PRODUK!</button>`);}
-function simpanProduk(){let n=document.getElementById('namaProdukBaru').value;let h=parseInt(document.getElementById('hargaProdukBaru').value)||0;if(!n||!h){alert("Isi heula Nama + Harga!");return;}dataBarang.unshift({nama:n,harga:h,toko:document.getElementById('haloUser').innerText+" - "+document.getElementById('blokProdukBaru').value,kat:document.getElementById('katProdukBaru').value,foto:fotoProduk||"https://via.placeholder.com/150"});tampilBarang();tutupPopup();alert("🎉 Produk '"+n+"' - Rp "+h.toLocaleString('id-ID')+" tos ditambahkeun!");}
-function bukaBlok(kode,nama,pemilik,lokasi){let barang=dataBarang.filter(b=>b.toko.includes("Blok "+kode));let h="";if(barang.length==0)h="<p>Can aya barang, enggal nyusul!</p>";barang.forEach(b=>{h+=`<div class="barang"><img src="${b.foto}"><div style="flex:1"><b>${b.nama}</b><br><small>${b.toko}</small><br><b style="color:#d50000">Rp ${b.harga.toLocaleString('id-ID')}</b></div><button onclick="alert('Masuk keranjang: ${b.nama}')" style="background:#00c853;color:#fff;border:none;padding:8px 12px;border-radius:8px">+ BELI</button></div>`});bukaPopup(`<h3>🏪 BLOK ${kode} - ${nama}</h3><p>👤 ${pemilik} • 📍 ${lokasi}</p>${h}<button onclick="ambilLapak()" style="width:100%;padding:12px;background:#fff200;border:none;border-radius:10px;font-weight:bold;margin-top:8px">🔥 BUKA LAPAK DI BLOK ${kode} - GRATIS!</button>`);}
-function belanjaSekarang(){document.getElementById('listBarang').scrollIntoView({behavior:'smooth'});}
-function menuBawah(m){if(m=='beranda'){tutupNgacir();window.scrollTo({top:0,behavior:'smooth'});}if(m=='blok'){tutupNgacir();document.getElementById('areaBlok').scrollIntoView({behavior:'smooth'});}if(m=='toko'){bukaPopup(`<h3>🏬 Toko Saya</h3><div style="text-align:center"><img class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><p>${document.getElementById('haloUser').innerText}</p></div><p>📦 Keranjang: ${keranjang.length} barang<br>📦 Total Produk: ${dataBarang.length}</p><button onclick="tambahProduk()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">📸 + UPLOAD PRODUK BARU + HARGA</button><button onclick="ambilLapak()" style="width:100%;padding:12px;background:#fff200;border:none;border-radius:10px;font-weight:bold;margin-top:6px">+ BUKA LAPAK BARU - GRATIS!</button>`);}if(m=='chat'){bukaPopup(`<h3>💬 Chat</h3><div style="background:#f0f0f0;padding:10px;border-radius:10px;margin:8px 0">Mang Udin: Mangga, beras na ready! 🙏</div><input placeholder="Ketik pesan..."><button onclick="alert('Pesan terkirim!')" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">KIRIM CHAT</button>`);}if(m=='akun'){bukaPopup(`<h3>👤 Akun Saya</h3><div style="text-align:center"><img class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><p>${document.getElementById('haloUser').innerText}</p></div><p>📍 Cicurug, Sukabumi<br>⭐ Rating: 4.9 • 120 Transaksi</p><button onclick="tambahProduk()" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">📦 TAMBAH PRODUK + HARGA</button><button onclick="location.reload()" style="width:100%;padding:12px;background:#ff1744;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px">🚪 LOGOUT / GANTI PERAN</button>`);}}
-function bukaNgacir(){document.getElementById('pasar-asal').style.display='none';document.getElementById('halaman-ngacir').style.display='block';window.scrollTo(0,0);}
-function tutupNgacir(){document.getElementById('halaman-ngacir').style.display='none';document.getElementById('pasar-asal').style.display='block';window.scrollTo(0,0);}
-let komisiPersen=10,batasSetor=7,totalOrder=0,totalKomisi=0,hutangTotal=0;
-let zonaHarga={"Cicurug-Cibadak":15000,"Cibadak-Cicurug":15000,"Cicurug-Parungkuda":15000,"Parungkuda-Cicurug":15000,"Cicurug-Sukabumi Kota":35000,"Sukabumi Kota-Cicurug":35000,"Cicurug-Palabuhanratu":50000,"Palabuhanratu-Cicurug":50000};
-function showNgacir(t){document.getElementById('ngacir-penumpang').style.display=t=='penumpang'?'block':'none';document.getElementById('ngacir-ojek').style.display=t=='ojek'?'block':'none';}
-function hitungNgacir(){let j=document.getElementById('jemput').value,t=document.getElementById('tujuan').value;let h=zonaHarga[j+"-"+t]||10000;document.getElementById('hargaNgacir').innerText="Harga: Rp "+h.toLocaleString('id-ID');document.getElementById('linkMap').href="https://maps.google.com/?q="+encodeURIComponent(j+" "+t+" Sukabumi");}
-function pesanNgacir(){let b=document.querySelector('input[name="bayar"]:checked').value;totalOrder++;document.getElementById('statusPenumpang').innerHTML="📩 ORDERAN MASUK! "+document.getElementById('hargaNgacir').innerText+" • "+b+"<br><button onclick='terimaOrder()' style='padding:8px;background:#00c853;color:#fff;border:none;border-radius:8px'>Ojek: TERIMA</button>";}
-function terimaOrder(){document.getElementById('statusPenumpang').innerHTML="🛵 SEDANG DALAM PERJALANAN!<br><button onclick='selesaiOrder()' style='padding:8px;background:#000;color:#fff;border:none;border-radius:8px'>✅ SELESAI ORDERAN</button>";document.getElementById('orderMasuk').innerHTML="📩 ORDERAN MASUK! DITERIMA!";}
-function selesaiOrder(){let h=15000;let k=Math.round(h*komisiPersen/100);let b=document.querySelector('input[name="bayar"]:checked').value;if(b=="TUNAI")hutangTotal+=k;else totalKomisi+=k;document.getElementById('statusPenumpang').innerHTML="✅ SELESAI! Bayar: "+b+" Rp "+h+"<br>Ojek: Rp "+(h-k)+" • Komisi Bos: Rp "+k;document.getElementById('akunOjek').innerHTML="💰 Pendapatan: Rp "+h+"<br>Komisi: Rp "+k+"<br>Hutang: Rp "+hutangTotal;document.getElementById('laporanMaster').innerHTML="📊 Orderan: "+totalOrder+"<br>Komisi Masuk: Rp "+totalKomisi+"<br>Can Setor: Rp "+hutangTotal;}
-function daftarOjek(){alert("Alhamdulillah "+(document.getElementById('namaOjek').value||"Mang Ojek")+" tos daftar!");}
-function toggleOjek(){let b=document.getElementById('btnOnOff');if(b.innerText.includes("OFF")){b.innerText="🟢 ON - Siap Narik!";b.style.background="#00c853";}else{b.innerText="🔴 OFF - Keur Istirahat";b.style.background="#ff1744";}}
-function simpanSetting(){komisiPersen=parseInt(document.getElementById('settingKomisi').value)||10;batasSetor=parseInt(document.getElementById('settingBatas').value)||7;alert("Disimpan! Komisi "+komisiPersen+"%");}
-tampilBarang();hitungNgacir();
+
+/* ===== LOKASI UTAMA - Di Halaman Depan ===== */
+function gantiKabUtama(){
+  let kab = document.getElementById('kabUtama').value;
+  let k = document.getElementById('kecUtama');
+  k.innerHTML = "<option>Pilih Kecamatan - Semua</option>";
+  dataLokasi[kab].forEach(x => { k.innerHTML += `<option>${x}</option>`; });
+  document.getElementById('infoLokasiUtama').innerHTML = `📍 Lokasi: Kabupaten ${kab} - ${dataLokasi[kab].length} Kecamatan`;
+}
+function gantiKecUtama(v){
+  let kab = document.getElementById('kabUtama').value;
+  if(v.includes("Semua")){
+    document.getElementById('infoLokasiUtama').innerHTML = `📍 Lokasi: Kabupaten ${kab} - Semua Kecamatan`;
+  } else {
+    document.getElementById('infoLokasiUtama').innerHTML = `📍 Lokasi: Kabupaten ${kab} - Kecamatan ${v}<br>🏪 Pedagang di ${v} ditampilkeun!`;
+  }
+}
+
+/* ===== LOKASI PEDAGANG - Di Jero AMBIL LAPAK ===== */
+function gantiKabPedagang(){
+  let kab = document.getElementById('kabPedagang').value;
+  let k = document.getElementById('kecPedagang');
+  k.innerHTML = "";
+  dataLokasi[kab].forEach(x => { k.innerHTML += `<option>${x}</option>`; });
+}
+
+/* ===== DATA AWAL ===== */
+let passBos = "harapan123";
+let kuota = 100;
+let keranjang = [];
+let fotoProfil = "";
+let fotoProduk = "";
+
+let dataBarang = [
+  {nama:"Beras Premium 5kg", harga:65000, toko:"Mang Udin - Blok A", kat:"Sembako", foto:"https://via.placeholder.com/150"},
+  {nama:"Kue Bolu Pisang", harga:15000, toko:"Teh Ani - Blok C", kat:"Kue", foto:"https://via.placeholder.com/150"},
+  {nama:"Sayur Segar 1 Iket", harga:10000, toko:"Bu Ijah - Blok D", kat:"Sayur", foto:"https://via.placeholder.com/150"},
+  {nama:"Kaos Distro", harga:45000, toko:"Teh Ani - Blok B", kat:"Fashion", foto:"https://via.placeholder.com/150"}
+];
+
+/* ===== BARANG ===== */
+function tampilBarang(filter=""){
+  let html = "";
+  dataBarang.forEach((b,i) => {
+    if(b.nama.toLowerCase().includes(filter.toLowerCase()) || b.kat.toLowerCase().includes(filter.toLowerCase())){
+      html += `<div class="barang"><img src="${b.foto}"><div style="flex:1"><b>${b.nama}</b><br><small>${b.toko}</small><br><b style="color:#d50000">Rp ${b.harga.toLocaleString('id-ID')}</b></div><button onclick="beliBarang(${i})" style="background:#00c853;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:bold">+ BELI</button></div>`;
+    }
+  });
+  document.getElementById('listBarang').innerHTML = html || "Barang teu kapanggih!";
+}
+function cariBarang(){ tampilBarang(document.getElementById('cariInput').value); }
+function beliBarang(i){ keranjang.push(dataBarang[i]); alert("✅ " + dataBarang[i].nama + " masuk keranjang! Total: " + keranjang.length); }
+
+/* ===== LOGIN ===== */
+function pilihPeran(p){
+  if(p=='bos'){ document.getElementById('boxBos').style.display='block'; document.getElementById('infoPeran').innerText="Bos wajib password! Penjual + Pembeli teu pake password!"; }
+  if(p=='penjual'){ document.getElementById('login').style.display='none'; document.getElementById('haloUser').innerText="🏬 Penjual - Mang Udin"; }
+  if(p=='pembeli'){ document.getElementById('login').style.display='none'; document.getElementById('haloUser').innerText="🛒 Pembeli - Rina"; }
+}
+function cekBos(){
+  if(document.getElementById('passBos').value==passBos){ alert("Wilujeng Sumping Bos Rian!"); document.getElementById('login').style.display='none'; document.getElementById('haloUser').innerText="👑 Bos - Rian"; }
+  else{ alert("Password Salah!"); }
+}
+function lupaPass(){ document.getElementById('boxLupa').style.display='block'; }
+function resetPass(){
+  if(document.getElementById('jawabLupa').value.toLowerCase().includes("harapan")){ passBos="harapan123"; alert("Password di-reset jadi: harapan123"); document.getElementById('boxLupa').style.display='none'; }
+  else{ alert("Jawaban Salah!"); }
+}
+
+/* ===== POPUP ===== */
+function bukaPopup(html){ document.getElementById('popupIsi').innerHTML=html; document.getElementById('popup').style.display='flex'; }
+function tutupPopup(){ document.getElementById('popup').style.display='none'; }
+
+/* ===== FOTO ===== */
+function previewProfil(input){
+  let f = input.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = e => { fotoProfil = e.target.result; document.getElementById('prevProfil').src = fotoProfil; document.getElementById('fotoHeader').src = fotoProfil; document.getElementById('fotoHeader').style.display='block'; };
+  r.readAsDataURL(f);
+}
+function previewProduk(input){
+  let f = input.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = e => { fotoProduk = e.target.result; document.getElementById('prevProduk').src = fotoProduk; };
+  r.readAsDataURL(f);
+}
+
+/* ===== AMBIL LAPAK - FOTO + LOKASI PEDAGANG + PRODUK + HARGA ===== */
+function ambilLapak(){
+  fotoProduk = "";
+  bukaPopup(`
+    <h3>🔥 AMBIL LAPAK GRATIS!</h3>
+    <p>Sisa kuota: <b>${kuota} Lapak</b> • Gratis 3 Bulan!</p>
+
+    <div style="text-align:center">
+      <img id="prevProfil" class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><br>
+      <b>📸 FOTO PROFIL / FOTO TOKO</b><br>
+      <input type="file" accept="image/*" onchange="previewProfil(this)" style="border:1px dashed #ff6a00;background:#fff7ed">
+    </div>
+
+    Nama Toko:<input id="namaTokoBaru" placeholder="Ngaran Toko Anjeun">
+    Nama Pamilik:<input id="namaPamilik" placeholder="Ngaran Anjeun">
+    No WA:<input placeholder="08...">
+
+    <div class="box-lokasi">
+      <h3 style="margin:0">📍 LOKASI LAPAK / TOKO ANJEUN - KHUSUS PEDAGANG</h3>
+      <p style="font-size:13px;margin:4px 0">Pilih Kabupaten, terus Kecamatan na otomatis robah!</p>
+      <b style="font-size:13px">Kabupaten:</b>
+      <select id="kabPedagang" onchange="gantiKabPedagang()">
+        <option value="Sukabumi">📍 Kabupaten Sukabumi - 47 Kecamatan</option>
+        <option value="Bogor">📍 Kabupaten Bogor - 40 Kecamatan</option>
+        <option value="Cianjur">📍 Kabupaten Cianjur - 32 Kecamatan</option>
+        <option value="Bandung">📍 Kabupaten Bandung - 31 Kecamatan</option>
+      </select>
+      <b style="font-size:13px">Kecamatan:</b>
+      <select id="kecPedagang"><option>Cicurug</option></select>
+      <input id="alamatLengkap" placeholder="Alamat Lengkap: Kp. / Jl. / RT RW...">
+    </div>
+
+    Pilih Blok:
+    <select id="blokBaru"><option>Blok A - Sembako</option><option>Blok B - Fashion</option><option>Blok C - Kue</option><option>Blok D - Sayur</option><option>Blok E - HP</option><option>Blok F - Jasa</option></select>
+
+    <div class="box-produk">
+      <h3 style="margin:0">📦 TAMBAH PRODUK PERTAMA!</h3>
+      <div style="text-align:center">
+        <img id="prevProduk" style="width:100%;height:150px;object-fit:cover;border-radius:10px;background:#eee" src="https://via.placeholder.com/400x200"><br>
+        <b>📸 UPLOAD FOTO PRODUK</b><br>
+        <input type="file" accept="image/*" onchange="previewProduk(this)" style="border:1px dashed #00c853;background:#fff">
+      </div>
+      Nama Produk:<input id="namaProdukLapak" placeholder="Conto: Beras Premium 5kg">
+      <b>💰 HARGA BARANG (Rp):</b>
+      <input id="hargaProdukLapak" type="number" placeholder="65000" style="border:2px solid #00c853;font-weight:bold;font-size:16px">
+      Kategori:<select id="katProdukLapak"><option>Sembako</option><option>Fashion</option><option>Kue</option><option>Sayur</option><option>HP</option><option>Jasa</option></select>
+      <button onclick="tambahProdukLagi()" style="width:100%;padding:11px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px">➕ + TAMBAH PRODUK LAGI</button>
+      <div id="listProdukLapak" style="font-size:13px;margin-top:6px"></div>
+    </div>
+
+    <button onclick="konfirmasiLapak()" style="width:100%;padding:13px;background:#ff6a00;color:#fff;border:none;border-radius:10px;font-weight:bold">✅ DAFTAR LAPAK GRATIS + SIMPAN PRODUK!</button>
+  `);
+  gantiKabPedagang();
+}
+
+function tambahProdukLagi(){
+  let n = document.getElementById('namaProdukLapak').value;
+  let h = parseInt(document.getElementById('hargaProdukLapak').value) || 0;
+  let blok = document.getElementById('blokBaru').value;
+  let kab = document.getElementById('kabPedagang').value;
+  let kec = document.getElementById('kecPedagang').value;
+  if(!n || !h){ alert("Isi heula Nama Produk + Harga!"); return; }
+  dataBarang.unshift({nama:n, harga:h, toko:(document.getElementById('namaTokoBaru').value||"Toko Baru")+" - "+blok+" • "+kec+", "+kab, kat:document.getElementById('katProdukLapak').value, foto:fotoProduk||"https://via.placeholder.com/150"});
+  document.getElementById('listProdukLapak').innerHTML += "✅ " + n + " - Rp " + h.toLocaleString('id-ID') + " - " + kec + ", " + kab + "<br>";
+  document.getElementById('namaProdukLapak').value = "";
+  document.getElementById('hargaProdukLapak').value = "";
+  fotoProduk = "";
+  document.getElementById('prevProduk').src = "https://via.placeholder.com/400x200";
+  tampilBarang();
+}
+
+function konfirmasiLapak(){
+  let n = document.getElementById('namaTokoBaru').value || "Toko Baru";
+  let np = document.getElementById('namaProdukLapak').value;
+  let hp = parseInt(document.getElementById('hargaProdukLapak').value) || 0;
+  let blok = document.getElementById('blokBaru').value;
+  let kab = document.getElementById('kabPedagang') ? document.getElementById('kabPedagang').value : "Sukabumi";
+  let kec = document.getElementById('kecPedagang') ? document.getElementById('kecPedagang').value : "Cicurug";
+  let alamat = document.getElementById('alamatLengkap') ? document.getElementById('alamatLengkap').value : "";
+  if(np && hp){
+    dataBarang.unshift({nama:np, harga:hp, toko:n+" - "+blok+" • "+kec+", "+kab, kat:document.getElementById('katProdukLapak').value, foto:fotoProduk||"https://via.placeholder.com/150"});
+  }
+  kuota--;
+  document.getElementById('kuotaText').innerText = "Sisa kuota: " + kuota + " Lapak Gratis!";
+  tampilBarang(); tutupPopup();
+  alert("🎉 Toko '" + n + "' tos daftar!\n📍 Lokasi Lapak: " + kec + ", Kabupaten " + kab + "\n" + alamat + "\nProduk + Harga tos kasimpen!");
+}
+
+/* ===== TAMBAH PRODUK BIASA ===== */
+function tambahProduk(){
+  fotoProduk = "";
+  bukaPopup(`
+    <h3>📦 TAMBAH PRODUK BARU</h3>
+    <div style="text-align:center">
+      <img id="prevProduk" style="width:100%;height:160px;object-fit:cover;border-radius:10px;background:#eee" src="https://via.placeholder.com/400x200"><br>
+      <b>📸 FOTO PRODUK</b><br>
+      <input type="file" accept="image/*" onchange="previewProduk(this)" style="border:1px dashed #00c853;background:#f0fff4">
+    </div>
+    Nama Produk:<input id="namaProdukBaru" placeholder="Conto: Beras Premium 5kg">
+    <b>💰 HARGA BARANG (Rp):</b>
+    <input id="hargaProdukBaru" type="number" placeholder="65000" style="border:2px solid #00c853;font-weight:bold;font-size:16px">
+    Kategori:<select id="katProdukBaru"><option>Sembako</option><option>Fashion</option><option>Kue</option><option>Sayur</option><option>HP</option><option>Jasa</option></select>
+    Blok:<select id="blokProdukBaru"><option>Blok A</option><option>Blok B</option><option>Blok C</option><option>Blok D</option><option>Blok E</option><option>Blok F</option></select>
+    <button onclick="simpanProduk()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">✅ SIMPAN PRODUK!</button>
+  `);
+}
+function simpanProduk(){
+  let n = document.getElementById('namaProdukBaru').value;
+  let h = parseInt(document.getElementById('hargaProdukBaru').value) || 0;
+  if(!n || !h){ alert("Isi heula Nama + Harga!"); return; }
+  dataBarang.unshift({nama:n, harga:h, toko:document.getElementById('haloUser').innerText+" - "+document.getElementById('blokProdukBaru').value, kat:document.getElementById('katProdukBaru').value, foto:fotoProduk||"https://via.placeholder.com/150"});
+  tampilBarang(); tutupPopup();
+  alert("🎉 Produk '" + n + "' - Rp " + h.toLocaleString('id-ID') + " tos ditambahkeun!");
+}
+
+/* ===== BLOK + MENU ===== */
+function bukaBlok(kode,nama,pemilik,lokasi){
+  let barang = dataBarang.filter(b => b.toko.includes("Blok "+kode));
+  let h = "";
+  if(barang.length==0) h = "<p>Can aya barang, enggal nyusul!</p>";
+  barang.forEach(b => { h += `<div class="barang"><img src="${b.foto}"><div style="flex:1"><b>${b.nama}</b><br><small>${b.toko}</small><br><b style="color:#d50000">Rp ${b.harga.toLocaleString('id-ID')}</b></div><button onclick="alert('Masuk keranjang: ${b.nama}')" style="background:#00c853;color:#fff;border:none;padding:8px 12px;border-radius:8px">+ BELI</button></div>`; });
+  bukaPopup(`<h3>🏪 BLOK ${kode} - ${nama}</h3><p>👤 ${pemilik} • 📍 ${lokasi}</p>${h}<button onclick="ambilLapak()" style="width:100%;padding:12px;background:#fff200;border:none;border-radius:10px;font-weight:bold;margin-top:8px">🔥 BUKA LAPAK DI BLOK ${kode} - GRATIS!</button>`);
+}
+function belanjaSekarang(){ document.getElementById('listBarang').scrollIntoView({behavior:'smooth'}); }
+function menuBawah(m){
+  if(m=='beranda'){ tutupNgacir(); window.scrollTo({top:0,behavior:'smooth'}); }
+  if(m=='blok'){ tutupNgacir(); document.getElementById('areaBlok').scrollIntoView({behavior:'smooth'}); }
+  if(m=='toko'){ bukaPopup(`<h3>🏬 Toko Saya</h3><div style="text-align:center"><img class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><p>${document.getElementById('haloUser').innerText}</p></div><p>📦 Keranjang: ${keranjang.length} barang<br>📦 Total Produk: ${dataBarang.length}</p><button onclick="tambahProduk()" style="width:100%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">📸 + UPLOAD PRODUK BARU + HARGA</button><button onclick="ambilLapak()" style="width:100%;padding:12px;background:#fff200;border:none;border-radius:10px;font-weight:bold;margin-top:6px">+ BUKA LAPAK BARU - GRATIS!</button>`); }
+  if(m=='chat'){ bukaPopup(`<h3>💬 Chat</h3><div style="background:#f0f0f0;padding:10px;border-radius:10px;margin:8px 0">Mang Udin: Mangga, beras na ready! 🙏</div><input placeholder="Ketik pesan..."><button onclick="alert('Pesan terkirim!')" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">KIRIM CHAT</button>`); }
+  if(m=='akun'){ bukaPopup(`<h3>👤 Akun Saya</h3><div style="text-align:center"><img class="foto-profil" src="${fotoProfil||'https://via.placeholder.com/150'}"><p>${document.getElementById('haloUser').innerText}</p></div><p>📍 Cicurug, Sukabumi<br>⭐ Rating: 4.9 • 120 Transaksi</p><button onclick="tambahProduk()" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:10px;font-weight:bold">📦 TAMBAH PRODUK + HARGA</button><button onclick="location.reload()" style="width:100%;padding:12px;background:#ff1744;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px">🚪 LOGOUT / GANTI PERAN</button>`); }
+}
+
+/* ===== NGACIRRR ===== */
+function bukaNgacir(){ document.getElementById('pasar-asal').style.display='none'; document.getElementById('halaman-ngacir').style.display='block'; window.scrollTo(0,0); }
+function tutupNgacir(){ document.getElementById('halaman-ngacir').style.display='none'; document.getElementById('pasar-asal').style.display='block'; window.scrollTo(0,0); }
+let komisiPersen = 10, batasSetor = 7, totalOrder = 0, totalKomisi = 0, hutangTotal = 0;
+let zonaHarga = {"Cicurug-Cibadak":15000,"Cibadak-Cicurug":15000,"Cicurug-Parungkuda":15000,"Parungkuda-Cicurug":15000,"Cicurug-Sukabumi Kota":35000,"Sukabumi Kota-Cicurug":35000,"Cicurug-Palabuhanratu":50000,"Palabuhanratu-Cicurug":50000};
+function showNgacir(t){ document.getElementById('ngacir-penumpang').style.display = t=='penumpang' ? 'block' : 'none'; document.getElementById('ngacir-ojek').style.display = t=='ojek' ? 'block' : 'none'; }
+function hitungNgacir(){
+  let j = document.getElementById('jemput').value, t = document.getElementById('tujuan').value;
+  let h = zonaHarga[j+"-"+t] || 10000;
+  document.getElementById('hargaNgacir').innerText = "Harga: Rp " + h.toLocaleString('id-ID');
+  document.getElementById('linkMap').href = "https://maps.google.com/?q=" + encodeURIComponent(j+" "+t+" Sukabumi");
+}
+function pesanNgacir(){
+  let b = document.querySelector('input[name="bayar"]:checked').value;
+  totalOrder++;
+  document.getElementById('statusPenumpang').innerHTML = "📩 ORDERAN MASUK! " + document.getElementById('hargaNgacir').innerText + " • " + b + "<br><button onclick='terimaOrder()' style='padding:8px;background:#00c853;color:#fff;border:none;border-radius:8px'>Ojek: TERIMA</button>";
+}
+function terimaOrder(){
+  document.getElementById('statusPenumpang').innerHTML = "🛵 SEDANG DALAM PERJALANAN!<br><button onclick='selesaiOrder()' style='padding:8px;background:#000;color:#fff;border:none;border-radius:8px'>✅ SELESAI ORDERAN</button>";
+  document.getElementById('orderMasuk').innerHTML = "📩 ORDERAN MASUK! DITERIMA!";
+}
+function selesaiOrder(){
+  let h = 15000;
+  let k = Math.round(h * komisiPersen / 100);
+  let b = document.querySelector('input[name="bayar"]:checked').value;
+  if(b=="TUNAI") hutangTotal += k; else totalKomisi += k;
+  document.getElementById('statusPenumpang').innerHTML = "✅ SELESAI! Bayar: " + b + " Rp " + h + "<br>Ojek: Rp " + (h-k) + " • Komisi Bos: Rp " + k;
+  document.getElementById('akunOjek').innerHTML = "💰 Pendapatan: Rp " + h + "<br>Komisi: Rp " + k + "<br>Hutang: Rp " + hutangTotal;
+  document.getElementById('laporanMaster').innerHTML = "📊 Orderan: " + totalOrder + "<br>Komisi Masuk: Rp " + totalKomisi + "<br>Can Setor: Rp " + hutangTotal;
+}
+function daftarOjek(){ alert("Alhamdulillah " + (document.getElementById('namaOjek').value||"Mang Ojek") + " tos daftar!"); }
+function toggleOjek(){
+  let b = document.getElementById('btnOnOff');
+  if(b.innerText.includes("OFF")){ b.innerText="🟢 ON - Siap Narik!"; b.style.background="#00c853"; }
+  else{ b.innerText="🔴 OFF - Keur Istirahat"; b.style.background="#ff1744"; }
+}
+function simpanSetting(){
+  komisiPersen = parseInt(document.getElementById('settingKomisi').value) || 10;
+  batasSetor = parseInt(document.getElementById('settingBatas').value) || 7;
+  alert("Disimpan! Komisi " + komisiPersen + "%");
+}
+
+/* ===== JALANKEUN ===== */
+gantiKabUtama();
+tampilBarang();
+hitungNgacir();
 </script>
-</body></html>
+</body>
+</html>
