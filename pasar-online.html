@@ -69,9 +69,9 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   <button class="menu-item" onclick="tutupMenu();tambahProduk()" style="background:#e8f5e9">📦 + Tambah Produk + Harga <span>></span></button>
   <button class="menu-item" onclick="tutupMenu();bukaNgacir()" style="background:#fff200">🛵 Ngacirrr - Ojeg Online <span>></span></button>
   <button class="menu-item" onclick="tutupMenu();menuBawah('blok')">🏪 Peta Blok A-O <span>></span></button>
-  <button class="menu-item" onclick="tutupMenu();menuBawah('toko')">🏬 Toko Saya <span>></span></button>
+  <button id="menuTokoSaya" class="menu-item" onclick="tutupMenu();menuBawah('toko')">🏬 Toko Saya <span>></span></button>
   <button class="menu-item" onclick="tutupMenu();menuBawah('chat')">💬 Chat <span>></span></button>
-  <button class="menu-item" onclick="tutupMenu();menuBawah('akun')">👤 Akun Saya <span>></span></button>
+  <button id="menuAkunSaya" class="menu-item" onclick="tutupMenu();menuBawah('akun')">👤 Akun Saya <span>></span></button>
   <button id="btnMasterMenu" class="menu-item" onclick="tutupMenu();bukaMaster()" style="background:#111;color:#fff;display:none">👑 MENU MASTER - BOS HUNGKUL! <span>🔒</span></button>
   <hr>
   <b style="font-size:13px">🏪 BLOK A-O - KOSONG KABEH!</b>
@@ -157,8 +157,6 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
     <select id="kecUtama" onchange="gantiKecUtama(this.value)"><option>Pilih Kecamatan - Semua</option></select>
     <div id="infoLokasiUtama" style="background:#fff;padding:10px;border-radius:10px;font-size:13px;margin-top:6px">📍 Lokasi: Kabupaten Sukabumi - Semua Kecamatan</div>
   </div>
-
-  <!-- BLOK A-O - KOSONG KABEH 0/50 -->
   <div class="section" id="areaBlok">
     <h3>Peta Blok A-O - Kabeh Kosong, Mangga Ngalapak!</h3>
     <div class="blok">
@@ -179,8 +177,6 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
       <div style="background:#2e7d32" onclick="bukaBlok('O','Kuliner & Makanan','','Cicurug')">BLOK O<br>🍜<br>Kuliner<br>0 / 50</div>
     </div>
   </div>
-
-  <!-- POSTINGAN + KOMENTAR - GANTI BARANG HARI INI -->
   <div class="section">
     <h3>📝 Postingan Hari Ini <button onclick="tambahProduk()" style="background:#00c853;color:#fff;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;float:right">+ BUAT POSTINGAN</button></h3>
     <div style="background:#fff;padding:12px;border-radius:12px;margin-bottom:10px">
@@ -234,7 +230,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   </div>
 </div>
 
-<div class="bawah"><button onclick="menuBawah('beranda')">🏠<br>Beranda</button><button onclick="menuBawah('blok')">🏪<br>Blok</button><button onclick="menuBawah('toko')">🏬<br>Toko</button><button onclick="menuBawah('chat')">💬<br>Chat</button><button onclick="menuBawah('akun')">👤<br>Akun</button></div>
+<div class="bawah"><button onclick="menuBawah('beranda')">🏠<br>Beranda</button><button onclick="menuBawah('blok')">🏪<br>Blok</button><button id="btnTokoBawah" onclick="menuBawah('toko')">🏬<br>Toko</button><button onclick="menuBawah('chat')">💬<br>Chat</button><button id="btnAkunBawah" onclick="menuBawah('akun')">👤<br>Akun</button></div>
 <div class="popup" id="popup"><div class="popup-box"><div id="popupIsi"></div><button onclick="tutupPopup()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">TUTUP</button></div></div>
 
 <script>
@@ -243,21 +239,26 @@ let dataLokasi={
 "Bogor":["Cigombong","Cijeruk","Caringin","Ciawi","Megamendung","Cisarua","Tamansari","Ciomas","Ciampea","Cibungbulang","Pamijahan","Leuwiliang","Leuwisadeng","Nanggung","Tenjolaya","Dramaga","Rumpin","Jasinga","Cigudeg","Sukajaya","Parungpanjang","Tenjo","Cibinong","Bojonggede","Tajurhalang","Kemang","Rancabungur","Parung","Gunung Sindur","Ciseeng","Sukaraja","Babakan Madang","Citeureup","Cileungsi","Klapanunggal","Gunung Putri","Jonggol","Cariu","Tanjungsari","Sukamakmur"],
 "Cianjur":["Agrabinta","Bojongpicung","Campaka","Campakamulya","Cianjur","Cibinong","Cibeber","Cidaun","Cijati","Cikalongkulon","Cikadu","Cilaku","Cipanas","Ciranjang","Cugenang","Gekbrong","Haurwangi","Kadupandak","Karangtengah","Leles","Mande","Naringgul","Pacet","Pagelaran","Pasirkuda","Sindangbarang","Sukaluyu","Sukanagara","Sukaresmi","Takokak","Tanggeung","Warungkondang"],
 "Bandung":["Arjasari","Baleendah","Banjaran","Bojongsoang","Cangkuang","Cicalengka","Cikancung","Cilengkrang","Cileunyi","Cimaung","Cimenyan","Ciparay","Ciwidey","Dayeuhkolot","Ibun","Katapang","Kertasari","Kutawaringin","Majalaya","Margaasih","Margahayu","Nagreg","Pacet","Pameungpeuk","Pangalengan","Paseh","Pasirjambu","Rancabali","Rancaekek","Solokanjeruk","Soreang"]};
-
-/* KOSONG KABEH - BUAT TES LUR JADI PENJUAL PERTAMA! */
 let passBos="harapan123", kuota=100, keranjang=[], fotoProfil="", fotoProduk="";
 let daftarPedagang=[];
 let voucherList=["MENENGAH-GRATIS-1","VIP-COBA-1","ISTIMEWA-COBA-1"];
-let dataBarang=[]; // KOSONG! Eweh barang contoh!
-
+let dataBarang=[];
 function bukaMenu(){document.getElementById('menuKiri').classList.add('buka');document.getElementById('bgMenu').classList.add('buka');}
 function tutupMenu(){document.getElementById('menuKiri').classList.remove('buka');document.getElementById('bgMenu').classList.remove('buka');}
 function gantiKabUtama(){let kab=document.getElementById('kabUtama').value;let k=document.getElementById('kecUtama');k.innerHTML="<option>Pilih Kecamatan - Semua</option>";dataLokasi[kab].forEach(x=>{k.innerHTML+=`<option>${x}</option>`});document.getElementById('infoLokasiUtama').innerHTML=`📍 Lokasi: Kabupaten ${kab} - ${dataLokasi[kab].length} Kecamatan`;}
 function gantiKecUtama(v){let kab=document.getElementById('kabUtama').value;if(v.includes("Semua")){document.getElementById('infoLokasiUtama').innerHTML=`📍 Lokasi: Kabupaten ${kab} - Semua Kecamatan`;}else{document.getElementById('infoLokasiUtama').innerHTML=`📍 Lokasi: Kabupaten ${kab} - Kecamatan ${v}<br>🏪 Pedagang di ${v} ditampilkeun!`;}}
 function gantiKabPedagang(){let kab=document.getElementById('kabPedagang').value;let k=document.getElementById('kecPedagang');k.innerHTML="";dataLokasi[kab].forEach(x=>{k.innerHTML+=`<option>${x}</option>`});}
 function aturMenuMaster(){let isBos=document.getElementById('haloUser').innerText.includes("Bos");let btn=document.getElementById('btnMasterMenu');if(btn)btn.style.display=isBos?"block":"none";}
-
-/* ===== POSTINGAN + KOMENTAR - GANTI BARANG HARI INI ===== */
+function aturMenuPeran(){
+  let peran=document.getElementById('haloUser').innerText;
+  let isPembeli=peran.includes("Pembeli");
+  let show=isPembeli?"none":"block";
+  if(document.getElementById('menuTokoSaya')) document.getElementById('menuTokoSaya').style.display=show;
+  if(document.getElementById('menuAkunSaya')) document.getElementById('menuAkunSaya').style.display=show;
+  if(document.getElementById('btnTokoBawah')) document.getElementById('btnTokoBawah').style.display=show;
+  if(document.getElementById('btnAkunBawah')) document.getElementById('btnAkunBawah').style.display=show;
+}
+function aturMenuAll(){aturMenuMaster();aturMenuPeran();}
 function tampilBarang(filter=""){
   if(dataBarang.length==0){
     document.getElementById('listBarang').innerHTML=`<div style="background:#fff;padding:20px;border-radius:12px;text-align:center;color:#666">📝 Can aya postingan!<br><b>Mangga jadi nu pertama posting!</b><br>klik <b>+ BUAT POSTINGAN</b> di luhur!<br><br>👉 Lur rek nyobaan jadi Penjual? Klik <b>🔥 AMBIL LAPAK GRATIS!</b> di menu ☰!</div>`;
@@ -267,51 +268,26 @@ function tampilBarang(filter=""){
   dataBarang.forEach((b,i)=>{
     if(!b.nama.toLowerCase().includes(filter.toLowerCase()) && !b.kat.toLowerCase().includes(filter.toLowerCase())) return;
     let komenHtml="";
-    if(b.komen && b.komen.length>0){
-      b.komen.forEach(k=>{ komenHtml+=`<div style="background:#fff;padding:6px 8px;border-radius:8px;margin:4px 0">👤 <b>${k.nama}:</b> ${k.teks}</div>`; });
-    } else {
-      komenHtml=`<div style="color:#999;font-size:12px">Can aya komentar - Jadi nu pertama komen!</div>`;
-    }
+    if(b.komen && b.komen.length>0){ b.komen.forEach(k=>{ komenHtml+=`<div style="background:#fff;padding:6px 8px;border-radius:8px;margin:4px 0">👤 <b>${k.nama}:</b> ${k.teks}</div>`; }); }
+    else { komenHtml=`<div style="color:#999;font-size:12px">Can aya komentar - Jadi nu pertama komen!</div>`; }
     html+=`<div class="barang">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><b>🏬 ${b.toko}</b><br><small>📍 Baru saja • ${b.kat}</small></div>
-        <span style="background:#e8f5e9;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:bold">📝 POSTINGAN</span>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><b>🏬 ${b.toko}</b><br><small>📍 Baru saja • ${b.kat}</small></div><span style="background:#e8f5e9;padding:4px 8px;border-radius:12px;font-size:11px;font-weight:bold">📝 POSTINGAN</span></div>
       <p style="margin:8px 0;font-size:15px">${b.nama}</p>
       <img src="${b.foto}">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
-        <b style="color:#d50000;font-size:18px">Rp ${b.harga.toLocaleString('id-ID')}</b>
-        <span>❤️ ${b.like||0} Suka • 💬 ${(b.komen||[]).length} Komentar</span>
-      </div>
-      <div class="post-aksi">
-        <button onclick="likePost(${i})">❤️ Suka (${b.like||0})</button>
-        <button onclick="fokusKomen(${i})">💬 Komentar</button>
-        <button onclick="beliBarang(${i})" style="background:#00c853;color:#fff">🛒 + BELI</button>
-        <button onclick="alert('Postingan dibagikan!')">↗️ Bagikan</button>
-      </div>
-      <div class="komen-box"><b>💬 Kolom Komentar:</b><div id="listKomen-${i}">${komenHtml}</div>
-        <div class="komen-input"><input id="inputKomen-${i}" placeholder="Tulis komentar..."><button onclick="kirimKomen(${i})">KIRIM</button></div>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="color:#d50000;font-size:18px">Rp ${b.harga.toLocaleString('id-ID')}</b><span>❤️ ${b.like||0} Suka • 💬 ${(b.komen||[]).length} Komentar</span></div>
+      <div class="post-aksi"><button onclick="likePost(${i})">❤️ Suka (${b.like||0})</button><button onclick="fokusKomen(${i})">💬 Komentar</button><button onclick="beliBarang(${i})" style="background:#00c853;color:#fff">🛒 + BELI</button><button onclick="alert('Postingan dibagikan!')">↗️ Bagikan</button></div>
+      <div class="komen-box"><b>💬 Kolom Komentar:</b><div>${komenHtml}</div><div class="komen-input"><input id="inputKomen-${i}" placeholder="Tulis komentar..."><button onclick="kirimKomen(${i})">KIRIM</button></div></div>
     </div>`;
   });
   document.getElementById('listBarang').innerHTML=html;
 }
 function likePost(i){dataBarang[i].like=(dataBarang[i].like||0)+1;tampilBarang();}
 function fokusKomen(i){let el=document.getElementById('inputKomen-'+i);if(el)el.focus();}
-function kirimKomen(i){
-  let inp=document.getElementById('inputKomen-'+i);
-  let teks=inp.value.trim();
-  if(!teks){alert("Tulis heula komentar na!");return;}
-  if(!dataBarang[i].komen) dataBarang[i].komen=[];
-  let namaUser=document.getElementById('haloUser').innerText.replace("🏬 ","").replace("🛒 ","").replace("👑 ","")||"Pengunjung";
-  dataBarang[i].komen.push({nama:namaUser,teks:teks});
-  tampilBarang();
-  alert("✅ Komentar terkirim!");
-}
+function kirimKomen(i){let inp=document.getElementById('inputKomen-'+i);let teks=inp.value.trim();if(!teks){alert("Tulis heula komentar na!");return;}if(!dataBarang[i].komen) dataBarang[i].komen=[];let namaUser=document.getElementById('haloUser').innerText.replace("🏬 ","").replace("🛒 ","").replace("👑 ","")||"Pengunjung";dataBarang[i].komen.push({nama:namaUser,teks:teks});tampilBarang();alert("✅ Komentar terkirim!");}
 function cariBarang(){tampilBarang(document.getElementById('cariInput').value);}
 function beliBarang(i){keranjang.push(dataBarang[i]);alert("✅ "+dataBarang[i].nama+" masuk keranjang! Total: "+keranjang.length);}
-function pilihPeran(p){if(p=='bos'){document.getElementById('boxBos').style.display='block';document.getElementById('infoPeran').innerText="Bos wajib password!";return;}if(p=='penjual'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🏬 Penjual - Mang Udin";document.getElementById('namaMenu').innerText="🏬 Penjual - Mang Udin";aturMenuMaster();}if(p=='pembeli'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🛒 Pembeli - Rina";document.getElementById('namaMenu').innerText="🛒 Pembeli - Rina";aturMenuMaster();}}
-function cekBos(){if(document.getElementById('passBos').value==passBos){alert("Wilujeng Sumping Bos Rian!");document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="👑 Bos - Rian";document.getElementById('namaMenu').innerText="👑 Bos - Rian";aturMenuMaster();}else{alert("Password Salah!");}}
+function pilihPeran(p){if(p=='bos'){document.getElementById('boxBos').style.display='block';document.getElementById('infoPeran').innerText="Bos wajib password!";return;}if(p=='penjual'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🏬 Penjual - Mang Udin";document.getElementById('namaMenu').innerText="🏬 Penjual - Mang Udin";aturMenuAll();}if(p=='pembeli'){document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="🛒 Pembeli - Rina";document.getElementById('namaMenu').innerText="🛒 Pembeli - Rina";aturMenuAll();}}
+function cekBos(){if(document.getElementById('passBos').value==passBos){alert("Wilujeng Sumping Bos Rian!");document.getElementById('login').style.display='none';document.getElementById('haloUser').innerText="👑 Bos - Rian";document.getElementById('namaMenu').innerText="👑 Bos - Rian";aturMenuAll();}else{alert("Password Salah!");}}
 function lupaPass(){document.getElementById('boxLupa').style.display='block';}
 function resetPass(){if(document.getElementById('jawabLupa').value.toLowerCase().includes("usaha")){passBos="harapan123";alert("Password di-reset jadi: harapan123");document.getElementById('boxLupa').style.display='none';}else{alert("Jawaban Salah!");}}
 function bukaPopup(html){document.getElementById('popupIsi').innerHTML=html;document.getElementById('popup').style.display='flex';}
@@ -344,7 +320,7 @@ function selesaiOrder(){let h=15000;let k=Math.round(h*komisiPersen/100);let b=d
 function daftarOjek(){alert("Alhamdulillah "+(document.getElementById('namaOjek').value||"Mang Ojek")+" tos daftar!");}
 function toggleOjek(){let b=document.getElementById('btnOnOff');if(b.innerText.includes("OFF")){b.innerText="🟢 ON - Siap Narik!";b.style.background="#00c853";}else{b.innerText="🔴 OFF - Keur Istirahat";b.style.background="#ff1744";}}
 function simpanSetting(){komisiPersen=parseInt(document.getElementById('settingKomisi').value)||10;batasSetor=parseInt(document.getElementById('settingBatas').value)||7;alert("Disimpan! Komisi "+komisiPersen+"%");}
-gantiKabUtama();tampilBarang();hitungNgacir();aturMenuMaster();
+gantiKabUtama();tampilBarang();hitungNgacir();aturMenuAll();
 </script>
 </body>
 </html>
