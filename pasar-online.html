@@ -18,8 +18,6 @@ body{font-family:sans-serif;margin:0;background:#f6f6f6;padding-bottom:70px}
 .hero img{width:100%;height:100%;object-fit:cover}
 .hero div{position:absolute;bottom:10px;left:10px;color:#fff;text-shadow:1px 1px 3px #000}
 .section{padding:2px 12px}
-.blok{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.blok div{border-radius:12px;padding:10px;text-align:center;color:#fff;font-weight:bold;font-size:13px;cursor:pointer}
 .bawah{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;padding:6px 0;z-index:99}
 .bawah button{flex:1;background:none;border:none;font-size:11px;cursor:pointer}
 input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
@@ -47,13 +45,28 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
 .komen-input{display:flex;gap:6px;margin-top:8px}
 .komen-input input{flex:1}
 .komen-input button{width:auto;padding:10px 14px;background:#0a7a42;color:#fff;border:none;border-radius:8px;font-weight:bold}
+/* ===== DENAH PERSIS GAMBAR ===== */
+.denah-wrap{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #ddd;margin:8px 0}
+.denah-head{background:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #f0a500}
+.denah-head b{font-size:16px;color:#0a4d2e;line-height:1.1}
+.denah-head small{font-size:10px;color:#666}
+.denah-legenda{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10px;background:#f9f9f9;padding:8px 10px;border-bottom:1px solid #eee}
+.denah-jalan{background:#666;color:#fff;text-align:center;font-size:11px;font-weight:bold;padding:5px;letter-spacing:1px}
+.denah-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;background:#e8e8e8}
+.denah-blok{border-radius:8px;padding:8px 4px;text-align:center;color:#fff;cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:space-between}
+.denah-blok b{font-size:11px;line-height:1.1}
+.denah-blok .ico{font-size:22px;margin:2px 0}
+.denah-blok small{font-size:10px}
+.denah-blok .kosong{background:#fff;color:#000;font-size:9px;font-weight:bold;border-radius:10px;padding:2px 4px;margin-top:4px}
+.denah-samping{display:flex;gap:6px;padding:8px;background:#e8e8e8}
+.denah-fasilitas{flex:1;background:#fff;border-radius:8px;padding:8px;text-align:center;font-size:11px;font-weight:bold}
 </style>
 </head>
 <body>
 <span id="namaMenu" style="display:none"></span>
 <span id="fotoMenu" style="display:none"></span>
 
-<!-- ========== MENU KIRI - BERSIH! TEU AYA TOKO / AKUN! ========== -->
+<!-- MENU KIRI -->
 <div id="bgMenu" onclick="tutupMenu()"></div>
 <div id="menuKiri">
   <div style="display:flex;justify-content:space-between;align-items:center">
@@ -91,7 +104,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   <button class="menu-item" onclick="location.reload()" style="background:#ffebee">🚪 Logout / Ganti Peran <span>></span></button>
 </div>
 
-<!-- ========== LOGIN ========== -->
+<!-- LOGIN -->
 <div id="login">
   <div class="login-box">
     <h2 style="margin:0;line-height:1.2">🏪 Pasar Usaha<br>Kesejahteraan Ummat</h2>
@@ -114,7 +127,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   </div>
 </div>
 
-<!-- ========== HEADER ========== -->
+<!-- HEADER -->
 <div class="header">
   <div style="display:flex;align-items:center;gap:10px">
     <button class="btn-menu" onclick="bukaMenu()">☰</button>
@@ -132,7 +145,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   </div>
 </div>
 
-<!-- ========== PASAR ========== -->
+<!-- PASAR -->
 <div id="pasar-asal">
   <div class="banner">
     <b>🎉 GRATIS LAPAK 3 BULAN! 🎉</b><br>
@@ -156,28 +169,51 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
     <div id="infoLokasiUtama" style="background:#fff;padding:10px;border-radius:10px;font-size:13px;margin-top:6px">📍 Lokasi: Kabupaten Sukabumi - Semua Kecamatan</div>
   </div>
 
-  <!-- ========== DENAH LOKASI - GAMBAR! ========== -->
+  <!-- ===== DENAH PERSIS GAMBAR KADUA - TEU PAKE JPG! ===== -->
   <div class="section" id="areaBlok">
     <h3>🗺️ Denah Lokasi Pasar - Kabeh Kosong, Mangga Ngalapak!</h3>
-    <img src="denah.jpg" alt="Denah Pasar Usaha Kesejahteraan Ummat" style="width:100%;border-radius:14px;border:1px solid #ddd;display:block">
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px">
-      <button onclick="bukaBlok('A','Sembako','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#00c853;color:#fff;font-weight:bold;font-size:12px">A - Sembako</button>
-      <button onclick="bukaBlok('B','Fashion','','Cibadak')" style="padding:9px;border:none;border-radius:8px;background:#ec407a;color:#fff;font-weight:bold;font-size:12px">B - Fashion</button>
-      <button onclick="bukaBlok('C','Kue','','Parungkuda')" style="padding:9px;border:none;border-radius:8px;background:#ff6a00;color:#fff;font-weight:bold;font-size:12px">C - Kue</button>
-      <button onclick="bukaBlok('D','Sayur','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#43a047;color:#fff;font-weight:bold;font-size:12px">D - Sayur</button>
-      <button onclick="bukaBlok('E','HP & Elektronik','','Sukabumi')" style="padding:9px;border:none;border-radius:8px;background:#1e88e5;color:#fff;font-weight:bold;font-size:12px">E - HP</button>
-      <button onclick="bukaBlok('F','Jasa & Laundry','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#5e35b1;color:#fff;font-weight:bold;font-size:12px">F - Jasa</button>
-      <button onclick="bukaBlok('G','Kontrakan','','Sukabumi')" style="padding:9px;border:none;border-radius:8px;background:#00897b;color:#fff;font-weight:bold;font-size:12px">G - Kontrakan</button>
-      <button onclick="bukaBlok('H','Obat & Herbal','','Cibadak')" style="padding:9px;border:none;border-radius:8px;background:#e53935;color:#fff;font-weight:bold;font-size:12px">H - Obat</button>
-      <button onclick="bukaBlok('I','Buah-Buahan','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#ff8f00;color:#fff;font-weight:bold;font-size:12px">I - Buah</button>
-      <button onclick="bukaBlok('J','Ikan & Daging','','Cibadak')" style="padding:9px;border:none;border-radius:8px;background:#00838f;color:#fff;font-weight:bold;font-size:12px">J - Ikan</button>
-      <button onclick="bukaBlok('K','Bumbu & Rempah','','Parungkuda')" style="padding:9px;border:none;border-radius:8px;background:#c62828;color:#fff;font-weight:bold;font-size:12px">K - Bumbu</button>
-      <button onclick="bukaBlok('L','Kerajinan','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#6a1b9a;color:#fff;font-weight:bold;font-size:12px">L - Kerajinan</button>
-      <button onclick="bukaBlok('M','Mainan Anak','','Cibadak')" style="padding:9px;border:none;border-radius:8px;background:#ef6c00;color:#fff;font-weight:bold;font-size:12px">M - Mainan</button>
-      <button onclick="bukaBlok('N','Kosmetik','','Sukabumi')" style="padding:9px;border:none;border-radius:8px;background:#ad1457;color:#fff;font-weight:bold;font-size:12px">N - Kosmetik</button>
-      <button onclick="bukaBlok('O','Kuliner & Makanan','','Cicurug')" style="padding:9px;border:none;border-radius:8px;background:#2e7d32;color:#fff;font-weight:bold;font-size:12px">O - Kuliner</button>
+    <div class="denah-wrap">
+      <div class="denah-head">
+        <div><span style="font-size:22px">🛒</span> <b>Pasar Usaha<br>Kesejahteraan Ummat</b><br><small>📍 DENAH LOKASI PASAR - TAMPAK ATAS (TOP VIEW)</small></div>
+        <div style="text-align:right;font-size:10px">🧭<br><b>UTARA</b></div>
+      </div>
+      <div class="denah-legenda"><span>🅿️ Area Parkir</span><span>🕌 Mushola</span><span>🚻 Toilet</span><span>🌳 Area Hijau</span><span>⬅️ Jalan Keliling</span><span>➡️ Jalan Utama</span></div>
+      <div style="display:flex;gap:6px;padding:8px;background:#e8e8e8">
+        <div style="flex:1">
+          <div class="denah-grid">
+            <div class="denah-blok" style="background:#7cb342" onclick="bukaBlok('A','Sembako','','Cicurug')"><b>BLOK A<br><small>Sembako</small></b><div class="ico">🧺</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#ec407a" onclick="bukaBlok('B','Fashion','','Cibadak')"><b>BLOK B<br><small>Fashion</small></b><div class="ico">👕</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#ff6a00" onclick="bukaBlok('C','Kue','','Parungkuda')"><b>BLOK C<br><small>Kue</small></b><div class="ico">🍰</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#2e7d32" onclick="bukaBlok('D','Sayur','','Cicurug')"><b>BLOK D<br><small>Sayur</small></b><div class="ico">🥬</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#1565c0" onclick="bukaBlok('E','HP & Elektronik','','Sukabumi')"><b>BLOK E<br><small>HP</small></b><div class="ico">📱</div><div class="kosong">0 / 50 Kosong</div></div>
+          </div>
+          <div class="denah-jalan">⬅️ JALAN UTAMA ➡️</div>
+          <div class="denah-grid">
+            <div class="denah-blok" style="background:#6a1b9a" onclick="bukaBlok('F','Jasa & Laundry','','Cicurug')"><b>BLOK F<br><small>Jasa</small></b><div class="ico">✂️</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#00897b" onclick="bukaBlok('G','Kontrakan','','Sukabumi')"><b>BLOK G<br><small>Kontrakan</small></b><div class="ico">🏠</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#e53935" onclick="bukaBlok('H','Obat & Herbal','','Cibadak')"><b>BLOK H<br><small>Obat</small></b><div class="ico">➕</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#ff8f00" onclick="bukaBlok('I','Buah-Buahan','','Cicurug')"><b>BLOK I<br><small>Buah</small></b><div class="ico">🍎</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#00838f" onclick="bukaBlok('J','Ikan & Daging','','Cibadak')"><b>BLOK J<br><small>Ikan</small></b><div class="ico">🐟</div><div class="kosong">0 / 50 Kosong</div></div>
+          </div>
+          <div class="denah-jalan">⬅️ JALAN KELILING ➡️</div>
+          <div class="denah-grid">
+            <div class="denah-blok" style="background:#c62828" onclick="bukaBlok('K','Bumbu & Rempah','','Parungkuda')"><b>BLOK K<br><small>Bumbu</small></b><div class="ico">🍲</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#6a1b9a" onclick="bukaBlok('L','Kerajinan','','Cicurug')"><b>BLOK L<br><small>Kerajinan</small></b><div class="ico">🧺</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#ef6c00" onclick="bukaBlok('M','Mainan Anak','','Cibadak')"><b>BLOK M<br><small>Mainan</small></b><div class="ico">🧸</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#d81b60" onclick="bukaBlok('N','Kosmetik','','Sukabumi')"><b>BLOK N<br><small>Kosmetik</small></b><div class="ico">💄</div><div class="kosong">0 / 50 Kosong</div></div>
+            <div class="denah-blok" style="background:#2e7d32" onclick="bukaBlok('O','Kuliner & Makanan','','Cicurug')"><b>BLOK O<br><small>Kuliner</small></b><div class="ico">🍜</div><div class="kosong">0 / 50 Kosong</div></div>
+          </div>
+        </div>
+        <div style="width:78px;display:flex;flex-direction:column;gap:6px">
+          <div class="denah-fasilitas" style="background:#e8f5e9">🕌<br>MUSHOLA</div>
+          <div class="denah-fasilitas" style="background:#e3f2fd">🚻<br>TOILET<br><small>Pria | Wanita</small></div>
+          <div class="denah-fasilitas" style="background:#fff3e0">🅿️<br>AREA PARKIR<br><small>Motor + Mobil</small></div>
+        </div>
+      </div>
+      <div style="background:#1b5e20;color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:13px">🚪 GERBANG UTAMA ⬆️</div>
+      <div style="background:#f9f9f9;padding:6px 10px;font-size:10px;text-align:center;color:#666">🌿 Pasar Usaha Kesejahteraan Ummat | Bersih • Rapi • Nyaman • Berkah</div>
     </div>
-    <p style="font-size:12px;color:#666;text-align:center">Klik tombol Blok di handap gambar kanggo buka Blok! • Mushola di kanan luhur, Parkir di kiri handap!</p>
+    <p style="font-size:12px;color:#666;text-align:center">Klik kotak Blok di denah kanggo buka Blok na!</p>
   </div>
 
   <div class="section">
@@ -192,7 +228,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   </div>
 </div>
 
-<!-- ========== NGACIRRR ========== -->
+<!-- NGACIRRR -->
 <div id="halaman-ngacir" style="display:none;max-width:480px;margin:0 auto;padding:12px">
   <div style="background:#fff200;padding:14px;border-radius:14px;text-align:center">
     <h2 style="margin:0">🛵 NGACIRRR - OJEG ONLINE</h2>
@@ -233,7 +269,7 @@ input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-r
   </div>
 </div>
 
-<!-- MENU BAWAH - TINGGAL 3! -->
+<!-- MENU BAWAH -->
 <div class="bawah"><button onclick="menuBawah('beranda')">🏠<br>Beranda</button><button onclick="menuBawah('blok')">🏪<br>Blok</button><button onclick="menuBawah('chat')">💬<br>Chat</button></div>
 <div class="popup" id="popup"><div class="popup-box"><div id="popupIsi"></div><button onclick="tutupPopup()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px">TUTUP</button></div></div>
 
@@ -244,7 +280,6 @@ let dataLokasi={
 "Cianjur":["Agrabinta","Bojongpicung","Campaka","Campakamulya","Cianjur","Cibinong","Cibeber","Cidaun","Cijati","Cikalongkulon","Cikadu","Cilaku","Cipanas","Ciranjang","Cugenang","Gekbrong","Haurwangi","Kadupandak","Karangtengah","Leles","Mande","Naringgul","Pacet","Pagelaran","Pasirkuda","Sindangbarang","Sukaluyu","Sukanagara","Sukaresmi","Takokak","Tanggeung","Warungkondang"],
 "Bandung":["Arjasari","Baleendah","Banjaran","Bojongsoang","Cangkuang","Cicalengka","Cikancung","Cilengkrang","Cileunyi","Cimaung","Cimenyan","Ciparay","Ciwidey","Dayeuhkolot","Ibun","Katapang","Kertasari","Kutawaringin","Majalaya","Margaasih","Margahayu","Nagreg","Pacet","Pameungpeuk","Pangalengan","Paseh","Pasirjambu","Rancabali","Rancaekek","Solokanjeruk","Soreang"]};
 let passBos="harapan123", kuota=100, keranjang=[], fotoProfil="", fotoProduk="";
-let daftarPedagang=[];
 let voucherList=["MENENGAH-GRATIS-1","VIP-COBA-1","ISTIMEWA-COBA-1"];
 let dataBarang=[];
 function bukaMenu(){document.getElementById('menuKiri').classList.add('buka');document.getElementById('bgMenu').classList.add('buka');}
