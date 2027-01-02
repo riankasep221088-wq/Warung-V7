@@ -78,9 +78,7 @@ button,input,select,textarea{font-family:inherit}
 <div style="background:#16a34a;color:#fff;text-align:center;padding:10px;border-radius:10px;margin-top:8px;font-weight:800">GERBANG UTAMA 🚪</div>
 <p style="font-size:12px;text-align:center">Klik Blok kanggo buka 50 Lapak + Tempo Nu Posting!</p></div>
 
-<div class="card"><b>☕ Warung Kopi - Saling Cerita, Saling Tanya - Biar Rame!</b>
-<div id="chatList" style="font-size:13px"></div>
-<input id="chatInput" class="inp" placeholder="Cerita / Nanya naon?"><button class="btn btn-hijau" onclick="kirimChat()">KIRIM</button></div>
+<!-- WARUNG KOPI TOS DI HAPUS - TEU AYA DEUI DI DIEU -->
 
 <div class="card"><b>📝 Postingan Hari Ini <span class="pill">2 Postingan Permanen</span></b>
 <p style="font-size:12px">Posting PERMANEN ngan BOS bisa ngahapus. Buka / Tutup / Kosong</p>
@@ -89,15 +87,14 @@ button,input,select,textarea{font-family:inherit}
 <div id="postList"></div></div>
 </div></div>
 
-<div class="nav"><button class="on" onclick="showTab('beranda',this)">🏠 Beranda</button><button onclick="showTab('blok',this)">🗺️ Blok</button><button onclick="showTab('chat',this)">💬 Chat</button></div>
+<div class="nav"><button class="on" onclick="showTab('beranda',this)">🏠 Beranda</button><button onclick="showTab('blok',this)">🗺️ Blok</button></div>
 
-<!-- MENU DRAWER AKTIF -->
+<!-- MENU DRAWER AKTIF - TANPA CHAT -->
 <div id="menuDrawer" class="menu-bg" onclick="tutupMenu()">
 <div class="menu-box" onclick="event.stopPropagation()">
 <b style="font-size:19px">🛒 Pasar Ummat</b><br><small>Wilujeng Sumping, <span id="menuNama">Andri</span>!</small><hr>
 <button class="btn btn-abu" onclick="tutupMenu();window.scrollTo({top:0,behavior:'smooth'})">🏠 Beranda</button>
 <button class="btn btn-abu" onclick="tutupMenu();keBlok()">🗺️ Blok / Denah Pasar</button>
-<button class="btn btn-abu" onclick="tutupMenu();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">💬 Warung Kopi / Chat</button>
 <button class="btn btn-abu" onclick="tutupMenu();bukaKeranjang()">🛒 Keranjang</button>
 <button class="btn btn-abu" onclick="tutupMenu();ambilLapak()">⭐ Ambil Lapak Gratis</button>
 <button class="btn btn-abu" onclick="tutupMenu();bukaToko()">🏪 Toko Saya - BUDI</button>
@@ -115,17 +112,15 @@ button,input,select,textarea{font-family:inherit}
 <script>
 let user=localStorage.getItem('pu_nama')||'';let peran=localStorage.getItem('pu_peran')||'PEMBELI';
 let posts=JSON.parse(localStorage.getItem('pu_posts')||'[{"nama":"BUDI","teks":"Minyak goreng 2 liter","harga":30000,"stok":10,"img":"https://via.placeholder.com/400x220?text=Minyak+Goreng"},{"nama":"PEMBELI","teks":"Assalamualaikum kumaha damang","harga":0,"stok":0,"img":""}]');
-let chats=JSON.parse(localStorage.getItem('pu_chats')||'[{"nama":"Rina","teks":"Aya nu ngajual kopi hideung te? Hoyong ngopi bareng!"},{"nama":"Bos Rian","teks":"Wilujeng sumping ka Pasar Ummat! Mangga ngobrol, nanya, cerita di dieu!"}]');
 let cart=JSON.parse(localStorage.getItem('pu_cart')||'[]');
 let bloks=[['A','Sembako','#16a34a'],['B','Fashion','#ec4899'],['C','Kue','#f97316'],['D','Sayur','#22c55e'],['E','HP & Elektronik','#3b82f6'],['F','Jasa & Laundry','#9333ea'],['G','Kontrakan','#78350f'],['H','Obat & Herbal','#14b8a6'],['I','Buah-Buahan','#ef4444'],['J','Ikan & Daging','#06b6d4'],['K','Bumbu & Rempah','#a16207'],['L','Kerajinan','#db2777'],['M','Mainan Anak','#f59e0b'],['N','Kosmetik','#ec4899'],['O','Kuliner & Makanan','#16a34a']];
 function renderBlok(){let h='';bloks.slice(0,5).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>${b[0]=='A'?'1 / 50 Isi<br>49 Kosong':'0 / 50 Isi<br>50 Kosong'}</small></div>`);document.getElementById('blokGrid').innerHTML=h;h='';bloks.slice(5,10).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid2').innerHTML=h;h='';bloks.slice(10,15).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid3').innerHTML=h;}
 function renderPosts(){let h='';posts.forEach((p,idx)=>{h+=`<div class="post"><span class="badge-buka">BUKA - AKTIF</span><b>👤 ${p.nama}</b><br><small>1/1/2027 • Sembako • PEMBELI BISA LIHAT + BELI • Lapak 50 • EKONOMI • Stok: ${p.stok}</small><p>${p.teks}</p>${p.img?`<img src="${p.img}">`:''}<p><b>Rp ${p.harga?p.harga.toLocaleString('id-ID'):'0'}</b></p><div class="row"><button class="btn btn-abu" onclick="suka(this)">❤️ Suka (2)</button><button class="btn btn-abu">💬 Komentar</button><button class="btn btn-hijau" onclick="beli(${idx})">+ BELI • Stok ${p.stok}</button><button class="btn btn-abu">↗️ Bagikan</button></div><input class="inp" placeholder="Tulis komentar..."><button class="btn btn-hijau" onclick="alert('Komentar terkirim!')">KIRIM</button></div>`});document.getElementById('postList').innerHTML=h;}
-function renderChat(){document.getElementById('chatList').innerHTML=chats.map(c=>`<div><b>${c.nama}:</b> ${c.teks}</div>`).join('');}
 function renderCart(){document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=cart.length+' Pesanan';let tot=cart.reduce((a,b)=>a+b.harga,0);document.getElementById('cartRp').innerText='Rp '+tot.toLocaleString('id-ID');document.getElementById('isiCart').innerHTML=cart.length?cart.map(c=>`<div class="card">${c.teks} - Rp ${c.harga.toLocaleString('id-ID')}</div>`).join(''):'<p>Keranjang masih kosong! Belanja heula!</p>';}
 function masuk(){let n=document.getElementById('namaInput').value.trim();if(!n){alert('Isi Nama heula!');return;}user=n;peran=document.getElementById('peranInput').value;localStorage.setItem('pu_nama',n);localStorage.setItem('pu_peran',peran);document.getElementById('menuNama').innerText=n;tampilUtama();}
 function masukLagi(){document.getElementById('menuNama').innerText=user||'Andri';tampilUtama();}
 function gantiNama(){document.getElementById('masukLagiBox').classList.add('hide');localStorage.removeItem('pu_nama');}
-function tampilUtama(){document.getElementById('loginPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');renderBlok();renderPosts();renderChat();renderCart();window.scrollTo(0,0);}
+function tampilUtama(){document.getElementById('loginPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');renderBlok();renderPosts();renderCart();window.scrollTo(0,0);}
 function keluar(){tutupMenu();document.getElementById('mainPage').classList.add('hide');document.getElementById('loginPage').classList.remove('hide');if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');}}
 function toggleMenu(){document.getElementById('menuDrawer').style.display='block';document.getElementById('menuNama').innerText=user||'Andri';}
 function tutupMenu(){document.getElementById('menuDrawer').style.display='none';}
@@ -134,7 +129,6 @@ function bukaToko(){document.getElementById('isiToko').innerHTML=`<div class="ca
 function tutupModal(id){document.getElementById(id).classList.remove('open');}
 function keBlok(){window.scrollTo({top:document.body.scrollHeight*0.55,behavior:'smooth'});}
 function ambilLapak(){alert('Lapak GRATIS berhasil diambil! Mangga isi toko!');}
-function kirimChat(){let v=document.getElementById('chatInput').value.trim();if(!v)return;chats.push({nama:user||'Andri',teks:v});localStorage.setItem('pu_chats',JSON.stringify(chats));document.getElementById('chatInput').value='';renderChat();}
 function buatPost(t){let v=document.getElementById('postInput').value.trim();if(!v){alert('Tulis heula posting na!');return;}posts.unshift({nama:user||'Andri',teks:v,harga:0,stok:0,img:''});localStorage.setItem('pu_posts',JSON.stringify(posts));document.getElementById('postInput').value='';renderPosts();alert('Postingan terkirim!');}
 function beli(i){cart.push(posts[i]);localStorage.setItem('pu_cart',JSON.stringify(cart));renderCart();alert('Masuk keranjang!');}
 function bukaKeranjang(){renderCart();document.getElementById('modalCart').classList.add('open');}
@@ -143,7 +137,7 @@ function kosongCart(){cart=[];localStorage.setItem('pu_cart','[]');renderCart();
 function suka(el){el.innerText='❤️ Suka (3)';}
 function cari(v){renderPosts();}
 function gantiKab(v){document.getElementById('lokTxt').innerText=v+' - 46 Kecamatan';}
-function showTab(t,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');if(t=='beranda')window.scrollTo({top:0,behavior:'smooth'});if(t=='blok')keBlok();if(t=='chat')window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
+function showTab(t,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');if(t=='beranda')window.scrollTo({top:0,behavior:'smooth'});if(t=='blok')keBlok();}
 function tambahProduk(){alert('Tambah produk - upload foto + harga + stok');}
 if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');document.getElementById('namaInput').value=user;document.getElementById('menuNama').innerText=user;}
 </script></body></html>
