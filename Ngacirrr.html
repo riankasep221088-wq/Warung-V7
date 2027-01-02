@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Ngacirrr - Ojeg Online</title>
+<style>
+*{box-sizing:border-box!important;max-width:100%}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:100;background:#111;color:#facc15;padding:12px}
+.top b{font-size:18px}.top small{font-size:11px;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:10px 10px 90px}
+.card{background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.btn{border:0;border-radius:12px;padding:13px;width:100%;font-weight:800;cursor:pointer}
+.btn-hitam{background:#111;color:#facc15}.btn-kuning{background:#facc15}.btn-hijau{background:#16a34a;color:#fff}.btn-abu{background:#eee}.btn-merah{background:#ef4444;color:#fff}
+.inp{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0}
+.pill{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.modal{position:fixed;inset:0;background:#fff;z-index:9999;overflow-y:auto;padding:12px;display:none}
+.modal.open{display:block}
+.hide{display:none!important}
+.popup-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999999;display:none;align-items:center;justify-content:center;padding:20px}
+.popup-bg.open{display:flex}
+.popup-box{background:#fff;border-radius:16px;width:100%;max-width:360px;overflow:hidden;text-align:center}
+.popup-head{background:#111;color:#facc15;padding:14px;font-weight:800}
+.popup-body{padding:16px;white-space:pre-line}
+.driver-card{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #ddd;border-radius:14px;padding:10px;margin:6px 0}
+.driver-card.on{border-color:#111!important;background:#fef08a!important}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:200;max-width:520px;margin:0 auto}
+.nav button{flex:1;border:0;background:none;padding:12px 0;font-weight:800;cursor:pointer}
+.nav button.on{color:#eab308}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.menu-item{background:#fff;border-radius:14px;padding:10px 4px;cursor:pointer;border:2px solid #eee;font-size:11px;font-weight:800}
+.menu-item.on{border-color:#111!important;background:#fef08a!important}
+.ongkir-item{flex:1;background:#fff;border:2px solid #ddd;border-radius:12px;padding:10px;text-align:center;font-weight:800;cursor:pointer}
+.ongkir-item.on{border-color:#111!important;background:#fef08a!important}
+.row{display:flex;gap:6px}.row>*{flex:1}
+.star{font-size:32px;cursor:pointer;padding:4px}
+.star.on{color:#facc15}
+.badge-online{background:#16a34a;color:#fff;font-size:10px;padding:3px 7px;border-radius:20px}
+</style></head>
+<body>
+<div id="loginPage" class="wrap" style="padding-top:22px">
+<div class="card" style="text-align:center;padding:22px 14px">
+<div style="font-size:44px">🛵💨</div><h2 style="margin:6px 0">NGACIRRR</h2><p style="font-size:13px">Ojeg Online Warga Cicurug<br>Saingan Gojek & Grab - Tapi Langkung Deukeut!</p>
+<input id="namaInput" class="inp" placeholder="Isi Nama Anjeun...">
+<select id="peranInput" class="inp"><option value="PENUMPANG">PENUMPANG - Pesan Ojeg</option><option value="DRIVER">DRIVER - Narik Penumpang</option><option value="BOS">BOS NGACIRRR</option></select>
+<button class="btn btn-hitam" onclick="masuk()">✅ MASUK NGACIRRR</button>
+<div id="masukLagiBox" class="hide" style="margin-top:14px;background:#fef08a;border-radius:12px;padding:12px"><b>✨ Selamat datang di Ngacirrr!</b><div id="namaLama" style="font-size:20px;font-weight:800"></div><div id="peranLama" style="font-size:12px"></div><button class="btn btn-hitam" onclick="masukLagi()">✅ MASUK KEMBALI</button></div>
+</div></div>
+<div id="mainPage" class="hide">
+<div class="top"><b>🛵 NGACIRRR ▼</b><br><small>🟢 <b id="peranTxt">PENUMPANG</b> • <span id="namaTop"></span> • Cicurug</small><button onclick="keluar()" style="float:right;background:#ef4444;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-weight:800">KELUAR</button></div>
+<div class="wrap">
+<div class="card"><b>Hayang Ka Mana, Lur? 🔍</b><input class="inp" placeholder="🔍 Cari: Pasar, Stasiun, Sekolah..." oninput="cariDriver(this.value)"><div style="font-size:12px">📍 Jemput: <b id="lokasiTxt">Lokasi Saya Ayeuna - Cicurug</b></div></div>
+<div class="card"><div class="menu-grid">
+<div class="menu-item on" id="menu-OJEG" onclick="pilihLayanan('OJEG')">🛵<br>Ojeg<br>Penumpang</div>
+<div class="menu-item" id="menu-PAKET" onclick="pilihLayanan('PAKET')">📦<br>Antar<br>Paket</div>
+<div class="menu-item" id="menu-BELANJA" onclick="pilihLayanan('BELANJA')">🛒<br>Antar<br>Belanja</div>
+<div class="menu-item" onclick="bukaRiwayat()">📦<br>Riwayat<br>Orderan</div></div>
+<div style="font-size:12px;margin-top:8px" id="layananInfo">🛵 Ojeg Penumpang: Driver jemput, anjeun naek, diantar ka tujuan!</div></div>
+<div id="boxPesan" class="card"><b id="judulPesan">📍 PESEN OJEG - NARIK PENUMPANG:</b>
+<label style="font-size:13px">📍 Titik Jemput:</label><input id="dariInput" class="inp" placeholder="Cth: Pasar Ummat - Gerbang Utama">
+<label style="font-size:13px">🎯 Tujuan:</label><input id="keInput" class="inp" placeholder="Cth: Kp. Cicurug RT 01, Cicurug">
+<div id="boxPaket" class="hide"><label style="font-size:13px">📦 Nama Barang / Paket:</label><input id="paketInput" class="inp" placeholder="Cth: Minyak Goreng 2 Liter / Dokumen"></div>
+<label style="font-size:13px">Jarak / Ongkir:</label><div class="row">
+<div class="ongkir-item on" id="ongkir-5000" onclick="pilihOngkir(5000)">Deket<br>Rp 5.000<br><small>1-2 km</small></div>
+<div class="ongkir-item" id="ongkir-10000" onclick="pilihOngkir(10000)">Sedeng<br>Rp 10.000<br><small>3-5 km</small></div>
+<div class="ongkir-item" id="ongkir-15000" onclick="pilihOngkir(15000)">Jauh<br>Rp 15.000<br><small>5-10 km</small></div></div>
+<div style="background:#fef08a;border-radius:10px;padding:10px;margin-top:10px;text-align:center"><b>Total Ongkir: <span id="ongkirTxt">Rp 5.000</span></b><br><small id="bayarInfo">Bayar ka Driver - Cash / Transfer / QRIS!</small></div>
+<label style="font-size:13px">Cara Bayar ka Driver:</label><select id="bayarInput" class="inp"><option value="Cash">💵 Cash - Bayar di Tempat</option><option value="Transfer">💳 Transfer - Ka Driver</option><option value="QRIS">📱 QRIS - Scan Driver</option></select>
+<button class="btn btn-hitam" onclick="pesanNgacirrr()">🛵 PESEN NGACIRRR AYEUNA!</button></div>
+<div id="boxDriver" class="card hide" style="background:#fef08a;text-align:center"><b>🛵 PANEL DRIVER</b><div id="driverStatusTxt">Status: 🟢 Online - Siap Narik!</div><button class="btn btn-hitam" style="margin-top:8px" onclick="toggleOnline()">🟢 ONLINE / OFFLINE</button><div style="font-size:13px;margin-top:8px">Trip Hari Ini: <b id="tripHariIni">0</b> • Pendapatan: <b id="pendapatanDriver">Rp 0</b></div></div>
+<div id="boxBos" class="card hide" style="background:#111;color:#fff;text-align:center"><b>👑 BOS NGACIRRR</b><div>Saldo Admin: <b id="saldoBos">Rp 0</b></div><small>Admin Rp 1.000 / trip - Ti Driver</small></div>
+<div class="card"><b>🛵 Driver Terdekat - Siap Narik:</b><div id="driverList"></div></div>
+<div class="card"><b>📦 Orderan Live:</b><div id="orderList"><p>Can aya orderan!</p></div></div>
+<div class="card"><b>📜 Riwayat Orderan Saya:</b><div id="riwayatList"><p>Can aya riwayat! Pesan ojeg heula!</p></div><button class="btn btn-abu" onclick="bukaRiwayat()">📦 LIHAT KABEH RIWAYAT ></button></div>
+</div></div>
+<div class="nav"><button class="on" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Beranda</button><button onclick="bukaRiwayat()">📦 Orderan</button><button onclick="bukaDriver()">🛵 Driver</button><button onclick="bukaProfil()">👤 Profil</button></div>
+<div id="modalRating" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalRating')">⬅ BALIK</button><div id="isiRating"></div></div>
+<div id="modalChat" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalChat')">⬅ BALIK</button><div id="isiChat"></div></div>
+<div id="popupPesan" class="popup-bg" onclick="tutupPopup()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-head">🛵 NGACIRRR!</div><div class="popup-body" id="popupIsi"></div><button class="btn btn-hitam" style="width:auto;padding:10px 30px;margin-bottom:14px" onclick="tutupPopup()">Oke</button></div></div>
+<script>
+let user=localStorage.getItem('ng_nama')||'';let peran=localStorage.getItem('ng_peran')||'PENUMPANG';
+let layanan='OJEG';let ongkirPilih=5000;let isOnline=true;let driverPilih=0;let ratingPilih=5;
+let drivers=[{nama:'Kang Ojeg',hp:'081234567890',motor:'Beat - F 1234 AB',trip:120,rating:5},{nama:'Kang Asep',hp:'081234567891',motor:'Vario - F 5678 CD',trip:98,rating:4.9},{nama:'Kang Budi',hp:'081234567892',motor:'Supra - F 9012 EF',trip:75,rating:4.8}];
+let orders=JSON.parse(localStorage.getItem('ng_orders')||'[]');
+let riwayat=JSON.parse(localStorage.getItem('ng_riwayat')||'[]');
+let saldoBos=parseInt(localStorage.getItem('ng_saldo_bos')||'0');
+let tripDriver=parseInt(localStorage.getItem('ng_trip_driver')||'0');
+let pendapatanDriver=parseInt(localStorage.getItem('ng_pendapatan_driver')||'0');
+function pesanUmmat(txt){document.getElementById('popupIsi').innerText=txt;document.getElementById('popupPesan').classList.add('open');}
+function tutupPopup(){document.getElementById('popupPesan').classList.remove('open');}
+function tutupModal(id){document.getElementById(id).classList.remove('open');}
+function simpanAll(){localStorage.setItem('ng_orders',JSON.stringify(orders));localStorage.setItem('ng_riwayat',JSON.stringify(riwayat));localStorage.setItem('ng_saldo_bos',saldoBos.toString());localStorage.setItem('ng_trip_driver',tripDriver.toString());localStorage.setItem('ng_pendapatan_driver',pendapatanDriver.toString());}
+function masuk(){let n=document.getElementById('namaInput').value.trim();let p=document.getElementById('peranInput').value;if(!n){n=user||p;if(p==='PENUMPANG'&&!user){pesanUmmat('Isi Nama heula!');return;}}user=n;peran=p;localStorage.setItem('ng_nama',n);localStorage.setItem('ng_peran',p);tampilUtama();}
+function masukLagi(){tampilUtama();}
+function tampilUtama(){document.getElementById('loginPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');document.getElementById('peranTxt').innerText=peran;document.getElementById('namaTop').innerText=user;document.getElementById('boxDriver').classList.toggle('hide',peran!=='DRIVER');document.getElementById('boxBos').classList.toggle('hide',peran!=='BOS');document.getElementById('saldoBos').innerText='Rp '+saldoBos.toLocaleString('id-ID');document.getElementById('tripHariIni').innerText=tripDriver;document.getElementById('pendapatanDriver').innerText='Rp '+pendapatanDriver.toLocaleString('id-ID');renderDriver();renderOrder();renderRiwayat();}
+function keluar(){document.getElementById('mainPage').classList.add('hide');document.getElementById('loginPage').classList.remove('hide');if(user){document.getElementById('namaLama').innerText=user;document.getElementById('peranLama').innerText='Peran: '+peran;document.getElementById('masukLagiBox').classList.remove('hide');}}
+function pilihLayanan(l){layanan=l;document.querySelectorAll('.menu-item').forEach(e=>e.classList.remove('on'));let el=document.getElementById('menu-'+l);if(el)el.classList.add('on');document.getElementById('boxPaket').classList.toggle('hide',l!=='PAKET'&&l!=='BELANJA');document.getElementById('judulPesan').innerText=l==='OJEG'?'📍 PESEN OJEG - NARIK PENUMPANG:':l==='PAKET'?'📦 ANTAR PAKET / BARANG:':'🛒 ANTAR BELANJA PASAR:';document.getElementById('layananInfo').innerText=l==='OJEG'?'🛵 Ojeg Penumpang: Driver jemput, anjeun naek, diantar ka tujuan!':l==='PAKET'?'📦 Antar Paket: Driver jemput barang, antar ka tujuan!':'🛒 Antar Belanja: Driver belanja di Pasar, antar ka imah!';}
+function pilihOngkir(v){ongkirPilih=v;document.querySelectorAll('.ongkir-item').forEach(e=>e.classList.remove('on'));document.getElementById('ongkir-'+v).classList.add('on');document.getElementById('ongkirTxt').innerText='Rp '+v.toLocaleString('id-ID');}
+function cariDriver(v){if(!v)return;document.getElementById('keInput').value=v;}
+function pesanNgacirrr(){let dari=document.getElementById('dariInput').value.trim();let ke=document.getElementById('keInput').value.trim();let bayar=document.getElementById('bayarInput').value;let paket=document.getElementById('paketInput')?document.getElementById('paketInput').value.trim():'';if(!dari||!ke){pesanUmmat('Isi heula Jemput + Tujuan!');return;}let drv=drivers[driverPilih];let o={id:Date.now().toString(),penumpang:user||'Penumpang',layanan:layanan,dari:dari,ke:ke,paket:paket,ongkir:ongkirPilih,bayar:bayar,driver:drv.nama,hp:drv.hp,motor:drv.motor,status:'OTW JEMPUT',waktu:new Date().toLocaleString('id-ID')};orders.push(o);simpanAll();renderOrder();pesanUmmat('✅ NGACIRRR Dipesen!\n\n'+layanan+': '+dari+' -> '+ke+(paket?'\nBarang: '+paket:'')+'\nDriver: '+drv.nama+' - '+drv.motor+'\nOngkir: Rp '+ongkirPilih.toLocaleString('id-ID')+' ('+bayar+')\n\nDriver OTW Jemput!');}
+function renderDriver(){document.getElementById('driverList').innerHTML=drivers.map((d,i)=>`<div class="driver-card ${i===driverPilih?'on':''}" onclick="pilihDriver(${i})"><div style="font-size:36px">🛵</div><div style="flex:1"><b>${d.nama}</b> • <span class="badge-online">Online</span><br><small>${d.motor} • ${d.trip} Trip • ⭐ ${d.rating}<br>WA: ${d.hp} • 2 menit deui datang!</small></div><div style="text-align:right"><button class="btn btn-hitam" style="width:auto;padding:8px 12px" onclick="event.stopPropagation();pilihDriver(${i})">${i===driverPilih?'✅ DIPILIH':'PILIH'}</button><br><button class="btn btn-abu" style="width:auto;padding:6px 10px;margin-top:4px" onclick="event.stopPropagation();chatDriver('${d.nama}','${d.hp}')">💬 Chat</button></div></div>`).join('');}
+function pilihDriver(i){driverPilih=i;renderDriver();pesanUmmat('🛵 Driver '+drivers[i].nama+' dipilih!\n\nMotor: '+drivers[i].motor+'\nWA: '+drivers[i].hp+'\n\nMangga isi Tujuan, teras PESEN!');}
+function renderOrder(){if(!orders.length){document.getElementById('orderList').innerHTML='<p>Can aya orderan!</p>';return;}document.getElementById('orderList').innerHTML=orders.slice().reverse().map(o=>`<div class="card"><b>🛵 ${o.status} - ${o.penumpang}</b><br><small>${o.layanan}: ${o.dari} -> ${o.ke}${o.paket?'<br>Barang: '+o.paket:''}<br>Driver: ${o.driver} • ${o.motor} • Ongkir: Rp ${o.ongkir.toLocaleString('id-ID')} (${o.bayar})<br>${o.waktu}</small><br><div class="row" style="margin-top:6px">${(peran==='DRIVER'||peran==='BOS')?`<button class="btn btn-hitam" onclick="updateOrder('${o.id}')">✅ UPDATE - OTW / SAMPE!</button>`:''}<button class="btn btn-abu" onclick="chatDriver('${o.driver}','${drivers[0].hp}')">💬 CHAT DRIVER</button><button class="btn btn-hijau" onclick="telpDriver('${o.driver}','${drivers[0].hp}')">📞 TELEPON</button></div></div>`).join('');}
+function updateOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;if(o.status==='OTW JEMPUT'){o.status=o.layanan==='OJEG'?'PENUMPANG NAIK - OTW ANTAR':'BARANG DIJEMPUT - OTW ANTAR';}else if(o.status.includes('OTW ANTAR')){o.status='SAMPE - BERES';riwayat.push(o);orders=orders.filter(x=>x.id!==id);tripDriver++;pendapatanDriver+=o.ongkir;saldoBos+=1000;document.getElementById('saldoBos').innerText='Rp '+saldoBos.toLocaleString('id-ID');document.getElementById('tripHariIni').innerText=tripDriver;document.getElementById('pendapatanDriver').innerText='Rp '+pendapatanDriver.toLocaleString('id-ID');simpanAll();renderOrder();renderRiwayat();bukaRating(o);return;}simpanAll();renderOrder();pesanUmmat('✅ Status diupdate: '+o.status);}
+function bukaRating(o){document.getElementById('isiRating').innerHTML=`<h2>⭐ Kasih Rating Driver!</h2><p>Driver: <b>${o.driver}</b><br>${o.dari} -> ${o.ke}<br>Ongkir: Rp ${o.ongkir.toLocaleString('id-ID')}</p><div style="text-align:center" id="bintangBox"><span class="star on" onclick="pilihBintang(1,this)">⭐</span><span class="star on" onclick="pilihBintang(2,this)">⭐</span><span class="star on" onclick="pilihBintang(3,this)">⭐</span><span class="star on" onclick="pilihBintang(4,this)">⭐</span><span class="star on" onclick="pilihBintang(5,this)">⭐</span></div><input id="komenRating" class="inp" placeholder="Komen keur Driver... Cth: Driver ramah, gancang!"><button class="btn btn-hitam" onclick="kirimRating('${o.id}')">✅ KIRIM RATING!</button>`;document.getElementById('modalRating').classList.add('open');}
+function pilihBintang(n,el){ratingPilih=n;document.querySelectorAll('.star').forEach((s,i)=>{s.classList.toggle('on',i<n);});}
+function kirimRating(id){let komen=document.getElementById('komenRating').value.trim()||'Driver mantap!';let r=riwayat.find(x=>x.id===id);if(r){r.rating=ratingPilih;r.komen=komen;}simpanAll();tutupModal('modalRating');renderRiwayat();pesanUmmat('✅ Hatur nuhun!\n\nRating ⭐ '+ratingPilih+' keur Driver!\nKomen: '+komen);}
+function renderRiwayat(){if(!riwayat.length){document.getElementById('riwayatList').innerHTML='<p>Can aya riwayat!</p>';return;}document.getElementById('riwayatList').innerHTML=riwayat.slice().reverse().slice(0,3).map(o=>`<div class="card"><b>${o.layanan}: ${o.dari} -> ${o.ke}</b><br><small>Driver: ${o.driver} • Rp ${o.ongkir.toLocaleString('id-ID')} • ${o.status}<br>${o.rating?'⭐ '.repeat(o.rating)+' • '+(o.komen||''):''}</small><br><button class="btn btn-kuning" style="margin-top:6px" onclick="pesanDeui('${o.id}')">🔁 PESEN DEUI RUTE IEU!</button></div>`).join('');}
+function pesanDeui(id){let o=riwayat.find(x=>x.id===id);if(!o)return;document.getElementById('dariInput').value=o.dari;document.getElementById('keInput').value=o.ke;pilihOngkir(o.ongkir);window.scrollTo({top:0,behavior:'smooth'});pesanUmmat('🔁 Rute '+o.dari+' -> '+o.ke+' tos diisi!\nMangga pencet PESEN NGACIRRR!');}
+function chatDriver(nama,hp){document.getElementById('isiChat').innerHTML=`<div class="card"><h3>💬 Chat - ${nama}</h3><div id="chatIsi"><div style="background:#eee;padding:10px;border-radius:12px;margin:6px 0"><b>${nama}:</b> Siap lur, abdi OTW!</div></div><input id="chatInput" class="inp" placeholder="Ketik pesan ka ${nama}..."><button class="btn btn-hitam" onclick="kirimChat('${nama}')">📩 KIRIM</button><a href="https://wa.me/${hp.replace(/^0/,'62')}" target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;text-align:center;margin-top:8px">💬 LANJUT KA WA - ${hp}</a></div>`;document.getElementById('modalChat').classList.add('open');}
+function kirimChat(nama){let v=document.getElementById('chatInput').value.trim();if(!v){pesanUmmat('Ketik heula!');return;}document.getElementById('chatIsi').innerHTML+=`<div style="background:#dcfce7;padding:10px;border-radius:12px;margin:6px 0"><b>${user}:</b> ${v}</div>`;document.getElementById('chatInput').value='';}
+function telpDriver(nama,hp){pesanUmmat('📞 Telepon Driver '+nama+'\n\nNo HP: '+hp+'\n\nPencet Oke, langsung nelpon via HP anjeun!');setTimeout(()=>{window.location.href='tel:'+hp;},800);}
+function toggleOnline(){isOnline=!isOnline;document.getElementById('driverStatusTxt').innerText='Status: '+(isOnline?'🟢 Online - Siap Narik!':'🔴 Offline - Istirahat!');pesanUmmat(isOnline?'🟢 Driver ONLINE!':'🔴 Driver OFFLINE!');}
+function bukaRiwayat(){window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});renderRiwayat();}
+function bukaDriver(){window.scrollTo({top:400,behavior:'smooth'});}
+function bukaProfil(){pesanUmmat('👤 Profil: '+user+' ('+peran+')\n\nTrip: '+riwayat.length+'x\nDriver langganan: Kang Ojeg');}
+if(user){document.getElementById('namaLama').innerText=user;document.getElementById('peranLama').innerText='Peran: '+peran;document.getElementById('masukLagiBox').classList.remove('hide');}
+</script></body></html>
