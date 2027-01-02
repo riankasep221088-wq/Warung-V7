@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Pasar Usaha Kesejahteraan Ummat</title>
+<title>Pasar Ummat</title>
 <style>
 *{box-sizing:border-box!important;max-width:100%}
 body{margin:0;font-family:Arial,sans-serif;background:#e8f5e9;overflow-x:hidden;color:#222}
@@ -30,6 +30,9 @@ button,input,select,textarea{font-family:inherit}
 .modal .badge-buka{position:absolute!important}
 .lapak{border-radius:10px;padding:8px;text-align:center;font-size:11px;font-weight:800;color:#fff;cursor:pointer;min-height:62px}
 .hide{display:none!important}
+.menu-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:none}
+.menu-box{background:#fff;width:270px;height:100%;padding:16px;overflow-y:auto}
+.menu-box .btn{text-align:left;margin:6px 0}
 </style></head>
 <body>
 
@@ -37,7 +40,7 @@ button,input,select,textarea{font-family:inherit}
 <div id="loginPage" class="wrap" style="padding-top:22px">
 <div class="card" style="text-align:center;padding:22px 14px">
 <div style="font-size:32px">🛒</div>
-<h2 style="margin:6px 0">Pasar Usaha<br>Kesejahteraan Ummat</h2>
+<h2 style="margin:6px 0">Pasar Ummat</h2>
 <p style="font-size:13px;color:#555">Wilujeng Sumping! Asup jadi PEMBELI, bisa nempo + meli!</p>
 <input id="namaInput" class="inp" placeholder="Isi Nama Anjeun... Contoh: Andri">
 <select id="peranInput" class="inp"><option value="PEMBELI">PEMBELI - LIHAT + BELI</option><option value="PENJUAL">PENJUAL - BUKA LAPAK</option><option value="BOS">BOS PENGELOLA</option></select>
@@ -52,12 +55,12 @@ button,input,select,textarea{font-family:inherit}
 
 <!-- UTAMA -->
 <div id="mainPage" class="hide">
-<div class="top"><button onclick="toggleMenu()" style="background:#fff;border:0;border-radius:8px;padding:8px">☰</button><div><b>PASAR USAHA<br>Kesejahteraan Ummat ▼</b><br><span>🟢 <span id="onlineTxt">13 Online</span> • 👁️ <span id="pengunjungTxt">146 Pengunjung</span></span></div><button onclick="bukaKeranjang()" style="margin-left:auto;background:#facc15;border:0;border-radius:10px;padding:9px;font-weight:800">🛒 Keranjang <span id="cartCount">0</span></button><button onclick="keluar()" style="background:#ef4444;color:#fff;border:0;border-radius:10px;padding:9px;font-weight:800">KELUAR</button></div>
+<div class="top"><button onclick="toggleMenu()" style="background:#fff;border:0;border-radius:8px;padding:8px">☰</button><div><b>Pasar Ummat ▼</b><br><span>🟢 <span id="onlineTxt">13 Online</span> • 👁️ <span id="pengunjungTxt">146 Pengunjung</span></span></div><button onclick="bukaKeranjang()" style="margin-left:auto;background:#facc15;border:0;border-radius:10px;padding:9px;font-weight:800">🛒 Keranjang <span id="cartCount">0</span></button><button onclick="keluar()" style="background:#ef4444;color:#fff;border:0;border-radius:10px;padding:9px;font-weight:800">KELUAR</button></div>
 <div class="wrap">
 <input class="inp" placeholder="🔍 Cari beras, fashion, kue..." oninput="cari(this.value)">
 <div class="row"><button class="btn btn-kuning">⭐ NGACIRR - OJEG ONLINE</button><button class="btn btn-hitam">🛒 PASAR ONLINE</button></div>
 <div class="card" style="background:#fef9c3;text-align:center"><b>🎉 GRATIS LAPAK 3 BULAN!<br>100 Pedagang Pertama!</b><button class="btn btn-hijau" style="margin-top:8px" onclick="ambilLapak()">AMBIL LAPAK GRATIS!</button><div class="pill" style="margin-top:8px">👁️ Total Pengunjung 146 • Rame! • 2 Buka</div></div>
-<div class="card" style="background:#16a34a;color:#fff;text-align:center"><h3 style="margin:0;color:#facc15">Pasar Usaha<br>Kesejahteraan Ummat</h3><button class="btn" style="background:#fff;width:auto;padding:8px 16px;margin-top:8px" onclick="keBlok()">Belanja Sekarang ></button></div>
+<div class="card" style="background:#16a34a;color:#fff;text-align:center"><h3 style="margin:0;color:#facc15">Pasar Ummat</h3><button class="btn" style="background:#fff;width:auto;padding:8px 16px;margin-top:8px" onclick="keBlok()">Belanja Sekarang ></button></div>
 
 <div class="card"><b>🏆 PILIH KELAS LAPAK</b>
 <div style="background:#fb923c;border-radius:10px;padding:10px;margin-top:8px"><b>💎 ISTIMEWA - Rp 300rb / Bln - Lapak 1-5 - Gerbang Utama</b><br>✅ Mawar + Gedung ✅ Mahkota + Banner ✅ Unlimited ✅ Video ✅ LIVE Tiap Poe ✅ No.1<br><small>Pang mahal, kudu rajin LIVE!</small></div>
@@ -70,7 +73,7 @@ button,input,select,textarea{font-family:inherit}
 <select class="inp" id="kecSelect"><option>Pilih Kecamatan - Semua</option><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Nagrak</option><option>Ciambar</option><option>Cisaat</option><option>Kadudampit</option><option>Sukabumi</option><option>Sukaraja</option><option>Cireunghas</option><option>Gunungguruh</option><option>Bojonggenteng</option></select>
 <div style="font-size:12px">📍 Lokasi: <span id="lokTxt">Kabupaten Sukabumi - 46 Kecamatan</span></div></div>
 
-<div class="card"><b>🗺️ Denah Lokasi Pasar</b><div style="font-size:12px">Pasar Usaha Kesejahteraan Ummat &nbsp; 🧭 UTARA</div>
+<div class="card"><b>🗺️ Denah Lokasi Pasar</b><div style="font-size:12px">Pasar Ummat &nbsp; 🧭 UTARA</div>
 <div class="grid5" id="blokGrid"></div><div class="jalan">JALAN UTAMA</div><div class="grid5" id="blokGrid2"></div><div class="jalan">JALAN UTAMA</div><div class="grid5" id="blokGrid3"></div>
 <div style="background:#16a34a;color:#fff;text-align:center;padding:10px;border-radius:10px;margin-top:8px;font-weight:800">GERBANG UTAMA 🚪</div>
 <p style="font-size:12px;text-align:center">Klik Blok kanggo buka 50 Lapak + Tempo Nu Posting!</p></div>
@@ -88,6 +91,20 @@ button,input,select,textarea{font-family:inherit}
 
 <div class="nav"><button class="on" onclick="showTab('beranda',this)">🏠 Beranda</button><button onclick="showTab('blok',this)">🗺️ Blok</button><button onclick="showTab('chat',this)">💬 Chat</button></div>
 
+<!-- MENU DRAWER AKTIF -->
+<div id="menuDrawer" class="menu-bg" onclick="tutupMenu()">
+<div class="menu-box" onclick="event.stopPropagation()">
+<b style="font-size:19px">🛒 Pasar Ummat</b><br><small>Wilujeng Sumping, <span id="menuNama">Andri</span>!</small><hr>
+<button class="btn btn-abu" onclick="tutupMenu();window.scrollTo({top:0,behavior:'smooth'})">🏠 Beranda</button>
+<button class="btn btn-abu" onclick="tutupMenu();keBlok()">🗺️ Blok / Denah Pasar</button>
+<button class="btn btn-abu" onclick="tutupMenu();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">💬 Warung Kopi / Chat</button>
+<button class="btn btn-abu" onclick="tutupMenu();bukaKeranjang()">🛒 Keranjang</button>
+<button class="btn btn-abu" onclick="tutupMenu();ambilLapak()">⭐ Ambil Lapak Gratis</button>
+<button class="btn btn-abu" onclick="tutupMenu();bukaToko()">🏪 Toko Saya - BUDI</button>
+<button class="btn btn-abu" onclick="tutupMenu();alert('Profil: '+(user||'Andri')+' - '+(peran||'PEMBELI'))">👤 Profil Saya</button>
+<button class="btn btn-hitam" onclick="tutupMenu()">⬅ TUTUP MENU</button>
+</div></div>
+
 <!-- MODAL BLOK -->
 <div id="modalBlok" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalBlok')">⬅ BALIK KA DENAH</button><div id="isiBlok"></div><button class="btn btn-hitam" onclick="tutupModal('modalBlok')">TUTUP</button></div>
 <!-- MODAL TOKO -->
@@ -100,18 +117,20 @@ let user=localStorage.getItem('pu_nama')||'';let peran=localStorage.getItem('pu_
 let posts=JSON.parse(localStorage.getItem('pu_posts')||'[{"nama":"BUDI","teks":"Minyak goreng 2 liter","harga":30000,"stok":10,"img":"https://via.placeholder.com/400x220?text=Minyak+Goreng"},{"nama":"PEMBELI","teks":"Assalamualaikum kumaha damang","harga":0,"stok":0,"img":""}]');
 let chats=JSON.parse(localStorage.getItem('pu_chats')||'[{"nama":"Rina","teks":"Aya nu ngajual kopi hideung te? Hoyong ngopi bareng!"},{"nama":"Bos Rian","teks":"Wilujeng sumping ka Pasar Ummat! Mangga ngobrol, nanya, cerita di dieu!"}]');
 let cart=JSON.parse(localStorage.getItem('pu_cart')||'[]');
-let bloks=[['A','Sembako','#16a34a','👕'],['B','Fashion','#ec4899','👗'],['C','Kue','#f97316','🍰'],['D','Sayur','#22c55e','🥬'],['E','HP & Elektronik','#3b82f6','📱'],['F','Jasa & Laundry','#9333ea','🧺'],['G','Kontrakan','#78350f','🏠'],['H','Obat & Herbal','#14b8a6','🌿'],['I','Buah-Buahan','#ef4444','🍎'],['J','Ikan & Daging','#06b6d4','🐟'],['K','Bumbu & Rempah','#a16207','🌶️'],['L','Kerajinan','#db2777','🧶'],['M','Mainan Anak','#f59e0b','🧸'],['N','Kosmetik','#ec4899','💄'],['O','Kuliner & Makanan','#16a34a','🍜']];
-function renderBlok(){let h='';bloks.slice(0,5).forEach((b,i)=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>${b[0]=='A'?'1 / 50 Isi<br>49 Kosong':'0 / 50 Isi<br>50 Kosong'}</small></div>`);document.getElementById('blokGrid').innerHTML=h;h='';bloks.slice(5,10).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid2').innerHTML=h;h='';bloks.slice(10,15).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid3').innerHTML=h;}
+let bloks=[['A','Sembako','#16a34a'],['B','Fashion','#ec4899'],['C','Kue','#f97316'],['D','Sayur','#22c55e'],['E','HP & Elektronik','#3b82f6'],['F','Jasa & Laundry','#9333ea'],['G','Kontrakan','#78350f'],['H','Obat & Herbal','#14b8a6'],['I','Buah-Buahan','#ef4444'],['J','Ikan & Daging','#06b6d4'],['K','Bumbu & Rempah','#a16207'],['L','Kerajinan','#db2777'],['M','Mainan Anak','#f59e0b'],['N','Kosmetik','#ec4899'],['O','Kuliner & Makanan','#16a34a']];
+function renderBlok(){let h='';bloks.slice(0,5).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>${b[0]=='A'?'1 / 50 Isi<br>49 Kosong':'0 / 50 Isi<br>50 Kosong'}</small></div>`);document.getElementById('blokGrid').innerHTML=h;h='';bloks.slice(5,10).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid2').innerHTML=h;h='';bloks.slice(10,15).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid3').innerHTML=h;}
 function renderPosts(){let h='';posts.forEach((p,idx)=>{h+=`<div class="post"><span class="badge-buka">BUKA - AKTIF</span><b>👤 ${p.nama}</b><br><small>1/1/2027 • Sembako • PEMBELI BISA LIHAT + BELI • Lapak 50 • EKONOMI • Stok: ${p.stok}</small><p>${p.teks}</p>${p.img?`<img src="${p.img}">`:''}<p><b>Rp ${p.harga?p.harga.toLocaleString('id-ID'):'0'}</b></p><div class="row"><button class="btn btn-abu" onclick="suka(this)">❤️ Suka (2)</button><button class="btn btn-abu">💬 Komentar</button><button class="btn btn-hijau" onclick="beli(${idx})">+ BELI • Stok ${p.stok}</button><button class="btn btn-abu">↗️ Bagikan</button></div><input class="inp" placeholder="Tulis komentar..."><button class="btn btn-hijau" onclick="alert('Komentar terkirim!')">KIRIM</button></div>`});document.getElementById('postList').innerHTML=h;}
 function renderChat(){document.getElementById('chatList').innerHTML=chats.map(c=>`<div><b>${c.nama}:</b> ${c.teks}</div>`).join('');}
 function renderCart(){document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=cart.length+' Pesanan';let tot=cart.reduce((a,b)=>a+b.harga,0);document.getElementById('cartRp').innerText='Rp '+tot.toLocaleString('id-ID');document.getElementById('isiCart').innerHTML=cart.length?cart.map(c=>`<div class="card">${c.teks} - Rp ${c.harga.toLocaleString('id-ID')}</div>`).join(''):'<p>Keranjang masih kosong! Belanja heula!</p>';}
-function masuk(){let n=document.getElementById('namaInput').value.trim();if(!n){alert('Isi Nama heula!');return;}user=n;peran=document.getElementById('peranInput').value;localStorage.setItem('pu_nama',n);localStorage.setItem('pu_peran',peran);tampilUtama();}
-function masukLagi(){tampilUtama();}
+function masuk(){let n=document.getElementById('namaInput').value.trim();if(!n){alert('Isi Nama heula!');return;}user=n;peran=document.getElementById('peranInput').value;localStorage.setItem('pu_nama',n);localStorage.setItem('pu_peran',peran);document.getElementById('menuNama').innerText=n;tampilUtama();}
+function masukLagi(){document.getElementById('menuNama').innerText=user||'Andri';tampilUtama();}
 function gantiNama(){document.getElementById('masukLagiBox').classList.add('hide');localStorage.removeItem('pu_nama');}
 function tampilUtama(){document.getElementById('loginPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');renderBlok();renderPosts();renderChat();renderCart();window.scrollTo(0,0);}
-function keluar(){document.getElementById('mainPage').classList.add('hide');document.getElementById('loginPage').classList.remove('hide');if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');}}
+function keluar(){tutupMenu();document.getElementById('mainPage').classList.add('hide');document.getElementById('loginPage').classList.remove('hide');if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');}}
+function toggleMenu(){document.getElementById('menuDrawer').style.display='block';document.getElementById('menuNama').innerText=user||'Andri';}
+function tutupMenu(){document.getElementById('menuDrawer').style.display='none';}
 function bukaBlok(nama){let h=`<h2 style="background:#166534;color:#fff;padding:12px;border-radius:12px">BLOK ${nama} - SEMBAKO<br><small>Cicurug • 50 Lapak • Isi: 1 • Kosong: 49 • 1 Buka • 0 Tutup • 49 Kosong</small></h2><div class="card"><b>SAHA WAE NU POSTING DI BLOK ${nama}?</b><br>Klik toko kanggo buka profil!<div class="post" onclick="bukaToko()"><b>👤 BUDI</b> <span class="pill">BUKA - AKTIF</span><br><small>1/1/2027 • Sembako • Lapak 50 • EKONOMI</small><p>Minyak goreng 2 liter<br><b>Rp 30.000</b></p></div></div><p><b>KELAS LAPAK:</b> 1-5 ISTIMEWA 300rb • 6-15 VIP 150rb • 16-30 MENENGAH 50rb • 31-50 EKONOMI GRATIS</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">`;for(let i=1;i<=50;i++){let cls=i<=5?'ISTIMEWA':i<=15?'VIP':i<=30?'MENENGAH':'EKONOMI';let col=i<=5?'#a21caf':i<=15?'#f59e0b':i<=30?'#3b82f6':'#16a34a';let hrp=i<=5?'Rp 300.000':i<=15?'Rp 150.000':i<=30?'Rp 50.000':'Rp 20.000';let isi=i==50?'BUDI<br>Minyak<br>goreng':'KOSONG';h+=`<div class="lapak" style="background:${col}" onclick="${i==50?'bukaToko()':''}">Lapak ${i}<br>${cls}<br>${isi}<br>${hrp}</div>`}h+='</div>';document.getElementById('isiBlok').innerHTML=h;document.getElementById('modalBlok').classList.add('open');window.scrollTo(0,0);}
-function bukaToko(){document.getElementById('isiToko').innerHTML=`<div class="card" style="background:#4ade80;text-align:center"><b>UPLOAD / GANTI FOTO PROFIL</b><h2>👤 BUDI</h2><span class="pill">BUKA - AKTIF</span><p>Blok A • Lapak 50 • EKONOMI<br>Total Produk: 1 • ⭐ 5</p></div><div class="card"><b>DESKRIPSI TOKO - LENGKAP:</b><p>✅ Budi - Toko Amanah di Pasar Usaha Kesejahteraan Ummat<br>✅ Blok A - Lapak 50 - EKONOMI<br>✅ Barang Dijamin Asli & Berkualitas<br>✅ Harga Jujur, Bisa Nego Sopan<br>✅ Bisa COD / Diantar Ngacirr<br>✅ Fast Respon - Chat Aja!<br>✅ Barokah • Amanah • Maju</p><textarea class="inp" rows="4">Budi - Toko Amanah di Pasar Usaha Kesejahteraan Ummat. Blok A - Lapak 50 - EKONOMI. Barang Dijamin Asli & Berkualitas. Harga Jujur, Bisa Nego Sopan. Bisa COD / Diantar Ngacirr. Fast Respon - Chat Aja! Barokah - Amanah - Maju</textarea><button class="btn btn-hijau" onclick="alert('Deskripsi tersimpan!')">SIMPAN DESKRIPSI</button></div><div class="card" style="background:#fef08a"><b>MENU JUALAN - BUDI</b><div class="row"><button class="btn btn-hijau" onclick="tambahProduk()">+ TAMBAH PRODUK + HARGA + STOK</button><button class="btn" style="background:#ef4444;color:#fff" onclick="alert('Toko ditutup!')">TUTUP TOKO</button></div><p>Berlaku keur SAKABEH LAPAK!</p></div><div class="card"><b>KELAS EKONOMI - GRATIS 3 Bln, teras Rp 20.000</b><br>Max: 5 Produk • Video: Teu Bisa • LIVE: Teu Bisa • Hiasan: Hejo Sederhana</div><div class="card"><b>📦 SAGALA PRODUK - BUDI</b><div style="display:flex;gap:8px;align-items:center"><img src="https://via.placeholder.com/70x70?text=Minyak" style="width:70px;height:70px;border-radius:10px"><div><b>Minyak goreng 2 liter</b><br>Sembako • Stok: 10 • 🟢 Ready<br><b>Rp 30.000</b></div><span style="margin-left:auto">10</span></div></div>`;document.getElementById('modalToko').classList.add('open');}
+function bukaToko(){document.getElementById('isiToko').innerHTML=`<div class="card" style="background:#4ade80;text-align:center"><b>UPLOAD / GANTI FOTO PROFIL</b><h2>👤 BUDI</h2><span class="pill">BUKA - AKTIF</span><p>Blok A • Lapak 50 • EKONOMI<br>Total Produk: 1 • ⭐ 5</p></div><div class="card"><b>DESKRIPSI TOKO - LENGKAP:</b><p>✅ Budi - Toko Amanah di Pasar Ummat<br>✅ Blok A - Lapak 50 - EKONOMI<br>✅ Barang Dijamin Asli & Berkualitas<br>✅ Harga Jujur, Bisa Nego Sopan<br>✅ Bisa COD / Diantar Ngacirr<br>✅ Fast Respon - Chat Aja!<br>✅ Barokah • Amanah • Maju</p><textarea class="inp" rows="4">Budi - Toko Amanah di Pasar Ummat. Blok A - Lapak 50 - EKONOMI. Barang Dijamin Asli & Berkualitas. Harga Jujur, Bisa Nego Sopan. Bisa COD / Diantar Ngacirr. Fast Respon - Chat Aja! Barokah - Amanah - Maju</textarea><button class="btn btn-hijau" onclick="alert('Deskripsi tersimpan!')">SIMPAN DESKRIPSI</button></div><div class="card" style="background:#fef08a"><b>MENU JUALAN - BUDI</b><div class="row"><button class="btn btn-hijau" onclick="tambahProduk()">+ TAMBAH PRODUK + HARGA + STOK</button><button class="btn" style="background:#ef4444;color:#fff" onclick="alert('Toko ditutup!')">TUTUP TOKO</button></div><p>Berlaku keur SAKABEH LAPAK!</p></div><div class="card"><b>KELAS EKONOMI - GRATIS 3 Bln, teras Rp 20.000</b><br>Max: 5 Produk • Video: Teu Bisa • LIVE: Teu Bisa • Hiasan: Hejo Sederhana</div><div class="card"><b>📦 SAGALA PRODUK - BUDI</b><div style="display:flex;gap:8px;align-items:center"><img src="https://via.placeholder.com/70x70?text=Minyak" style="width:70px;height:70px;border-radius:10px"><div><b>Minyak goreng 2 liter</b><br>Sembako • Stok: 10 • 🟢 Ready<br><b>Rp 30.000</b></div><span style="margin-left:auto">10</span></div></div>`;document.getElementById('modalToko').classList.add('open');}
 function tutupModal(id){document.getElementById(id).classList.remove('open');}
 function keBlok(){window.scrollTo({top:document.body.scrollHeight*0.55,behavior:'smooth'});}
 function ambilLapak(){alert('Lapak GRATIS berhasil diambil! Mangga isi toko!');}
@@ -122,9 +141,9 @@ function bukaKeranjang(){renderCart();document.getElementById('modalCart').class
 function checkout(){if(!cart.length){alert('Keranjang kosong!');return;}alert('Pesanan terkirim! Total: '+document.getElementById('cartRp').innerText);cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
 function kosongCart(){cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
 function suka(el){el.innerText='❤️ Suka (3)';}
-function cari(v){/* filter sederhana - tetep tampil kabeh biar teu ilang */ renderPosts();}
+function cari(v){renderPosts();}
 function gantiKab(v){document.getElementById('lokTxt').innerText=v+' - 46 Kecamatan';}
 function showTab(t,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');if(t=='beranda')window.scrollTo({top:0,behavior:'smooth'});if(t=='blok')keBlok();if(t=='chat')window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});}
-function toggleMenu(){alert('Menu: Beranda • Blok • Chat • Keranjang');}
-if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');document.getElementById('namaInput').value=user;}
+function tambahProduk(){alert('Tambah produk - upload foto + harga + stok');}
+if(user){document.getElementById('namaLama').innerText=user;document.getElementById('masukLagiBox').classList.remove('hide');document.getElementById('namaInput').value=user;document.getElementById('menuNama').innerText=user;}
 </script></body></html>
