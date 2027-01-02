@@ -47,13 +47,13 @@ button,input,select,textarea{font-family:inherit}
 #modalDenah{background:#e8f5e9;padding:0}
 .denah-head{position:sticky;top:0;z-index:10;background:#166534;color:#fff;padding:12px;text-align:center}
 .denah-body{padding:12px;padding-bottom:90px;max-width:520px;margin:0 auto}
+.lokasi-aktif{background:#dcfce7!important;border:2px solid #16a34a!important}
 </style></head>
 <body>
 <div id="loginPage" class="wrap" style="padding-top:22px">
 <div class="card" style="text-align:center;padding:22px 14px">
 <div style="font-size:32px">🛒</div><h2 style="margin:6px 0">Pasar Ummat</h2>
 <p style="font-size:13px;color:#555">🌐 SERVER PUSAT AKTIF! Postingan nyambung ka 50 urang! PEMBELI ngan belanja + posting.</p>
-<!-- REVISI: INPUT NAMI TOS KOSONG, TEU AYA DEUI NAMI DIAN NU NEMPEL! -->
 <input id="namaInput" class="inp" placeholder="Isi Nama Anjeun...">
 <select id="peranInput" class="inp"><option value="PEMBELI">PEMBELI - LIHAT + BELI + POSTING</option><option value="PENJUAL">PENJUAL - BUKA LAPAK</option><option value="BOS">BOS PENGELOLA</option></select>
 <button class="btn btn-hijau" onclick="masuk()">✅ MASUK KE PASAR</button>
@@ -73,11 +73,13 @@ button,input,select,textarea{font-family:inherit}
 <div id="boxLapakKunci" class="card hide" style="background:#fee2e2;text-align:center"><b>🔒 AMBIL LAPAK - KHUSUS PENJUAL</b><p style="font-size:12px">Pembeli ngan bisa belanja + posting. Hoyong jualan? Keluar heula, daftar deui jadi PENJUAL!</p><button class="btn btn-hitam" onclick="keluarKePenjual()">🔄 DAFTAR JADI PENJUAL</button></div>
 <div class="card" style="background:#16a34a;color:#fff;text-align:center"><h3 style="margin:0;color:#facc15">Pasar Ummat</h3><p style="font-size:13px">🗺️ Denah tos pindah jadi menu nyalira - Full Layar!</p><button class="btn" style="background:#fff;width:auto;padding:10px 18px;margin-top:4px;font-weight:800" onclick="bukaDenah()">🗺️ BUKA DENAH PASAR - FULL LAYAR ></button><br><button class="btn" style="background:#facc15;width:auto;padding:8px 16px;margin-top:8px" onclick="keBlok()">Belanja Sekarang ></button></div>
 <div class="card"><b>📍 Pilih Lokasi:</b>
-<select class="inp" id="kabSelect" onchange="gantiKab(this.value)"><option>Kabupaten Sukabumi</option><option>Kabupaten Bogor</option><option>Kabupaten Cianjur</option><option>Kota Bandung</option></select>
-<select class="inp" id="kecSelect"><option>Pilih Kecamatan - Semua</option><option>Cicurug</option><option>Cibadak</option><option>Parungkuda</option><option>Nagrak</option><option>Ciambar</option><option>Cisaat</option><option>Kadudampit</option><option>Sukabumi</option><option>Sukaraja</option><option>Cireunghas</option><option>Gunungguruh</option><option>Bojonggenteng</option></select>
-<div style="font-size:12px">📍 Lokasi: <span id="lokTxt">Kabupaten Sukabumi - 46 Kecamatan</span></div></div>
+<select class="inp" id="kabSelect" onchange="gantiKab(this.value)"><option value="SEMUA">🌐 Semua Lokasi - Tempo Kabeh!</option><option value="Kabupaten Bogor">Kabupaten Bogor</option><option value="Kabupaten Sukabumi">Kabupaten Sukabumi</option><option value="Kabupaten Cianjur">Kabupaten Cianjur</option><option value="Kota Bandung">Kota Bandung</option></select>
+<select class="inp" id="kecSelect" onchange="filterLokasi()"><option value="SEMUA">🌐 Semua Kecamatan</option></select>
+<div style="font-size:12px">📍 Lokasi: <span id="lokTxt">🌐 Semua Lokasi - Kabeh Postingan Muncul</span></div>
+<button class="btn btn-hijau" onclick="resetLokasi()">🌐 SEMUA LOKASI - TEMPO KABEH!</button>
+<div id="infoFilter" style="font-size:12px;margin-top:8px;background:#f0fdf4;padding:8px;border-radius:8px">Nuju nampilkeun: <b id="jmlTampil">1</b> postingan di lokasi ieu</div></div>
 <div class="card"><b>📝 Postingan Hari Ini <span class="pill" id="jumlahPost">0 Postingan - Server Pusat</span></b>
-<p style="font-size:12px">🌐 Postingan ieu katingali ku SAKABEH 50 urang! ✅ PEMBELI BOLEH POSTING! 👆 Klik nami penjual kanggo tempo profil na!</p>
+<p style="font-size:12px">📍 Postingan ngan muncul mun lokasi na SAMA! Mun beda kecamatan, moal muncul! Klik 🌐 Semua Lokasi kanggo tempo kabeh! 👆 Klik nami penjual kanggo tempo profil na!</p>
 <b>Buat Postingan Baru:</b><input id="postInput" class="inp" placeholder="Naon nu rek di posting?">
 <div class="row"><button class="btn btn-hijau" onclick="buatPost('produk')">📸 FOTO / PRODUK + HARGA + STOK</button><button class="btn btn-kuning" onclick="buatPost('tulisan')">✏️ TULISAN DOANG</button></div>
 <div id="postList"><p>⏳ Ngambil postingan ti server...</p></div></div>
@@ -99,7 +101,6 @@ button,input,select,textarea{font-family:inherit}
 <button class="btn btn-hitam" onclick="tutupMenu();bukaKelas()">💰 ATUR HARGA LAPAK + VOUCHER</button></div>
 <div id="menuKunciPembeli" class="lock-box hide">🔒 MENU PEDAGANG DIKONCI<br><small>Pembeli ngan belanja + posting.<br>Hoyong jualan? Daftar jadi PENJUAL!</small><br><button class="btn btn-hitam" style="margin-top:8px" onclick="keluarKePenjual()">🔄 DAFTAR JADI PENJUAL</button></div>
 <div id="menuBosInfo" class="hide" style="background:#111;color:#fff;border-radius:10px;padding:10px;font-size:12px;margin:6px 0;text-align:center"><b>👑 BOS PENGELOLA</b><br>Anjeun ngatur pasar, teu jualan.<br>Klik nami penjual kanggo tempo profil na!<br>Denah di luhur bisa dibuka ku BOS oge!</div>
-<!-- REVISI: TOMBOL PROFIL SAYA TOS DI HAPUS! -->
 <button class="btn btn-hitam" onclick="tutupMenu()">⬅ TUTUP MENU</button>
 </div></div>
 <div id="modalKelas" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalKelas')">⬅ BALIK KA MENU</button><div id="isiKelas"></div><button class="btn btn-hitam" onclick="tutupModal('modalKelas')">TUTUP</button></div>
@@ -114,9 +115,18 @@ button,input,select,textarea{font-family:inherit}
 const firebaseConfig={apiKey:"AIzaSyD6vDma0Nt8FNGtRE-zc3doPIWSIaocRKE",authDomain:"pasar-ummat.firebaseapp.com",projectId:"pasar-ummat",storageBucket:"pasar-ummat.firebasestorage.app",messagingSenderId:"1088757004701",appId:"1:1088757004701:web:3c17a16e015283a1349774",measurementId:"G-NRGKNKJ0RY"};
 let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();}catch(e){console.log('Firebase gagal',e);}
 let user=localStorage.getItem('pu_nama')||'';let peran=localStorage.getItem('pu_peran')||'PEMBELI';
-let posts=[{nama:"BUDI",teks:"Minyak goreng 2 liter",harga:30000,stok:10,img:"https://via.placeholder.com/400x220?text=Minyak+Goreng"}];
+// DATA LOKASI - KECAMATAN PER KABUPATEN
+let dataLokasi={
+"Kabupaten Bogor":["Cicurug","Cigombong","Cijeruk","Caringin","Ciawi","Megamendung","Cisarua","Tamansari","Ciomas","Ciampea","Cibungbulang","Pamijahan","Leuwiliang","Nanggung","Dramaga","Rumpin","Jasinga","Cigudeg","Parungpanjang","Tenjo","Cibinong","Bojonggede","Tajurhalang","Kemang","Parung","Gunung Sindur","Ciseeng","Sukaraja","Babakan Madang","Citeureup","Cileungsi","Gunung Putri","Jonggol","Cariu"],
+"Kabupaten Sukabumi":["Cicurug","Cibadak","Parungkuda","Nagrak","Ciambar","Cisaat","Kadudampit","Sukabumi","Sukaraja","Sukalarang","Kebonpedes","Cireunghas","Gunungguruh","Bojonggenteng","Parakansalak","Cidahu","Kalapanunggal","Caringin","Cicantayan","Cikembar","Cikidang","Cisolok","Warungkiara","Palabuhanratu","Lengkong","Purabaya","Nyalindung","Sagaranten"],
+"Kabupaten Cianjur":["Cianjur","Cibeber","Cipanas","Ciranjang","Cugenang","Pacet","Sukaresmi","Warungkondang","Mande","Karangkengah"],
+"Kota Bandung":["Bandung Wetan","Bandung Kulon","Cicendo","Andir","Astana Anyar","Regol","Lengkong","Bojongloa Kaler","Babakan Ciparay","Sukajadi","Cidadap","Coblong"]
+};
+// CONTOH: BUDI DI BOGOR - CICURUG! JADI MUN FILTER NAGRAK, BUDI LENGIT!
+let posts=[{nama:"BUDI",teks:"Minyak goreng 2 liter",harga:30000,stok:10,img:"https://via.placeholder.com/400x220?text=Minyak+Goreng",kab:"Kabupaten Bogor",kec:"Cicurug"}];
 let cart=JSON.parse(localStorage.getItem('pu_cart')||'[]');
 let chatTarget='BUDI';let chatList=[];
+let filterKab="SEMUA";let filterKec="SEMUA";let cariTxt="";
 let bloks=[['A','Sembako','#16a34a'],['B','Fashion','#ec4899'],['C','Kue','#f97316'],['D','Sayur','#22c55e'],['E','HP & Elektronik','#3b82f6'],['F','Jasa & Laundry','#9333ea'],['G','Kontrakan','#78350f'],['H','Obat & Herbal','#14b8a6'],['I','Buah-Buahan','#ef4444'],['J','Ikan & Daging','#06b6d4'],['K','Bumbu & Rempah','#a16207'],['L','Kerajinan','#db2777'],['M','Mainan Anak','#f59e0b'],['N','Kosmetik','#ec4899'],['O','Kuliner & Makanan','#16a34a']];
 function isPenjualAsli(){return peran==='PENJUAL';}
 function isBos(){return peran==='BOS';}
@@ -125,7 +135,6 @@ function cekPenjual(){if(!isPenjualAsli()){alert('🔒 KHUSUS PENJUAL!\n\nBOS ma
 function terapkanPeran(){
   document.getElementById('peranTxt').innerText=peran;
   document.getElementById('menuPeran').innerText=peran;
-  // WILUJENG SUMPING OTOMATIS NUTURKEUN NAMI NU ASUP!
   document.getElementById('menuNama').innerText=user||'Tamu';
   document.getElementById('peranLama').innerText='Peran: '+peran;
   document.getElementById('namaLama').innerText=user||'';
@@ -135,24 +144,65 @@ function terapkanPeran(){
   document.getElementById('menuKunciPembeli').classList.toggle('hide',peran!=='PEMBELI');
   document.getElementById('menuBosInfo').classList.toggle('hide',!isBos());
 }
+// BARU: FILTER LOKASI - BENERAN NYARING POSTINGAN!
+function gantiKab(v){
+  filterKab=v;
+  let kecSel=document.getElementById('kecSelect');
+  kecSel.innerHTML='<option value="SEMUA">🌐 Semua Kecamatan</option>';
+  if(v!=="SEMUA" && dataLokasi[v]){dataLokasi[v].forEach(k=>{kecSel.innerHTML+=`<option value="${k}">${k}</option>`;});}
+  filterKec="SEMUA";
+  filterLokasi();
+}
+function filterLokasi(){
+  filterKab=document.getElementById('kabSelect').value;
+  filterKec=document.getElementById('kecSelect').value;
+  if(filterKab==="SEMUA"){document.getElementById('lokTxt').innerText='🌐 Semua Lokasi - Kabeh Postingan Muncul';}
+  else if(filterKec==="SEMUA"){document.getElementById('lokTxt').innerText=filterKab+' - Semua Kecamatan';}
+  else{document.getElementById('lokTxt').innerText=filterKab+' - Kecamatan '+filterKec;}
+  renderPosts();
+}
+function resetLokasi(){
+  filterKab="SEMUA";filterKec="SEMUA";
+  document.getElementById('kabSelect').value="SEMUA";
+  document.getElementById('kecSelect').innerHTML='<option value="SEMUA">🌐 Semua Kecamatan</option>';
+  filterLokasi();
+}
 function mulaiServer(){if(!db){document.getElementById('statusServer').innerText='⚠️ Offline - HP wungkul';return;}document.getElementById('statusServer').innerText='🌐 Server Pusat Aktif';
 db.collection('posts').orderBy('waktu','desc').onSnapshot(snap=>{let arr=[];snap.forEach(d=>arr.push(d.data()));if(arr.length){posts=arr;renderPosts();}},err=>{console.log(err);});
-db.collection('posts').get().then(snap=>{if(snap.empty){db.collection('posts').add({nama:"BUDI",teks:"Minyak goreng 2 liter",harga:30000,stok:10,img:"https://via.placeholder.com/400x220?text=Minyak+Goreng",waktu:Date.now()});}});}
+db.collection('posts').get().then(snap=>{if(snap.empty){db.collection('posts').add({nama:"BUDI",teks:"Minyak goreng 2 liter",harga:30000,stok:10,img:"https://via.placeholder.com/400x220?text=Minyak+Goreng",kab:"Kabupaten Bogor",kec:"Cicurug",waktu:Date.now()});}});}
 function renderBlok(){let h='';bloks.slice(0,5).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>${b[0]=='A'?'1 / 50 Isi<br>49 Kosong':'0 / 50 Isi<br>50 Kosong'}</small></div>`);document.getElementById('blokGrid').innerHTML=h;h='';bloks.slice(5,10).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid2').innerHTML=h;h='';bloks.slice(10,15).forEach(b=>h+=`<div class="blok" style="background:${b[2]}" onclick="bukaBlok('${b[0]}')">BLOK ${b[0]}<br>${b[1]}<br><small>0 / 50 Isi<br>50 Kosong</small></div>`);document.getElementById('blokGrid3').innerHTML=h;}
-function renderPosts(){document.getElementById('jumlahPost').innerText=posts.length+' Postingan - Server Pusat';let h='';posts.forEach((p,idx)=>{h+=`<div class="post"><span class="badge-buka">BUKA - AKTIF</span><b class="nama-penjual" onclick="lihatProfilPenjual('${p.nama}',${idx})">👤 ${p.nama} 👁️</b><br><small>Sembako • Klik nami kanggo tempo profil • Lapak 50 • EKONOMI • Stok: ${p.stok||0}</small><p>${p.teks}</p>${p.img?`<img src="${p.img}" onclick="lihatProfilPenjual('${p.nama}',${idx})" style="cursor:pointer">`:''}<p><b>Rp ${p.harga?p.harga.toLocaleString('id-ID'):'0'}</b></p><div class="row"><button class="btn btn-abu" onclick="suka(this)">❤️ Suka (2)</button><button class="btn btn-abu" onclick="bukaChatPenjual('${p.nama}')">💬 Chat</button><button class="btn btn-hijau" onclick="beliLangsung(${idx})">+ BELI • Stok ${p.stok||0}</button><button class="btn btn-abu" onclick="lihatProfilPenjual('${p.nama}',${idx})">👁️ Profil</button></div><input class="inp" placeholder="Tulis komentar..."><button class="btn btn-hijau" onclick="alert('Komentar terkirim!')">KIRIM</button></div>`});document.getElementById('postList').innerHTML=h;}
+function renderPosts(){
+  // FILTER: KAB + KEC + CARI - MUN TEU COCOK, TEU DITAMPILKEUN!
+  let tampil=posts.filter(p=>{
+    if(filterKab!=="SEMUA" && p.kab && p.kab!==filterKab) return false;
+    if(filterKec!=="SEMUA" && p.kec && p.kec!==filterKec) return false;
+    if(cariTxt && !(p.teks||'').toLowerCase().includes(cariTxt) && !(p.nama||'').toLowerCase().includes(cariTxt)) return false;
+    return true;
+  });
+  document.getElementById('jumlahPost').innerText=tampil.length+' Postingan - Di Lokasi Ieu';
+  document.getElementById('jmlTampil').innerText=tampil.length;
+  let h='';
+  if(tampil.length===0){
+    h=`<div class="card" style="text-align:center;background:#fef3c7"><b>📍 Teu Aya Postingan Di Lokasi Ieu!</b><p style="font-size:13px">Lokasi: ${filterKab==='SEMUA'?'Semua':filterKab} - ${filterKec==='SEMUA'?'Semua Kecamatan':filterKec}<br>Conto: BUDI aya di <b>Kabupaten Bogor - Cicurug</b>.<br>Mun anjeun milih Nagrak, BUDI moal muncul!</p><button class="btn btn-hijau" onclick="resetLokasi()">🌐 TEMPO KABEH - SEMUA LOKASI</button></div>`;
+  }
+  tampil.forEach((p)=>{
+    let idx=posts.indexOf(p);
+    h+=`<div class="post"><span class="badge-buka">BUKA - AKTIF</span><b class="nama-penjual" onclick="lihatProfilPenjual('${p.nama}',${idx})">👤 ${p.nama} 👁️</b><br><small>📍 ${p.kab||'Kabupaten Bogor'} - ${p.kec||'Cicurug'} • Sembako • Lapak 50 • EKONOMI • Stok: ${p.stok||0}</small><p>${p.teks}</p>${p.img?`<img src="${p.img}" onclick="lihatProfilPenjual('${p.nama}',${idx})" style="cursor:pointer">`:''}<p><b>Rp ${p.harga?p.harga.toLocaleString('id-ID'):'0'}</b></p><div class="row"><button class="btn btn-abu" onclick="suka(this)">❤️ Suka (2)</button><button class="btn btn-abu" onclick="bukaChatPenjual('${p.nama}')">💬 Chat</button><button class="btn btn-hijau" onclick="beliLangsung(${idx})">+ BELI • Stok ${p.stok||0}</button><button class="btn btn-abu" onclick="lihatProfilPenjual('${p.nama}',${idx})">👁️ Profil</button></div><input class="inp" placeholder="Tulis komentar..."><button class="btn btn-hijau" onclick="alert('Komentar terkirim!')">KIRIM</button></div>`});
+  document.getElementById('postList').innerHTML=h;
+}
 function lihatProfilPenjual(nama,idx){
   let p=posts[idx]||posts[0];
-  let produkHtml = p ? `<div style="display:flex;gap:8px;align-items:center"><img src="${p.img||'https://via.placeholder.com/70x70'}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div><b>${p.teks}</b><br>Sembako • Stok: ${p.stok||0} • 🟢 Ready<br><b>Rp ${(p.harga||0).toLocaleString('id-ID')}</b></div></div>` : '<p>Can aya produk</p>';
+  let produkHtml = p ? `<div style="display:flex;gap:8px;align-items:center"><img src="${p.img||'https://via.placeholder.com/70x70'}" style="width:70px;height:70px;border-radius:10px;object-fit:cover"><div><b>${p.teks}</b><br>📍 ${p.kab||''} - ${p.kec||''} • Stok: ${p.stok||0} • 🟢 Ready<br><b>Rp ${(p.harga||0).toLocaleString('id-ID')}</b></div></div>` : '<p>Can aya produk</p>';
   let infoPeran = peran==='BOS' ? '👑 Anjeun login salaku BOS - Bisa BELI + CHAT + WA! Teu bisa edit toko batur!' : peran==='PEMBELI' ? '🛒 Anjeun login salaku PEMBELI - Bisa BELI + CHAT + WA!' : '🏪 Anjeun login salaku PENJUAL';
   document.getElementById('isiProfil').innerHTML=`
   <div class="card" style="background:#16a34a;color:#fff;text-align:center">
     <div class="foto-profil" style="background:#fff">👤</div>
     <h2 style="margin:8px 0 0">👤 ${nama}</h2>
     <span class="pill">BUKA - AKTIF ⭐ 5.0</span>
-    <p style="font-size:13px">Blok A • Lapak 50 • EKONOMI<br>📍 Cicurug, Kabupaten Sukabumi<br>📦 Total Produk: 1 • ✅ 120 Transaksi • 💬 Fast Respon</p>
+    <p style="font-size:13px">Blok A • Lapak 50 • EKONOMI<br>📍 ${p.kab||'Kabupaten Bogor'} - ${p.kec||'Cicurug'}<br>📦 Total Produk: 1 • ✅ 120 Transaksi • 💬 Fast Respon</p>
     <div style="background:#fff;color:#222;border-radius:10px;padding:10px;font-size:12px">${infoPeran}</div>
   </div>
-  <div class="card"><b>📝 DESKRIPSI TOKO:</b><p>✅ ${nama} - Toko Amanah di Pasar Ummat<br>✅ Blok A - Lapak 50 - EKONOMI<br>✅ Barang Dijamin Asli & Berkualitas<br>✅ Harga Jujur, Bisa Nego Sopan<br>✅ Bisa COD / Diantar Ngacirr<br>✅ Barokah • Amanah • Maju</p></div>
+  <div class="card"><b>📝 DESKRIPSI TOKO:</b><p>✅ ${nama} - Toko Amanah di Pasar Ummat<br>✅ Blok A - Lapak 50 - EKONOMI<br>✅ 📍 ${p.kab||''} - ${p.kec||''}<br>✅ Barang Dijamin Asli & Berkualitas<br>✅ Harga Jujur, Bisa Nego Sopan<br>✅ Bisa COD / Diantar Ngacirr<br>✅ Barokah • Amanah • Maju</p></div>
   <div class="card"><b>📦 PRODUK NA - ${nama}</b><div style="margin-top:8px">${produkHtml}</div>
   <div class="row" style="margin-top:10px"><button class="btn btn-hijau" onclick="beliLangsung(${idx||0})">🛒 BELI AYEUNA</button><button class="btn btn-kuning" onclick="bukaChatPenjual('${nama}')">💬 CHAT PENJUAL</button></div>
   <div id="waBox"><button class="btn btn-abu" style="margin-top:8px" onclick="lihatWA('${nama}')">📞 LIHAT NO WA</button></div></div>
@@ -217,21 +267,27 @@ function keluar(){tutupMenu();document.getElementById('mainPage').classList.add(
 function keluarKePenjual(){tutupMenu();keluar();document.getElementById('peranInput').value='PENJUAL';alert('Mangga pilih PENJUAL, isi nama, teras MASUK!');}
 function toggleMenu(){document.getElementById('menuDrawer').style.display='block';document.getElementById('menuNama').innerText=user||'Tamu';terapkanPeran();}
 function tutupMenu(){document.getElementById('menuDrawer').style.display='none';}
-function bukaBlok(nama){let h=`<h2 style="background:#166534;color:#fff;padding:12px;border-radius:12px">BLOK ${nama} - SEMBAKO<br><small>Cicurug • 50 Lapak • Isi: 1 • Kosong: 49 • 1 Buka • 0 Tutup • 49 Kosong</small></h2><div class="card"><b>SAHA WAE NU POSTING DI BLOK ${nama}?</b><br>Klik toko kanggo tempo + beli!<div class="post" onclick="lihatProfilPenjual('BUDI',0)"><b>👤 BUDI</b> <span class="pill">BUKA - AKTIF</span><br><small>Sembako • Lapak 50 • EKONOMI • Klik kanggo tempo profil!</small><p>Minyak goreng 2 liter<br><b>Rp 30.000</b></p><button class="btn btn-hijau" onclick="event.stopPropagation();lihatProfilPenjual('BUDI',0)">👁️ LIHAT PROFIL + BELI</button></div></div><p><b>KELAS LAPAK:</b> 1-5 ISTIMEWA 300rb • 6-15 VIP 150rb • 16-30 MENENGAH 50rb • 31-50 EKONOMI GRATIS</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">`;for(let i=1;i<=50;i++){let cls=i<=5?'ISTIMEWA':i<=15?'VIP':i<=30?'MENENGAH':'EKONOMI';let col=i<=5?'#a21caf':i<=15?'#f59e0b':i<=30?'#3b82f6':'#16a34a';let hrp=i<=5?'Rp 300.000':i<=15?'Rp 150.000':i<=30?'Rp 50.000':'Rp 20.000';let isi=i==50?'BUDI<br>Minyak<br>goreng':'KOSONG';h+=`<div class="lapak" style="background:${col}" onclick="${i==50?'lihatProfilPenjual(\'BUDI\',0)':''}">Lapak ${i}<br>${cls}<br>${isi}<br>${hrp}</div>`}h+='</div>';document.getElementById('isiBlok').innerHTML=h;document.getElementById('modalBlok').classList.add('open');window.scrollTo(0,0);}
+function bukaBlok(nama){let h=`<h2 style="background:#166534;color:#fff;padding:12px;border-radius:12px">BLOK ${nama} - SEMBAKO<br><small>Cicurug • 50 Lapak • Isi: 1 • Kosong: 49 • 1 Buka • 0 Tutup • 49 Kosong</small></h2><div class="card"><b>SAHA WAE NU POSTING DI BLOK ${nama}?</b><br>Klik toko kanggo tempo + beli!<div class="post" onclick="lihatProfilPenjual('BUDI',0)"><b>👤 BUDI</b> <span class="pill">BUKA - AKTIF</span><br><small>📍 Kabupaten Bogor - Cicurug • Lapak 50 • EKONOMI</small><p>Minyak goreng 2 liter<br><b>Rp 30.000</b></p><button class="btn btn-hijau" onclick="event.stopPropagation();lihatProfilPenjual('BUDI',0)">👁️ LIHAT PROFIL + BELI</button></div></div><p><b>KELAS LAPAK:</b> 1-5 ISTIMEWA 300rb • 6-15 VIP 150rb • 16-30 MENENGAH 50rb • 31-50 EKONOMI GRATIS</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">`;for(let i=1;i<=50;i++){let cls=i<=5?'ISTIMEWA':i<=15?'VIP':i<=30?'MENENGAH':'EKONOMI';let col=i<=5?'#a21caf':i<=15?'#f59e0b':i<=30?'#3b82f6':'#16a34a';let hrp=i<=5?'Rp 300.000':i<=15?'Rp 150.000':i<=30?'Rp 50.000':'Rp 20.000';let isi=i==50?'BUDI<br>Minyak<br>goreng':'KOSONG';h+=`<div class="lapak" style="background:${col}" onclick="${i==50?'lihatProfilPenjual(\'BUDI\',0)':''}">Lapak ${i}<br>${cls}<br>${isi}<br>${hrp}</div>`}h+='</div>';document.getElementById('isiBlok').innerHTML=h;document.getElementById('modalBlok').classList.add('open');window.scrollTo(0,0);}
 function bukaTokoLihat(){lihatProfilPenjual('BUDI',0);}
 function bukaTokoEdit(){if(!cekPenjual())return;document.getElementById('isiToko').innerHTML=`<div class="card" style="background:#4ade80;text-align:center"><b>UPLOAD / GANTI FOTO PROFIL</b><h2>👤 BUDI</h2><span class="pill">BUKA - AKTIF</span><p>Blok A • Lapak 50 • EKONOMI<br>Total Produk: 1 • ⭐ 5</p></div><div class="card"><b>DESKRIPSI TOKO - LENGKAP (KHUSUS PENJUAL):</b><textarea class="inp" rows="4">Budi - Toko Amanah di Pasar Ummat. Blok A - Lapak 50 - EKONOMI. Barang Dijamin Asli & Berkualitas. Harga Jujur, Bisa Nego Sopan. Bisa COD / Diantar Ngacirr. Fast Respon - Chat Aja! Barokah - Amanah - Maju</textarea><button class="btn btn-hijau" onclick="alert('Deskripsi tersimpan!')">SIMPAN DESKRIPSI</button></div><div class="card" style="background:#fef08a"><b>MENU JUALAN - BUDI</b><div class="row"><button class="btn btn-hijau" onclick="tambahProduk()">+ TAMBAH PRODUK + HARGA + STOK</button><button class="btn" style="background:#ef4444;color:#fff" onclick="alert('Toko ditutup!')">TUTUP TOKO</button></div></div>`;document.getElementById('modalToko').classList.add('open');}
 function tutupModal(id){document.getElementById(id).classList.remove('open');}
 function ambilLapak(){if(!cekPenjual())return;alert('Lapak GRATIS berhasil diambil! Mangga isi toko!');}
-function buatPost(t){let v=document.getElementById('postInput').value.trim();if(!v){alert('Tulis heula posting na!');return;}let data={nama:user||'Tamu',teks:v,harga:0,stok:0,img:'',waktu:Date.now()};if(db){db.collection('posts').add(data).then(()=>{document.getElementById('postInput').value='';alert('Postingan terkirim ka Server Pusat! Katingali ku 50 urang!');}).catch(()=>{posts.unshift(data);renderPosts();});}else{posts.unshift(data);renderPosts();}}
+function buatPost(t){
+  let v=document.getElementById('postInput').value.trim();if(!v){alert('Tulis heula posting na!');return;}
+  // POSTING BARU OTOMATIS MAKE LOKASI NU KEUR DIPILIH! MUN SEMUA, MAKE BOGOR-CICURUG CONTOH!
+  let kabPost = filterKab==="SEMUA" ? "Kabupaten Bogor" : filterKab;
+  let kecPost = filterKec==="SEMUA" ? "Cicurug" : filterKec;
+  let data={nama:user||'Tamu',teks:v,harga:0,stok:0,img:'',kab:kabPost,kec:kecPost,waktu:Date.now()};
+  if(db){db.collection('posts').add(data).then(()=>{document.getElementById('postInput').value='';alert('Postingan terkirim ka Server Pusat! Lokasi: '+kabPost+' - '+kecPost+'!');}).catch(()=>{posts.unshift(data);renderPosts();});}else{posts.unshift(data);renderPosts();}
+}
 function beli(i){beliLangsung(i);}
 function bukaKeranjang(){renderCart();document.getElementById('modalCart').classList.add('open');}
 function checkout(){if(!cart.length){alert('Keranjang kosong!');return;}alert('Pesanan terkirim! Total: '+document.getElementById('cartRp').innerText);cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
 function kosongCart(){cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
 function suka(el){el.innerText='❤️ Suka (3)';}
-function cari(v){renderPosts();}
-function gantiKab(v){document.getElementById('lokTxt').innerText=v+' - 46 Kecamatan';}
+function cari(v){cariTxt=v.toLowerCase();renderPosts();}
+function gantiKabOld(v){document.getElementById('lokTxt').innerText=v+' - 46 Kecamatan';}
 function showTab(t,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');if(t=='beranda')window.scrollTo({top:0,behavior:'smooth'});if(t=='blok')bukaDenah();}
 function tambahProduk(){if(!cekPenjual())return;alert('Tambah produk - upload foto + harga + stok');}
-// PAS AWAL BUKA: MUN TOS PERNAH ASUP, TAMPILKEUN WILUJENG SUMPING DEUI KU NAMI ASLI NA!
 if(user){document.getElementById('namaLama').innerText=user;document.getElementById('peranLama').innerText='Peran: '+peran;document.getElementById('masukLagiBox').classList.remove('hide');document.getElementById('menuNama').innerText=user;}
 </script></body></html>
