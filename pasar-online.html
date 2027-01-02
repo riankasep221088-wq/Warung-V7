@@ -63,6 +63,10 @@ button,input,select,textarea{font-family:inherit}
 .rincian{background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:12px;font-size:14px}
 .rincian-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #ddd}
 .rincian-total{display:flex;justify-content:space-between;padding:10px 0;font-weight:900;font-size:18px}
+.dompet-box{background:linear-gradient(135deg,#111,#166534);color:#fff;border-radius:16px;padding:16px;text-align:center}
+.dompet-saldo{font-size:34px;font-weight:900;margin:6px 0}
+.riwayat-item{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #eee}
+.btn-gopay{background:#00aed6!important;color:#fff!important}
 </style></head>
 <body>
 <div id="loginPage" class="wrap" style="padding-top:22px">
@@ -85,6 +89,7 @@ button,input,select,textarea{font-family:inherit}
 <div class="wrap">
 <input class="inp" placeholder="🔍 Cari beras, fashion, kue..." oninput="cari(this.value)">
 <div class="row"><button class="btn btn-kuning">⭐ NGACIRR - OJEG ONLINE</button><button class="btn btn-hitam">🛒 PASAR ONLINE</button></div>
+<div id="boxDompetBos" class="card hide" style="background:#111;color:#fff;text-align:center"><b>💰 DOMPET DIGITAL BOS</b><div style="font-size:28px;font-weight:900" id="saldoTop">Rp 0</div><small>Ti Biaya Admin Rp 2.000 / transaksi</small><br><button class="btn btn-kuning" style="margin-top:8px" onclick="bukaDompet()">💰 BUKA DOMPET + TRANSFER KA GOPAY ></button></div>
 <div id="boxLapakGratis" class="card penjual-only" style="background:#fef9c3;text-align:center"><b>🎉 GRATIS LAPAK 3 BULAN!<br>100 Pedagang Pertama!</b><button class="btn btn-hijau" style="margin-top:8px" onclick="ambilLapak()">AMBIL LAPAK GRATIS!</button><div class="pill" style="margin-top:8px">👁️ Total Pengunjung 146 • Rame! • 2 Buka</div></div>
 <div id="boxLapakKunci" class="card hide" style="background:#fee2e2;text-align:center"><b>🔒 AMBIL LAPAK - KHUSUS PENJUAL</b><p style="font-size:12px">Pembeli ngan bisa belanja + posting. Hoyong jualan? Keluar heula, daftar deui jadi PENJUAL!</p><button class="btn btn-hitam" onclick="keluarKePenjual()">🔄 DAFTAR JADI PENJUAL</button></div>
 <div class="card" style="background:#16a34a;color:#fff;text-align:center"><h3 style="margin:0;color:#facc15">Pasar Ummat</h3><p style="font-size:13px">🗺️ Denah tos pindah jadi menu nyalira - Full Layar!</p><button class="btn" style="background:#fff;width:auto;padding:10px 18px;margin-top:4px;font-weight:800" onclick="bukaDenah()">🗺️ BUKA DENAH PASAR - FULL LAYAR ></button><br><button class="btn" style="background:#facc15;width:auto;padding:8px 16px;margin-top:8px" onclick="keBlok()">Belanja Sekarang ></button></div>
@@ -119,6 +124,7 @@ button,input,select,textarea{font-family:inherit}
 <button class="btn btn-hijau" onclick="tutupMenu();ambilLapak()">⭐ Ambil Lapak Gratis</button>
 <button class="btn btn-hijau" onclick="tutupMenu();bukaTokoEdit()">🏪 Toko Saya - Kelola Toko</button></div>
 <div class="bos-only hide"><hr><small>👑 MENU BOS PENGELOLA</small>
+<button class="btn" style="background:#00aed6;color:#fff" onclick="tutupMenu();bukaDompet()">💰 DOMPET DIGITAL BOS - <span class="saldoMenu">Rp 0</span></button>
 <button class="btn btn-kelas-bos" onclick="tutupMenu();bukaKelas()">🏆 PILIH KELAS LAPAK - ATUR HARGA</button>
 <button class="btn btn-hitam" onclick="tutupMenu();bukaKelas()">💰 ATUR HARGA LAPAK + VOUCHER</button></div>
 <div id="menuKunciPembeli" class="lock-box hide">🔒 MENU PEDAGANG DIKONCI<br><small>Pembeli ngan belanja + posting.<br>Hoyong jualan? Daftar jadi PENJUAL!</small><br><button class="btn btn-hitam" style="margin-top:8px" onclick="keluarKePenjual()">🔄 DAFTAR JADI PENJUAL</button></div>
@@ -126,6 +132,7 @@ button,input,select,textarea{font-family:inherit}
 <button class="btn btn-hitam" onclick="tutupMenu()">⬅ TUTUP MENU</button>
 </div></div>
 <div id="popupPesan" class="popup-bg" onclick="tutupPopup()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-head">✨ Selamat datang di toko ummat!</div><div class="popup-body" id="popupIsi"></div><button class="btn btn-hijau" style="width:auto;padding:10px 30px;margin-bottom:14px" onclick="tutupPopup()">Oke</button></div></div>
+<div id="modalDompet" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalDompet')">⬅ BALIK KA MENU</button><div id="isiDompet"></div><button class="btn btn-hitam" onclick="tutupModal('modalDompet')">TUTUP</button></div>
 <div id="modalLokasi" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalLokasi')">⬅ BALIK</button><div id="isiLokasi"></div><button class="btn btn-hijau" style="position:sticky;bottom:10px;font-size:17px;padding:16px" onclick="konfirmasiLokasi()">✅ OK - TEMPOKEUN LOKASI IEU!</button><button class="btn btn-hitam" onclick="tutupModal('modalLokasi')">BATAL</button></div>
 <div id="modalKelas" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalKelas')">⬅ BALIK KA MENU</button><div id="isiKelas"></div><button class="btn btn-hitam" onclick="tutupModal('modalKelas')">TUTUP</button></div>
 <div id="modalDenah" class="modal"><div class="denah-head"><h2 style="margin:0">🗺️ Denah Lokasi Pasar</h2><small>Pasar Ummat • 🧭 UTARA • Klik Blok kanggo tempo + beli!</small><br><button class="btn btn-hitam" style="width:auto;padding:8px 16px;margin-top:8px" onclick="tutupModal('modalDenah')">⬅ BALIK KA BERANDA</button></div><div class="denah-body"><div class="card"><div class="grid5" id="blokGrid"></div><div class="jalan">JALAN UTAMA</div><div class="grid5" id="blokGrid2"></div><div class="jalan">JALAN UTAMA</div><div class="grid5" id="blokGrid3"></div><div style="background:#16a34a;color:#fff;text-align:center;padding:12px;border-radius:10px;margin-top:8px;font-weight:800">GERBANG UTAMA 🚪</div><p style="font-size:13px;text-align:center">Pembeli / Penjual / Bos: Klik Blok kanggo tempo + beli.<br>Teu bisa edit toko batur!</p><button class="btn btn-hijau" onclick="tutupModal('modalDenah')">✅ BERES NEMPO DENAH - BALIK</button></div><div class="card"><b>📍 Lokasi Pasar:</b><p style="font-size:13px">📍 Cicurug, Kabupaten Sukabumi<br>🕐 Buka: 06.00 - 21.00 WIB • Tiap Poe<br>🛵 Bisa COD / Diantar Ngacirr</p></div></div></div>
@@ -141,6 +148,14 @@ const firebaseConfig={apiKey:"AIzaSyD6vDma0Nt8FNGtRE-zc3doPIWSIaocRKE",authDomai
 let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();}catch(e){console.log('Firebase gagal',e);}
 let user=localStorage.getItem('pu_nama')||'';let peran=localStorage.getItem('pu_peran')||'PEMBELI';
 let BIAYA_ADMIN=2000;
+// DOMPET DIGITAL BOS - DUIT ADMIN 2000 ASUP KA DIEU!
+let dompetBos=JSON.parse(localStorage.getItem('pu_dompet_bos')||'{"saldo":0,"riwayat":[]}');
+function simpanDompet(){localStorage.setItem('pu_dompet_bos',JSON.stringify(dompetBos));updateSaldoDompet();}
+function updateSaldoDompet(){
+  let txt='Rp '+dompetBos.saldo.toLocaleString('id-ID');
+  let el=document.getElementById('saldoTop');if(el)el.innerText=txt;
+  document.querySelectorAll('.saldoMenu').forEach(e=>e.innerText=txt);
+}
 function pesanUmmat(txt){document.getElementById('popupIsi').innerText=txt;document.getElementById('popupPesan').classList.add('open');}
 function tutupPopup(){document.getElementById('popupPesan').classList.remove('open');}
 let dataLokasi={
@@ -167,9 +182,11 @@ function terapkanPeran(){
   document.getElementById('namaLama').innerText=user||'';
   document.querySelectorAll('.penjual-only').forEach(e=>{e.style.display=isPenjualAsli()?'block':'none';});
   document.querySelectorAll('.bos-only').forEach(e=>{e.classList.toggle('hide',!isBos());});
+  document.getElementById('boxDompetBos').classList.toggle('hide',!isBos());
   document.getElementById('boxLapakKunci').classList.toggle('hide',peran!=='PEMBELI');
   document.getElementById('menuKunciPembeli').classList.toggle('hide',peran!=='PEMBELI');
   document.getElementById('menuBosInfo').classList.toggle('hide',!isBos());
+  updateSaldoDompet();
 }
 function lokasiPost(p){
   let kab=p.kab||"Kabupaten Bogor";let kec=p.kec||"Cicurug";
@@ -311,6 +328,34 @@ function masuk(){
 function masukLagi(){document.getElementById('menuNama').innerText=user||'Tamu';tampilUtama();}
 function gantiNama(){document.getElementById('masukLagiBox').classList.add('hide');localStorage.removeItem('pu_nama');localStorage.removeItem('pu_peran');document.getElementById('namaInput').value='';}
 function tampilUtama(){document.getElementById('loginPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');terapkanPeran();renderBlok();renderPosts();renderCart();mulaiServer();window.scrollTo(0,0);}
+// BARU: DOMPET DIGITAL BOS - KHUSUS BOS!
+function bukaDompet(){
+  if(!isBos()){pesanUmmat('🔒 Dompet Digital ngan keur BOS Pengelola!');return;}
+  let riwayatHtml = dompetBos.riwayat.length ? dompetBos.riwayat.slice().reverse().map(r=>`<div class="riwayat-item"><span>${r.tipe==='MASUK'?'🟢':'🔵'} ${r.ket}<br><small>${r.waktu}</small></span><b style="color:${r.tipe==='MASUK'?'#16a34a':'#00aed6'}">${r.tipe==='MASUK'?'+':'-'}Rp ${r.jumlah.toLocaleString('id-ID')}</b></div>`).join('') : '<p style="font-size:13px">Can aya transaksi admin! Mun pembeli bayar, duit Rp 2.000 na langsung asup ka dieu!</p>';
+  document.getElementById('isiDompet').innerHTML=`
+  <div class="dompet-box"><b>💰 DOMPET DIGITAL - BOS PENGELOLA</b><div style="font-size:13px">Selamat datang di toko ummat! • ${user}</div><div class="dompet-saldo">Rp ${dompetBos.saldo.toLocaleString('id-ID')}</div><small>Ti Biaya Admin Rp 2.000 / transaksi • Total Transaksi: ${dompetBos.riwayat.filter(r=>r.tipe==='MASUK').length}x</small></div>
+  <div class="card"><b>📜 RIWAYAT DOMPET</b>${riwayatHtml}</div>
+  <div class="card"><b>💸 TRANSFER KA GOPAY</b><p style="font-size:13px">BOS input transfer ka Gopay sorangan! Isi No Gopay + Nominal, teras pencet TRANSFER!</p>
+  <label style="font-size:13px">No Gopay / No HP Gopay:</label><input id="gopayNo" class="inp" placeholder="Conto: 081234567890" value="">
+  <label style="font-size:13px">Nominal Transfer:</label><input id="gopayNominal" class="inp" type="number" placeholder="Conto: 20000" value="">
+  <div class="row"><button class="btn btn-abu" onclick="isiSemuaSaldo()">💰 TARIK KABEH SALDO</button><button class="btn btn-abu" onclick="document.getElementById('gopayNominal').value=20000">Rp 20.000</button></div>
+  <button class="btn btn-gopay" onclick="transferGopay()">💸 TRANSFER KA GOPAY AYEUNA!</button>
+  <div style="font-size:12px;color:#555;margin-top:8px">⚠️ Ieu demo transfer di aplikasi! Di dunia nyata, BOS transfer manual via aplikasi Gopay, teras catet di dieu biar saldo na ngurangan + riwayat na jelas!</div></div>
+  <div class="card" style="background:#fef9c3"><b>💡 CARA NYAIRKEUN DUIT NA:</b><br><span style="font-size:13px">1. Pencet TRANSFER KA GOPAY di luhur<br>2. Buka aplikasi Gopay di HP -> Transfer ka No nu sami<br>3. Saldo di Pasar Ummat otomatis ngurangan + kacatet!</span></div>`;
+  document.getElementById('modalDompet').classList.add('open');window.scrollTo(0,0);
+}
+function isiSemuaSaldo(){document.getElementById('gopayNominal').value=dompetBos.saldo;}
+function transferGopay(){
+  let no=document.getElementById('gopayNo').value.trim();
+  let nom=parseInt(document.getElementById('gopayNominal').value||'0');
+  if(!no){pesanUmmat('Isi heula No Gopay na!');return;}
+  if(!nom||nom<=0){pesanUmmat('Isi heula Nominal na!');return;}
+  if(nom>dompetBos.saldo){pesanUmmat('Saldo teu cukup! Saldo anjeun: Rp '+dompetBos.saldo.toLocaleString('id-ID'));return;}
+  dompetBos.saldo-=nom;
+  dompetBos.riwayat.push({tipe:'KELUAR',ket:'Transfer ka Gopay - '+no,jumlah:nom,waktu:new Date().toLocaleString('id-ID')});
+  simpanDompet();bukaDompet();
+  pesanUmmat('✅ Transfer BERHASIL!\n\nRp '+nom.toLocaleString('id-ID')+' -> Gopay '+no+'\nSisa Saldo: Rp '+dompetBos.saldo.toLocaleString('id-ID')+'\n\nMangga cek aplikasi Gopay anjeun!');
+}
 function bukaKelas(){
   let tombolBos = isBos() ? `<div class="card" style="background:#111;color:#fff"><b>👑 KHUSUS BOS - ATUR HARGA</b><p style="font-size:13px">Bos bisa ngarobah harga + voucher di dieu. Penjual ngan bisa milih + naek kelas!</p><button class="btn btn-kuning" onclick="pesanUmmat('Fitur Atur Harga Bos: Hubungi admin kanggo ngarobah harga lapak!')">💰 ATUR HARGA LAPAK</button></div>` : '';
   let tombolPenjual = isPenjualAsli() ? `<div class="card" style="background:#fef9c3"><b>🏪 PENJUAL - NAIK KELAS</b><p style="font-size:13px">Pilih kelas, teras hubungi Bos kanggo voucher / bayar!</p><button class="btn btn-hijau" onclick="pesanUmmat('Mangga chat Bos kanggo naek kelas! Kirim: Abdi bade naek ka VIP / ISTIMEWA')">⬆️ NAIK KELAS AYEUNA - CHAT BOS</button></div>` : '';
@@ -348,7 +393,6 @@ function buatPost(t){
 }
 function beli(i){beliLangsung(i);}
 function bukaKeranjang(){renderCart();document.getElementById('modalCart').classList.add('open');}
-// BARU: KONFIRMASI TRANSAKSI + ADMIN 2000!
 function bukaKonfirmasiTransaksi(){
   if(!cart.length){pesanUmmat('Keranjang kosong!');return;}
   let subtotal=cart.reduce((a,b)=>a+(b.harga||0),0);
@@ -361,7 +405,7 @@ function bukaKonfirmasiTransaksi(){
   <div class="rincian">
     <div class="rincian-row"><span>Subtotal Barang</span><span>Rp ${subtotal.toLocaleString('id-ID')}</span></div>
     <div class="rincian-row"><span>💰 Biaya Administrasi - Pengelola Pasar</span><span>Rp ${BIAYA_ADMIN.toLocaleString('id-ID')}</span></div>
-    <div class="rincian-row" style="font-size:12px;color:#555"><span>Keuntungan Pengelola ti transaksi ieu</span><span>Rp 2.000</span></div>
+    <div class="rincian-row" style="font-size:12px;color:#555"><span>Keuntungan Pengelola ti transaksi ieu -> Asup ka Dompet Digital BOS!</span><span>Rp 2.000</span></div>
     <div class="rincian-total"><span>TOTAL BAYAR</span><span>Rp ${total.toLocaleString('id-ID')}</span></div>
   </div>
   <p style="font-size:12px;text-align:center">Mun pencet BATALKAN, transaksi TEU JADI, barang balik ka keranjang!</p>
@@ -374,9 +418,13 @@ function bukaKonfirmasiTransaksi(){
 function lanjutBayar(){
   let subtotal=cart.reduce((a,b)=>a+(b.harga||0),0);
   let total=subtotal+BIAYA_ADMIN;
+  // ADMIN 2000 ASUP KA DOMPET BOS!
+  dompetBos.saldo+=BIAYA_ADMIN;
+  dompetBos.riwayat.push({tipe:'MASUK',ket:'Admin Transaksi - '+(user||'Pembeli')+' - '+cart.length+' barang',jumlah:BIAYA_ADMIN,waktu:new Date().toLocaleString('id-ID')});
+  simpanDompet();
   tutupModal('modalKonfirmasi');
   cart=[];localStorage.setItem('pu_cart','[]');renderCart();
-  pesanUmmat('✅ Transaksi BERHASIL!\n\nTotal Bayar: Rp '+total.toLocaleString('id-ID')+'\n(Barang Rp '+subtotal.toLocaleString('id-ID')+' + Admin Rp 2.000)\n\nHatur nuhun tos belanja di Pasar Ummat! Barokah!');
+  pesanUmmat('✅ Transaksi BERHASIL!\n\nTotal Bayar: Rp '+total.toLocaleString('id-ID')+'\n(Barang Rp '+subtotal.toLocaleString('id-ID')+' + Admin Rp 2.000)\n\nAdmin Rp 2.000 tos asup ka Dompet Digital BOS!\nHatur nuhun tos belanja di Pasar Ummat! Barokah!');
 }
 function batalTransaksi(){
   tutupModal('modalKonfirmasi');
