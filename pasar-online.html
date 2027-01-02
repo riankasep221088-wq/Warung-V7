@@ -55,12 +55,14 @@ button,input,select,textarea{font-family:inherit}
 .kab-item.on{background:#dcfce7!important;border-color:#16a34a!important}
 .kec-item{display:inline-block;background:#eee;border:2px solid #ddd;border-radius:20px;padding:9px 13px;margin:4px;font-weight:700;cursor:pointer}
 .kec-item.on{background:#166534!important;color:#fff!important;border-color:#166534!important}
-/* POPUP BARU - GANTI ALERT CHROME! */
 .popup-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999999;display:none;align-items:center;justify-content:center;padding:20px}
 .popup-bg.open{display:flex}
 .popup-box{background:#fff;border-radius:16px;padding:0;width:100%;max-width:360px;overflow:hidden;text-align:center}
 .popup-head{background:#166534;color:#fff;padding:14px;font-weight:800;font-size:16px}
 .popup-body{padding:16px;font-size:14px;white-space:pre-line}
+.rincian{background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:12px;font-size:14px}
+.rincian-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #ddd}
+.rincian-total{display:flex;justify-content:space-between;padding:10px 0;font-weight:900;font-size:18px}
 </style></head>
 <body>
 <div id="loginPage" class="wrap" style="padding-top:22px">
@@ -131,13 +133,14 @@ button,input,select,textarea{font-family:inherit}
 <div id="modalToko" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalToko')">⬅ BALIK KA DENAH LAPAK</button><div id="isiToko"></div><button class="btn btn-hitam" onclick="tutupModal('modalToko')">TUTUP</button></div>
 <div id="modalProfil" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalProfil')">⬅ BALIK</button><div id="isiProfil"></div><button class="btn btn-hitam" onclick="tutupModal('modalProfil')">TUTUP</button></div>
 <div id="modalChat" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalChat')">⬅ BALIK KA PROFIL</button><div id="isiChat"></div><button class="btn btn-hitam" onclick="tutupModal('modalChat')">TUTUP CHAT</button></div>
-<div id="modalCart" class="modal"><h3>🛒 KERANJANG BELANJA - <span id="cartTotal">0 Pesanan</span></h3><div id="isiCart"></div><div>Total: <b id="cartRp">Rp 0</b></div><button class="btn btn-hijau" onclick="checkout()">✅ CHECKOUT - PESEN AYEUNA!</button><button class="btn" style="background:#ef4444;color:#fff" onclick="kosongCart()">🗑️ KOSONGKEUN KERANJANG</button><button class="btn btn-hitam" onclick="tutupModal('modalCart')">TUTUP</button></div>
+<div id="modalCart" class="modal"><h3>🛒 KERANJANG BELANJA - <span id="cartTotal">0 Pesanan</span></h3><div id="isiCart"></div><div>Total: <b id="cartRp">Rp 0</b></div><div style="font-size:12px;color:#555">+ Biaya Administrasi Pengelola Pasar Rp 2.000 / transaksi - bakal ditampilkeun sateuacan bayar!</div><button class="btn btn-hijau" onclick="bukaKonfirmasiTransaksi()">✅ CHECKOUT - LIHAT RINCIAN + BAYAR!</button><button class="btn" style="background:#ef4444;color:#fff" onclick="kosongCart()">🗑️ KOSONGKEUN KERANJANG</button><button class="btn btn-hitam" onclick="tutupModal('modalCart')">TUTUP</button></div>
+<div id="modalKonfirmasi" class="modal"><button class="btn btn-hitam" onclick="tutupModal('modalKonfirmasi')">⬅ BALIK KA KERANJANG</button><div id="isiKonfirmasi"></div></div>
 <script>
 // FIREBASE - PASAR UMMAT - SERVER PUSAT
 const firebaseConfig={apiKey:"AIzaSyD6vDma0Nt8FNGtRE-zc3doPIWSIaocRKE",authDomain:"pasar-ummat.firebaseapp.com",projectId:"pasar-ummat",storageBucket:"pasar-ummat.firebasestorage.app",messagingSenderId:"1088757004701",appId:"1:1088757004701:web:3c17a16e015283a1349774",measurementId:"G-NRGKNKJ0RY"};
 let db=null;try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();}catch(e){console.log('Firebase gagal',e);}
 let user=localStorage.getItem('pu_nama')||'';let peran=localStorage.getItem('pu_peran')||'PEMBELI';
-// POPUP BARU - GANTI ALERT CHROME NU TULISAN NA GITHUB.IO!
+let BIAYA_ADMIN=2000;
 function pesanUmmat(txt){document.getElementById('popupIsi').innerText=txt;document.getElementById('popupPesan').classList.add('open');}
 function tutupPopup(){document.getElementById('popupPesan').classList.remove('open');}
 let dataLokasi={
@@ -293,13 +296,11 @@ function lihatWA(nama){
   if(chatIsi && document.getElementById('modalChat').classList.contains('open')){chatIsi.innerHTML+=`<div class="wa-box"><b>📞 NO WA ${nama}: ${tampil}</b><br><a href="https://wa.me/${noWA}" target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:6px">💬 BUKA WHATSAPP</a></div>`;}
 }
 function renderCart(){document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=cart.length+' Pesanan';let tot=cart.reduce((a,b)=>a+(b.harga||0),0);document.getElementById('cartRp').innerText='Rp '+tot.toLocaleString('id-ID');document.getElementById('isiCart').innerHTML=cart.length?cart.map(c=>`<div class="card">${c.teks} - Rp ${(c.harga||0).toLocaleString('id-ID')}</div>`).join(''):'<p>Keranjang masih kosong! Belanja heula!</p>';}
-// REVISI: BOS + PENJUAL BEBAS KELUAR MASUK! PEMBELI WAJIB ISI NAMI!
 function masuk(){
   let n=document.getElementById('namaInput').value.trim();
   let peranPilih=document.getElementById('peranInput').value;
   if(!n){
     if(peranPilih==='BOS' || peranPilih==='PENJUAL'){
-      // BOS / PENJUAL: pake nami nu tos kasimpen, mun teu aya pake nami default!
       n = user || (peranPilih==='BOS' ? 'BOS' : 'PENJUAL');
     }else{
       pesanUmmat('Isi Nama heula!');return;
@@ -347,7 +348,42 @@ function buatPost(t){
 }
 function beli(i){beliLangsung(i);}
 function bukaKeranjang(){renderCart();document.getElementById('modalCart').classList.add('open');}
-function checkout(){if(!cart.length){pesanUmmat('Keranjang kosong!');return;}pesanUmmat('Pesanan terkirim! Total: '+document.getElementById('cartRp').innerText);cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
+// BARU: KONFIRMASI TRANSAKSI + ADMIN 2000!
+function bukaKonfirmasiTransaksi(){
+  if(!cart.length){pesanUmmat('Keranjang kosong!');return;}
+  let subtotal=cart.reduce((a,b)=>a+(b.harga||0),0);
+  let total=subtotal+BIAYA_ADMIN;
+  let daftar=cart.map(c=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>🛒 ${c.teks} (${c.nama||'BUDI'})</span><b>Rp ${(c.harga||0).toLocaleString('id-ID')}</b></div>`).join('');
+  document.getElementById('isiKonfirmasi').innerHTML=`
+  <h2>🧾 Rincian Transaksi</h2>
+  <p style="font-size:13px">Pembeli: <b>${user||'Tamu'} (${peran})</b> • ${cart.length} Barang</p>
+  <div class="card">${daftar}</div>
+  <div class="rincian">
+    <div class="rincian-row"><span>Subtotal Barang</span><span>Rp ${subtotal.toLocaleString('id-ID')}</span></div>
+    <div class="rincian-row"><span>💰 Biaya Administrasi - Pengelola Pasar</span><span>Rp ${BIAYA_ADMIN.toLocaleString('id-ID')}</span></div>
+    <div class="rincian-row" style="font-size:12px;color:#555"><span>Keuntungan Pengelola ti transaksi ieu</span><span>Rp 2.000</span></div>
+    <div class="rincian-total"><span>TOTAL BAYAR</span><span>Rp ${total.toLocaleString('id-ID')}</span></div>
+  </div>
+  <p style="font-size:12px;text-align:center">Mun pencet BATALKAN, transaksi TEU JADI, barang balik ka keranjang!</p>
+  <button class="btn btn-hijau" onclick="lanjutBayar()">✅ LANJUT - BAYAR Rp ${total.toLocaleString('id-ID')}</button>
+  <button class="btn" style="background:#ef4444;color:#fff" onclick="batalTransaksi()">❌ BATALKAN - TEU JADI TRANSAKSI</button>
+  <button class="btn btn-hitam" onclick="tutupModal('modalKonfirmasi')">⬅ BALIK KA KERANJANG</button>`;
+  tutupModal('modalCart');
+  document.getElementById('modalKonfirmasi').classList.add('open');window.scrollTo(0,0);
+}
+function lanjutBayar(){
+  let subtotal=cart.reduce((a,b)=>a+(b.harga||0),0);
+  let total=subtotal+BIAYA_ADMIN;
+  tutupModal('modalKonfirmasi');
+  cart=[];localStorage.setItem('pu_cart','[]');renderCart();
+  pesanUmmat('✅ Transaksi BERHASIL!\n\nTotal Bayar: Rp '+total.toLocaleString('id-ID')+'\n(Barang Rp '+subtotal.toLocaleString('id-ID')+' + Admin Rp 2.000)\n\nHatur nuhun tos belanja di Pasar Ummat! Barokah!');
+}
+function batalTransaksi(){
+  tutupModal('modalKonfirmasi');
+  pesanUmmat('❌ Transaksi DIBATALKEUN!\n\nBarang masih aya di keranjang, duit teu kapotong!\nMangga cek deui keranjang na!');
+  setTimeout(()=>{bukaKeranjang();},600);
+}
+function checkout(){bukaKonfirmasiTransaksi();}
 function kosongCart(){cart=[];localStorage.setItem('pu_cart','[]');renderCart();}
 function suka(el){el.innerText='❤️ Suka (3)';}
 function cari(v){cariTxt=v.toLowerCase();renderPosts();}
